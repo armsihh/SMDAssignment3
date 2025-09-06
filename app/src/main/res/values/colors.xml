@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="bg_mauve">#90403f</color>
+    <color name="lightmauve">#9a5a5b</color>
+    <color name="lightbrown">#d19f9e</color>
+    <color name="iconcolor">#975b59</color>
+    <color name="lightgrey">#DBDBDB</color>
+    <color name="textmauve">#913d42</color>
+    <color name="peach">#b17575</color>
+    <color name="lghtpeach">#bca3a0</color>
+    <color name="grey">#575757</color>
+</resources>

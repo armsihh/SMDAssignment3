@@ -1,0 +1,23 @@
+package com.example.i230786
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+
+class login : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_login)
+
+        var signuptxt = findViewById<TextView>(R.id.signupcmt)
+
+        signuptxt.setOnClickListener {
+            val intent2 = Intent(this, login::class.java)
+            startActivity(intent2)
+        }
+
+    }
+}
