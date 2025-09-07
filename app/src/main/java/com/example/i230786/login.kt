@@ -15,8 +15,9 @@ class login : AppCompatActivity() {
         var signuptxt = findViewById<TextView>(R.id.signupcmt)
 
         signuptxt.setOnClickListener {
-            val intent2 = Intent(this, login::class.java)
+            val intent2 = Intent(this, signup::class.java)
             startActivity(intent2)
+            finish()
         }
 
     }

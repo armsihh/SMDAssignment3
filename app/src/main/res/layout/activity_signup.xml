@@ -1,34 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
 
-<RelativeLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/bg_mauve"
-    android:orientation="vertical">
+    <RelativeLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:background="@color/bg_mauve"
+        android:orientation="vertical">
 
-    <ImageView
-        android:layout_width="200dp"
-        android:layout_height="80dp"
-        android:background="@drawable/socially_logo2"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="50dp"
-        android:id="@+id/logo"
-        ></ImageView>
-    <ImageButton
-        android:layout_width="40dp"
-        android:layout_height="35dp"
-        android:background="@drawable/backarrow"
-        android:layout_alignParentStart="true"
-        android:layout_marginLeft="20dp"
-        android:layout_marginTop="20dp"
-        android:layout_alignTop="@+id/logo"
-        android:id="@+id/backbtn"
-        ></ImageButton>
+        <ImageView
+            android:layout_width="200dp"
+            android:layout_height="80dp"
+            android:background="@drawable/socially_logo2"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="50dp"
+            android:id="@+id/logo"></ImageView>
+
+        <ImageButton
+            android:layout_width="100dp"
+            android:layout_height="40dp"
+            android:src="@drawable/chevronleft"
+            android:background="@null"
+            android:layout_alignParentStart="true"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="20dp"
+            android:layout_alignTop="@+id/logo"
+            android:id="@+id/backbtn"
+            app:tint="@color/white"
+            android:scaleType="fitCenter"
+            ></ImageButton>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

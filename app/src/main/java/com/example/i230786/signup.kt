@@ -22,11 +22,11 @@ class signup : AppCompatActivity() {
             finish()
         }
 
-      /*  var btntohome = findViewById<ImageButton>(R.id.signupbtn)
+      var btntohome = findViewById<ImageButton>(R.id.signupbtn)
        btntohome.setOnClickListener {
             val intent = Intent(this, home::class.java)
             startActivity(intent)
-        }*/
+        }
 
 
     }
