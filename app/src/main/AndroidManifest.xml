@@ -12,8 +12,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.I230786">
         <activity
+            android:name=".highlight"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".mystory"
+            android:exported="true">
+
+        </activity>
+        <activity
+            android:name=".editstory"
+            android:exported="false"></activity>
+        <activity
             android:name=".chat"
-            android:exported="false" />
+            android:exported="true"></activity>
         <activity
             android:name=".inbox"
             android:exported="false" />
@@ -34,13 +51,7 @@
             android:exported="false" />
         <activity
             android:name=".splashscreen"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false"></activity>
         <activity
             android:name=".signup"
             android:exported="false" />
