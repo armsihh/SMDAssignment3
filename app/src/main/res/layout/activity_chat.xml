@@ -5,14 +5,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:weightSum="10">
+    android:weightSum="10"
+    android:background="@color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:background="@color/white"
-        android:elevation="8dp">
+        android:elevation="8dp"
+        android:layout_marginTop="35dp">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -21,7 +23,7 @@
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:src="@drawable/chevronleft"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="20dp"
             android:layout_marginLeft="20dp"
             android:background="@null"
             android:scaleType="fitCenter"
@@ -32,7 +34,7 @@
             android:layout_width="45dp"
             android:layout_height="45dp"
             android:layout_toRightOf="@+id/backbtn"
-            android:layout_marginTop="27.5dp"
+            android:layout_marginTop="17.5dp"
             android:src="@drawable/pfp1"
             android:id="@+id/dp"
             ></de.hdodenhof.circleimageview.CircleImageView>
@@ -40,13 +42,14 @@
             android:layout_width="wrap_content"
             android:layout_height="50dp"
             android:text="@string/friend1"
-            android:layout_marginTop="22.5dp"
+            android:layout_marginTop="12.5dp"
             android:layout_marginLeft="10dp"
             android:textStyle="bold"
             android:textSize="17.5dp"
             android:gravity="center"
             android:id="@+id/username"
             android:layout_toRightOf="@+id/dp"
+            android:textColor="@color/black"
             ></TextView>
 
         <ImageButton
@@ -54,8 +57,8 @@
             android:layout_height="35dp"
             android:layout_toLeftOf="@+id/infobtn"
             android:src="@drawable/videocallicon"
-            android:background="null"
-            android:layout_marginTop="30dp"
+            android:background="@null"
+            android:layout_marginTop="20dp"
             android:layout_marginRight="10dp"
             android:id="@+id/videocallbtn"
             ></ImageButton>
@@ -64,13 +67,12 @@
             android:layout_height="35dp"
             android:layout_alignParentRight="true"
             android:src="@drawable/infoicon"
-            android:background="null"
-            android:layout_marginTop="30dp"
+            android:background="@null"
+            android:layout_marginTop="20dp"
             android:layout_marginRight="20dp"
             android:id="@+id/infobtn"
             app:tint="@color/bg_mauve"
             android:scaleType="fitCenter"
-
             ></ImageButton>
 
 
@@ -102,6 +104,7 @@
         android:layout_weight="1"
         android:background="@color/white"
         android:elevation="8dp"
+        android:layout_marginBottom="20dp"
         >
 
         <EditText
@@ -114,6 +117,7 @@
             android:layout_margin="10dp"
             android:paddingLeft="60dp"
             android:id="@+id/message_input"
+            android:textColor="@color/black"
             ></EditText>
 
         <ImageButton
@@ -133,7 +137,7 @@
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:src="@drawable/stickericon"
-            android:background="null"
+            android:background="@null"
             app:tint="@color/black"
             android:layout_alignTop="@+id/message_input"
             android:layout_alignEnd="@id/message_input"
@@ -147,7 +151,7 @@
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:src="@drawable/galleryicon"
-            android:background="null"
+            android:background="@null"
             app:tint="@color/black"
             android:layout_alignTop="@id/message_input"
             android:layout_marginTop="12.5dp"
@@ -161,7 +165,7 @@
             android:layout_width="28dp"
             android:layout_height="28dp"
             android:src="@drawable/micicon"
-            android:background="null"
+            android:background="@null"
             app:tint="@color/black"
             android:layout_alignTop="@id/message_input"
             android:layout_marginTop="12.5dp"
