@@ -12,7 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.I230786">
         <activity
-            android:name=".highlight"
+            android:name=".callscreen"
+            android:exported="false" />
+        <activity
+            android:name=".friendstory"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -21,16 +24,17 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".highlight"
+            android:exported="true"></activity>
+        <activity
             android:name=".mystory"
-            android:exported="true">
-
-        </activity>
+            android:exported="true" />
         <activity
             android:name=".editstory"
-            android:exported="false"></activity>
+            android:exported="false" />
         <activity
             android:name=".chat"
-            android:exported="true"></activity>
+            android:exported="true" />
         <activity
             android:name=".inbox"
             android:exported="false" />
@@ -51,7 +55,7 @@
             android:exported="false" />
         <activity
             android:name=".splashscreen"
-            android:exported="false"></activity>
+            android:exported="false" />
         <activity
             android:name=".signup"
             android:exported="false" />
