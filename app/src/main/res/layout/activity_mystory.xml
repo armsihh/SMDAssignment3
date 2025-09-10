@@ -57,7 +57,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/myusername"
+            android:text="@string/username"
             android:textColor="@color/white"
             android:layout_toRightOf="@+id/dp"
             android:layout_below="@+id/timerbar"

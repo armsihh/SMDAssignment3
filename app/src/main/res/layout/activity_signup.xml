@@ -3,13 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:background="@color/bg_mauve">
 
     <RelativeLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:background="@color/bg_mauve"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:layout_marginTop="35dp"
+        android:layout_marginBottom="20dp">
 
         <ImageView
             android:layout_width="200dp"
@@ -48,13 +51,26 @@
         android:layout_centerHorizontal="true"
         android:layout_below="@+id/comment"
         android:layout_marginTop="20dp"
-        android:src="@drawable/camera"
+        android:src="@drawable/whitecircle"
         android:layout_marginBottom="10dp"
         android:id="@+id/dp"
         app:civ_border_width="0.75dp"
         app:civ_border_color="@color/black"
+        android:scaleType="fitCenter"
         ></de.hdodenhof.circleimageview.CircleImageView>
 
+        <ImageButton
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/camera"
+            android:background="@null"
+            android:layout_alignTop="@+id/dp"
+            android:layout_alignLeft="@+id/dp"
+            android:layout_margin="36dp"
+            android:scaleType="fitCenter"
+            app:tint="@color/grey"
+            android:id="@+id/camera"
+        ></ImageButton>
 
     <TextView
         android:layout_width="wrap_content"
@@ -72,7 +88,7 @@
         android:layout_height="30dp"
         android:hint="Enter Username"
         android:textColor="@color/white"
-        android:background="@drawable/textfieldwithborder"
+        android:background="@null"
         android:layout_below="@+id/usernamecmt"
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
@@ -106,7 +122,7 @@
         android:layout_height="30dp"
         android:hint="Enter First Name"
         android:textColor="@color/white"
-        android:background="@drawable/textfieldwithborder"
+        android:background="@null"
         android:layout_below="@+id/fnamecmt"
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
@@ -140,7 +156,7 @@
         android:layout_height="30dp"
         android:hint="Enter Last Name"
         android:textColor="@color/white"
-        android:background="@drawable/textfieldwithborder"
+        android:background="@null"
         android:layout_below="@+id/lnamecmt"
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
@@ -174,7 +190,7 @@
         android:layout_height="30dp"
         android:hint="Enter DOB"
         android:textColor="@color/white"
-        android:background="@drawable/textfieldwithborder"
+        android:background="@null"
         android:layout_below="@+id/dobcmt"
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
@@ -209,7 +225,7 @@
         android:layout_height="30dp"
         android:hint="Enter e-mail"
         android:textColor="@color/white"
-        android:background="@drawable/textfieldwithborder"
+        android:background="@null"
         android:layout_below="@+id/emailcmt"
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
@@ -243,7 +259,7 @@
         android:layout_height="30dp"
         android:hint="Enter Password"
         android:textColor="@color/white"
-        android:background="@drawable/textfieldwithborder"
+        android:background="@null"
         android:layout_below="@+id/pwcmt"
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"

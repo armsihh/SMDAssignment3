@@ -17,11 +17,6 @@
         <activity
             android:name=".friendstory"
             android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".highlight"
@@ -37,13 +32,21 @@
             android:exported="true" />
         <activity
             android:name=".inbox"
-            android:exported="false" />
+            android:exported="true" >
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".search"
             android:exported="false" />
         <activity
             android:name=".explore"
-            android:exported="false" />
+            android:exported="true">
+        </activity>
         <activity
             android:name=".home"
             android:exported="false" />

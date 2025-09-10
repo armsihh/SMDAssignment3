@@ -1,7 +1,24 @@
 <resources>
     <string name="app_name">i230786</string>
     <string name="friend1">yellowlittlesun</string>
+    <string name="friend2">karennne</string>
+    <string name="friend3">joshua_i</string>
+    <string name="friend4">martini_rod</string>
+    <string name="friend5">andrewwww_</string>
+    <string name="friend6">maxjacobson</string>
     <string name="msg1">helloooo</string>
     <string name="myusername">yellow_3to3</string>
     <string name="highlight1name">Hightlight 1</string>
+    <string name="username">yellow_3to3</string>
+    <string name="friendmsg1">Have a nice day!</string>
+    <string name="friendmsg2">I heard this movie is goo...</string>
+    <string name="friendmsg3">See you tomorrow!</string>
+    <string name="friendmsg4">sounds good 👍👍</string>
+    <string name="friendmsg5">The new design looks c...</string>
+    <string name="friendmsg6">Thank you, bro!</string>
+
+
+
+
+
 </resources>
