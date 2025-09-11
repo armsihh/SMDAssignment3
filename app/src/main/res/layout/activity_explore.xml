@@ -52,80 +52,79 @@
             ></ImageButton>
     </RelativeLayout>
 
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:weightSum="5"
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:orientation="horizontal"
-                android:weightSum="5"
-                android:layout_marginBottom="10dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginLeft="5dp"
-                android:layout_marginRight="5dp">
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Shop"
+                android:background="@drawable/greyborderbtn"
+                android:textColor="@color/iconcolor"
+                android:textSize="10dp"
+                android:layout_margin="2dp"
+                ></Button>
 
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Shop"
-                    android:background="@drawable/greyborderbtn"
-                    android:textColor="@color/iconcolor"
-                    android:textSize="10dp"
-                    android:layout_margin="2dp"
-                    ></Button>
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Style"
+                android:background="@drawable/greyborderbtn"
+                android:textColor="@color/iconcolor"
+                android:textSize="10dp"
+                android:layout_margin="2dp"
+                ></Button>
 
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Style"
-                    android:background="@drawable/greyborderbtn"
-                    android:textColor="@color/iconcolor"
-                    android:textSize="10dp"
-                    android:layout_margin="2dp"
-                    ></Button>
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Sports"
+                android:background="@drawable/greyborderbtn"
+                android:textColor="@color/iconcolor"
+                android:textSize="10dp"
+                android:layout_margin="2dp"
+                ></Button>
 
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Sports"
-                    android:background="@drawable/greyborderbtn"
-                    android:textColor="@color/iconcolor"
-                    android:textSize="10dp"
-                    android:layout_margin="2dp"
-                    ></Button>
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Auto"
+                android:background="@drawable/greyborderbtn"
+                android:textColor="@color/iconcolor"
+                android:textSize="10dp"
+                android:layout_margin="2dp"
+                ></Button>
 
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Auto"
-                    android:background="@drawable/greyborderbtn"
-                    android:textColor="@color/iconcolor"
-                    android:textSize="10dp"
-                    android:layout_margin="2dp"
-                    ></Button>
-
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="Music"
-                    android:background="@drawable/greyborderbtn"
-                    android:textColor="@color/iconcolor"
-                    android:textSize="10dp"
-                    android:layout_margin="2dp"
-                    ></Button>
-            </LinearLayout>
-
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Music"
+                android:background="@drawable/greyborderbtn"
+                android:textColor="@color/iconcolor"
+                android:textSize="10dp"
+                android:layout_margin="2dp"
+                ></Button>
         </LinearLayout>
 
-    <!-- Scrollable Grid Area -->
+    </LinearLayout>
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -235,13 +234,13 @@
                 ></ImageView>
 
             <ImageView
-                android:layout_width="131dp"
+                android:layout_width="0dp"
                 android:layout_height="120dp"
                 android:layout_row="5"
                 android:layout_column="0"
                 android:layout_columnWeight="1"
                 android:scaleType="centerCrop"
-                android:src="@drawable/img3"></ImageView>
+                android:src="@drawable/img3" />
 
             <ImageView
                 android:layout_width="0dp"
@@ -250,8 +249,7 @@
                 android:layout_column="1"
                 android:layout_columnWeight="1"
                 android:scaleType="centerCrop"
-                android:src="@drawable/img1"
-                ></ImageView>
+                android:src="@drawable/img1" />
 
             <ImageView
                 android:layout_width="0dp"
@@ -260,8 +258,8 @@
                 android:layout_column="2"
                 android:layout_columnWeight="1"
                 android:scaleType="centerCrop"
-                android:src="@drawable/img12"
-                ></ImageView>
+                android:src="@drawable/img12" />
+
 
         </GridLayout>
     </ScrollView>

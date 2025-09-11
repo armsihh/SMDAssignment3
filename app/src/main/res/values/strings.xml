@@ -6,6 +6,8 @@
     <string name="friend4">martini_rod</string>
     <string name="friend5">andrewwww_</string>
     <string name="friend6">maxjacobson</string>
+    <string name="friend7">internshala</string>
+    <string name="friend8">kyan.coleman</string>
     <string name="msg1">helloooo</string>
     <string name="myusername">yellow_3to3</string>
     <string name="highlight1name">Hightlight 1</string>
@@ -16,9 +18,6 @@
     <string name="friendmsg4">sounds good 👍👍</string>
     <string name="friendmsg5">The new design looks c...</string>
     <string name="friendmsg6">Thank you, bro!</string>
-
-
-
 
 
 </resources>

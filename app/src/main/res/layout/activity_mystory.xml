@@ -191,6 +191,7 @@
             android:layout_alignParentLeft="true"
             android:layout_marginLeft="20dp"
             android:id="@+id/viewers"
+            android:scaleType="fitCenter"
             ></ImageButton>
         <TextView
             android:layout_width="70dp"
