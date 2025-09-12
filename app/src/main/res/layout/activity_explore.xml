@@ -284,6 +284,7 @@
             app:tint="@color/iconcolor"
             android:background="@null"
             android:scaleType="fitCenter"
+            android:id="@+id/homebtn"
             ></ImageButton>
 
         <ImageButton
@@ -294,6 +295,7 @@
             app:tint="@color/bg_mauve"
             android:background="@null"
             android:scaleType="fitCenter"
+            android:id="@+id/searchbtn"
             ></ImageButton>
 
         <ImageButton
@@ -304,17 +306,19 @@
             app:tint="@color/iconcolor"
             android:background="@null"
             android:scaleType="fitCenter"
+            android:id="@+id/newpostbtn"
             ></ImageButton>
 
         <ImageButton
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_weight="1"
-            android:src="@drawable/notificon"
+            android:src="@drawable/likeicon"
             app:tint="@color/iconcolor"
             android:background="@null"
             android:scaleType="fitCenter"
             android:layout_margin="10dp"
+            android:id="@+id/notifbtn"
             ></ImageButton>
 
         <LinearLayout
@@ -326,10 +330,10 @@
             <de.hdodenhof.circleimageview.CircleImageView
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:src="@drawable/pfp2"
+                android:src="@drawable/mypfp"
                 android:background="@null"
                 android:scaleType="centerCrop"
-                android:id="@+id/profilebtn"
+                android:id="@+id/myaccbtn"
                 ></de.hdodenhof.circleimageview.CircleImageView>
         </LinearLayout>
 

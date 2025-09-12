@@ -11,7 +11,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:background="@color/white"
         android:orientation="vertical"
-        android:layout_marginTop="35dp"
+        android:layout_marginTop="25dp"
         android:layout_marginBottom="20dp">
 
         <de.hdodenhof.circleimageview.CircleImageView
@@ -19,7 +19,7 @@
             android:layout_height="100dp"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
-            android:src="@drawable/pfp2"
+            android:src="@drawable/mypfp"
             android:layout_marginBottom="10dp"
             android:id="@+id/dp"
             android:layout_centerInParent="true"

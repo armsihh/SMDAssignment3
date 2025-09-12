@@ -1,6 +1,8 @@
 package com.example.i230786
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.RelativeLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -12,5 +14,10 @@ class inbox : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_inbox)
 
+        var chatpg = findViewById<RelativeLayout>(R.id.dm1)
+        chatpg.setOnClickListener {
+            val intent = Intent(this, chat::class.java)
+            startActivity(intent)
+        }
     }
 }

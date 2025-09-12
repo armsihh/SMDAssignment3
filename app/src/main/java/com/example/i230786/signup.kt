@@ -13,6 +13,7 @@ class signup : AppCompatActivity() {
         enableEdgeToEdge()
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         setContentView(R.layout.activity_signup)
+
         var btntosigninoptions = findViewById<ImageButton>(R.id.backbtn)
 
 

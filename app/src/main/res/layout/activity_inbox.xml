@@ -15,7 +15,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:gravity="center"
-        android:layout_marginTop="35dp">
+        android:layout_marginTop="25dp">
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -101,7 +101,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:layout_marginBottom="5dp">
+                    android:layout_marginBottom="5dp"
+                    android:id="@+id/dm1">
 
                     <ImageView
                         android:layout_width="60dp"
@@ -114,7 +115,7 @@
                     <de.hdodenhof.circleimageview.CircleImageView
                         android:layout_width="52dp"
                         android:layout_height="52dp"
-                        android:src="@drawable/pfp2"
+                        android:src="@drawable/mypfp"
                         android:background="@null"
                         android:id="@+id/friend1pfp"
                         android:layout_alignLeft="@id/friend1pfpbase"
@@ -170,7 +171,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:layout_marginBottom="5dp">
+                    android:layout_marginBottom="5dp"
+                    android:id="@+id/dm2">
 
                     <ImageView
                         android:layout_width="60dp"
@@ -239,7 +241,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:layout_marginBottom="5dp">
+                    android:layout_marginBottom="5dp"
+                    android:id="@+id/dm3">
 
                     <ImageView
                         android:layout_width="60dp"
@@ -252,7 +255,7 @@
                     <de.hdodenhof.circleimageview.CircleImageView
                         android:layout_width="52dp"
                         android:layout_height="52dp"
-                        android:src="@drawable/pfp4"
+                        android:src="@drawable/pfp2"
                         android:background="@null"
                         android:id="@+id/friend3pfp"
                         android:layout_alignLeft="@id/friend3pfpbase"
@@ -308,7 +311,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:layout_marginBottom="5dp">
+                    android:layout_marginBottom="5dp"
+                    android:id="@+id/dm4">
 
                     <ImageView
                         android:layout_width="60dp"
@@ -377,7 +381,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:layout_marginBottom="5dp">
+                    android:layout_marginBottom="5dp"
+                    android:id="@+id/dm5">
 
                     <ImageView
                         android:layout_width="60dp"
@@ -446,7 +451,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:layout_marginBottom="5dp">
+                    android:layout_marginBottom="5dp"
+                    android:id="@+id/dm6">
 
                     <ImageView
                         android:layout_width="60dp"

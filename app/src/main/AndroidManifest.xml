@@ -12,18 +12,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.I230786">
         <activity
+            android:name=".myaccount"
+            android:exported="false" >
+        </activity>
+        <activity
             android:name=".friendfollow"
-            android:exported="true">
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
+            android:exported="false">
 
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
         </activity>
         <activity
             android:name=".friendfollowing"
-            android:exported="true">
-        </activity>
+            android:exported="false"></activity>
         <activity
             android:name=".followingnotif"
             android:exported="false" />
@@ -32,22 +31,22 @@
             android:exported="false" />
         <activity
             android:name=".friendstory"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".highlight"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".mystory"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".editstory"
             android:exported="false" />
         <activity
             android:name=".chat"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".inbox"
-            android:exported="true"></activity>
+            android:exported="false" />
         <activity
             android:name=".search"
             android:exported="false" />
@@ -56,7 +55,8 @@
             android:exported="true" />
         <activity
             android:name=".home"
-            android:exported="false" />
+            android:exported="false">
+        </activity>
         <activity
             android:name=".login"
             android:exported="false" />
@@ -65,7 +65,14 @@
             android:exported="false" />
         <activity
             android:name=".splashscreen"
-            android:exported="false" />
+            android:exported="true"
+            >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".signup"
             android:exported="false" />

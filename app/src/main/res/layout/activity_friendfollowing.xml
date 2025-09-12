@@ -16,7 +16,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:gravity="center"
-        android:layout_marginTop="35dp">
+        android:layout_marginTop="25dp">
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -791,6 +791,7 @@
                 app:tint="@color/iconcolor"
                 android:background="@null"
                 android:scaleType="fitCenter"
+                android:id="@+id/homebtn"
                 ></ImageButton>
 
             <ImageButton
@@ -801,6 +802,7 @@
                 app:tint="@color/bg_mauve"
                 android:background="@null"
                 android:scaleType="fitCenter"
+                android:id="@+id/searchbtn"
                 ></ImageButton>
 
             <ImageButton
@@ -811,24 +813,27 @@
                 app:tint="@color/iconcolor"
                 android:background="@null"
                 android:scaleType="fitCenter"
+                android:id="@+id/newpostbtn"
                 ></ImageButton>
 
             <ImageButton
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:layout_weight="1"
-                android:src="@drawable/notificon"
+                android:src="@drawable/likeicon"
                 app:tint="@color/iconcolor"
                 android:background="@null"
                 android:scaleType="fitCenter"
                 android:layout_margin="10dp"
+                android:id="@+id/notifbtn"
                 ></ImageButton>
 
             <RelativeLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:gravity="center">
+                android:gravity="center"
+                >
 
                 <ImageView
                     android:layout_width="60dp"
@@ -836,25 +841,26 @@
                     android:src="@drawable/mauvebordercircle"
                     android:background="@null"
                     android:layout_margin="7.5dp"
-                    android:id="@+id/friend1pfpbase"
+                    android:id="@+id/mypfbase"
                     android:layout_centerVertical="true"></ImageView>
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:layout_width="60dp"
                     android:layout_height="60dp"
-                    android:src="@drawable/pfp2"
+                    android:src="@drawable/mypfp"
                     android:background="@null"
-                    android:id="@+id/friend1pfp"
-                    android:layout_alignLeft="@id/friend1pfpbase"
-                    android:layout_alignTop="@id/friend1pfpbase"
-                    android:layout_alignRight="@id/friend1pfpbase"
-                    android:layout_alignBottom="@id/friend1pfpbase"
+                    android:id="@+id/myaccbtn"
+                    android:layout_alignLeft="@id/mypfbase"
+                    android:layout_alignTop="@id/mypfbase"
+                    android:layout_alignRight="@id/mypfbase"
+                    android:layout_alignBottom="@id/mypfbase"
                     android:layout_margin="2dp"
                     ></de.hdodenhof.circleimageview.CircleImageView>
             </RelativeLayout>
 
         </LinearLayout>
     </RelativeLayout>
+
 </LinearLayout>
 
 

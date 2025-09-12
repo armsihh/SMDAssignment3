@@ -83,7 +83,7 @@
                     <de.hdodenhof.circleimageview.CircleImageView
                         android:layout_width="52dp"
                         android:layout_height="52dp"
-                        android:src="@drawable/pfp2"
+                        android:src="@drawable/mypfp"
                         android:background="@null"
                         android:id="@+id/friend1pfp"
                         android:layout_alignLeft="@id/friend1pfpbase"

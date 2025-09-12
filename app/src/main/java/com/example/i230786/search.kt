@@ -12,5 +12,6 @@ class search : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_search)
 
+
     }
 }
