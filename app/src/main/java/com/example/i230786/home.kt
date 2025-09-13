@@ -3,6 +3,7 @@ package com.example.i230786
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageButton
+import android.widget.RelativeLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -24,6 +25,7 @@ class home : AppCompatActivity() {
         var camerapg=findViewById<ImageButton>(R.id.camerabtn)
         var mystorypg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.urstory)
         var friendstorypg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.friend1story)
+        var friendaccbtn=findViewById<RelativeLayout>(R.id.post2head)
 
         /*homepg.setOnClickListener {
             val intent1 = Intent(this, home::class.java)
@@ -36,10 +38,10 @@ class home : AppCompatActivity() {
             startActivity(intent1)
         }
 
-        /*newpostpg.setOnClickListener {
+        newpostpg.setOnClickListener {
             val intent1 = Intent(this, createpost::class.java)
             startActivity(intent1)
-        }*/
+        }
 
         notifpg.setOnClickListener {
             val intent1 = Intent(this, followingnotif::class.java)
@@ -56,10 +58,10 @@ class home : AppCompatActivity() {
             startActivity(intent1)
         }
 
-        /*camerapg.setOnClickListener {
-            val intent1 = Intent(this, camerapg::class.java)
+        camerapg.setOnClickListener {
+            val intent1 = Intent(this, storycamera::class.java)
             startActivity(intent1)
-        }*/
+        }
 
         mystorypg.setOnClickListener {
             val intent1 = Intent(this, mystory::class.java)
@@ -71,7 +73,10 @@ class home : AppCompatActivity() {
             startActivity(intent1)
         }
 
-
+        friendaccbtn.setOnClickListener {
+            var intent=Intent(this, friendfollow::class.java)
+            startActivity(intent)
+        }
 
     }
 }

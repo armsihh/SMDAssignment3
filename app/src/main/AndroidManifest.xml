@@ -12,17 +12,23 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.I230786">
         <activity
+            android:name=".createpost"
+            android:exported="false" />
+        <activity
+            android:name=".editprofile"
+            android:exported="false" />
+        <activity
+            android:name=".storycamera"
+            android:exported="false" />
+        <activity
             android:name=".myaccount"
-            android:exported="false" >
-        </activity>
+            android:exported="false" />
         <activity
             android:name=".friendfollow"
-            android:exported="false">
-
-        </activity>
+            android:exported="false" />
         <activity
             android:name=".friendfollowing"
-            android:exported="false"></activity>
+            android:exported="false" />
         <activity
             android:name=".followingnotif"
             android:exported="false" />
@@ -55,8 +61,7 @@
             android:exported="true" />
         <activity
             android:name=".home"
-            android:exported="false">
-        </activity>
+            android:exported="false" />
         <activity
             android:name=".login"
             android:exported="false" />
@@ -65,8 +70,7 @@
             android:exported="false" />
         <activity
             android:name=".splashscreen"
-            android:exported="true"
-            >
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

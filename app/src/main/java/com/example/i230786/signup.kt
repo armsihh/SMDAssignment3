@@ -14,12 +14,10 @@ class signup : AppCompatActivity() {
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         setContentView(R.layout.activity_signup)
 
-        var btntosigninoptions = findViewById<ImageButton>(R.id.backbtn)
+        var back = findViewById<ImageButton>(R.id.backbtn)
 
 
-        btntosigninoptions.setOnClickListener {
-            val intent = Intent(this, signinoptions::class.java)
-            startActivity(intent)
+        back.setOnClickListener {
             finish()
         }
 

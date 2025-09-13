@@ -2,10 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".friendfollowing"
     android:weightSum="10"
     android:orientation="vertical"
     android:background="@color/white">
@@ -234,7 +232,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Huang Renjun"
+                        android:text="@string/myname"
                         android:textStyle="bold"
                         android:textSize="16dp"
                         android:layout_marginTop="8dp"
@@ -244,7 +242,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Digital goodies designer @pixsells\nEverything is designed."
+                        android:text="@string/mybio"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp"
                         android:id="@+id/bio"

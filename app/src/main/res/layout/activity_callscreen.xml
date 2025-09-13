@@ -64,6 +64,7 @@
                 app:tint="@android:color/white"
                 android:scaleType="fitCenter"
                 android:layout_margin="20dp"
+                android:id="@+id/msgsbtn"
                 ></ImageButton>
 
             <ImageButton

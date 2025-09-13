@@ -13,6 +13,11 @@
     <string name="friend11">bashogayi</string>
     <string name="msg1">helloooo</string>
     <string name="myusername">yellow_3to3</string>
+    <string name="myname">Huang Renjun</string>
+    <string name="mybio">Digital goodies designer @pixsells\nEverything is designed.</string>
+    <string name="myemail">yellow@gmail.com</string>
+    <string name="myphone">+1 202 555 0127</string>
+    <string name="mygender">Male</string>
     <string name="highlight1name">Hightlight 1</string>
     <string name="username">yellow_3to3</string>
     <string name="friendmsg1">Have a nice day!</string>
@@ -23,5 +28,6 @@
     <string name="friendmsg6">Thank you, bro!</string>
     <string name="caption1">The game in Japan was amazing and I want to share some photos.</string>
     <string name="caption2">hi why are you scrolling</string>
+    <string name="location">Internshala, B-610, Untech Business Zone...</string>
 
 </resources>

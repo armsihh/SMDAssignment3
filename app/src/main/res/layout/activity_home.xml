@@ -378,7 +378,6 @@
 
             <!--post1-->
             <LinearLayout
-                xmlns:android="http://schemas.android.com/apk/res/android"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -468,15 +467,15 @@
 
                         <ImageButton
                             android:id="@+id/likebtn1"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:src="@drawable/likeicon"
-                            android:background="@null"
-                            app:tint="@color/black"
-                            android:scaleType="fitCenter"
-                            android:layout_marginRight="5dp"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
                             android:layout_alignParentLeft="true"
-                            ></ImageButton>
+                            android:layout_marginLeft="4dp"
+                            android:layout_marginRight="5dp"
+                            android:background="@null"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/likeicon"
+                            app:tint="@color/black"></ImageButton>
 
                         <ImageButton
                             android:id="@+id/commentbtn1"
@@ -596,7 +595,6 @@
                 android:id="@+id/post2"
                 android:layout_marginBottom="10dp">
 
-                <!-- Part 1: Username + PFP -->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -608,7 +606,7 @@
                         android:id="@+id/post2pfp"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:src="@drawable/pfp9"
+                        android:src="@drawable/pfp8"
                         ></de.hdodenhof.circleimageview.CircleImageView>
 
                     <TextView
@@ -616,12 +614,26 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_toRightOf="@id/post2pfp"
+                        android:layout_alignTop="@id/post2pfp"
+                        android:layout_alignBottom="@id/post2pfp"
                         android:layout_marginStart="10dp"
-                        android:text="@string/friend10"
+                        android:text="@string/friend8"
                         android:textStyle="bold"
                         android:textSize="15sp"
                         android:layout_centerVertical="true"
+                        android:gravity="center"
                         ></TextView>
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/verfied_badge_small"
+                        android:layout_toEndOf="@+id/post2username"
+                        android:layout_alignTop="@id/post2username"
+                        android:layout_alignBottom="@id/post2username"
+                        android:gravity="center"
+                        android:layout_marginTop="4dp"
+                        app:tint="@color/blue"
+                        ></ImageView>
                 </RelativeLayout>
 
                 <!-- Part 2: Post Image (scrollable horizontally if multiple) -->
@@ -777,7 +789,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/friend10"
+                        android:text="@string/friend8"
                         android:textColor="@color/black"
                         android:textSize="15dp"
                         android:textStyle="bold"

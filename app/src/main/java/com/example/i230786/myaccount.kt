@@ -23,6 +23,8 @@ class myaccount : AppCompatActivity()
         var notifpg=findViewById<ImageButton>(R.id.notifbtn)
         var myaccountpg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
         var hlpage=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.hl1)
+        var storypg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.profile_pic)
+        var editpg=findViewById<ImageView>(R.id.editprofilebtn)
 
         homepg.setOnClickListener {
             val intent1 = Intent(this, home::class.java)
@@ -35,10 +37,10 @@ class myaccount : AppCompatActivity()
             startActivity(intent1)
         }
 
-        /*newpostpg.setOnClickListener {
+        newpostpg.setOnClickListener {
             val intent1 = Intent(this, createpost::class.java)
             startActivity(intent1)
-        }*/
+        }
 
         notifpg.setOnClickListener {
             val intent1 = Intent(this, followingnotif::class.java)
@@ -53,6 +55,16 @@ class myaccount : AppCompatActivity()
         hlpage.setOnClickListener {
             val intent1 = Intent(this, highlight::class.java)
             startActivity(intent1)
+        }
+
+        storypg.setOnClickListener {
+            val intent=Intent(this, mystory::class.java)
+            startActivity(intent)
+        }
+
+        editpg.setOnClickListener {
+            var intent=Intent(this,editprofile::class.java)
+            startActivity(intent)
         }
     }
 }

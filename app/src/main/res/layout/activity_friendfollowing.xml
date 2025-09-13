@@ -46,7 +46,7 @@
             android:background="@null"
             app:tint="@color/black"
             android:scaleType="fitCenter"
-            android:id="@+id/backbutton"
+            android:id="@+id/backbtn"
             android:layout_toLeftOf="@+id/username"
             android:layout_marginRight="100dp"
             ></ImageButton>
@@ -344,7 +344,7 @@
                         android:gravity="center">
 
                         <ImageButton
-                            android:id="@+id/followingbutton"
+                            android:id="@+id/followingbtn"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:src="@drawable/greybutton"
@@ -364,8 +364,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:src="@drawable/chevron_down"
-                            android:layout_alignEnd="@id/followingbutton"
-                            android:layout_alignTop="@id/followingbutton"
+                            android:layout_alignEnd="@id/followingbtn"
+                            android:layout_alignTop="@id/followingbtn"
                             android:layout_marginTop="8dp"
                             android:layout_marginRight="8dp"
                             ></ImageView>

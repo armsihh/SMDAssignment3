@@ -35,7 +35,7 @@
             android:background="@null"
             app:tint="@color/iconcolor"
             android:scaleType="fitCenter"
-            android:id="@+id/backbutton"
+            android:id="@+id/backbtn"
             android:layout_toLeftOf="@+id/username"
             android:layout_marginRight="100dp"
             ></ImageButton>

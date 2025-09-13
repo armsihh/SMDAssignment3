@@ -19,6 +19,8 @@ class friendfollowing : AppCompatActivity() {
         var newpostpg=findViewById<ImageButton>(R.id.newpostbtn)
         var notifpg=findViewById<ImageButton>(R.id.notifbtn)
         var myaccountpg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
+        var followbtn=findViewById<ImageButton>(R.id.followingbtn)
+        var backbtn=findViewById<ImageButton>(R.id.backbtn)
 
         homepg.setOnClickListener {
             val intent1 = Intent(this, home::class.java)
@@ -31,10 +33,10 @@ class friendfollowing : AppCompatActivity() {
             startActivity(intent1)
         }
 
-        /*newpostpg.setOnClickListener {
+        newpostpg.setOnClickListener {
             val intent1 = Intent(this, createpost::class.java)
             startActivity(intent1)
-        }*/
+        }
 
         notifpg.setOnClickListener {
             val intent1 = Intent(this, followingnotif::class.java)
@@ -46,5 +48,14 @@ class friendfollowing : AppCompatActivity() {
             startActivity(intent1)
         }
 
+        followbtn.setOnClickListener {
+           var intent = Intent(this, friendfollow::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        backbtn.setOnClickListener {
+            finish()
+        }
     }
 }

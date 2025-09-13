@@ -15,7 +15,7 @@
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/storybg"
+        android:src="@drawable/img27"
         android:backgroundTint="@color/black"
         android:scaleType="fitCenter"
         ></ImageView>
@@ -66,17 +66,6 @@
             android:layout_gravity="center"
             android:id="@+id/username"
             ></TextView>
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:background="@drawable/verfied_badge_small"
-            android:backgroundTint="@color/white"
-            android:layout_toRightOf="@+id/username"
-            android:layout_below="@+id/timerbar"
-            android:layout_alignTop="@+id/username"
-            android:id="@+id/badge"
-            android:layout_marginLeft="5dp"
-            ></de.hdodenhof.circleimageview.CircleImageView>
     </RelativeLayout>
 
 

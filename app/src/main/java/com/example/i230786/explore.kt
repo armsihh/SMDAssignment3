@@ -33,10 +33,10 @@ class explore : AppCompatActivity() {
             startActivity(intent1)
         }*/
 
-        /*newpostpg.setOnClickListener {
+        newpostpg.setOnClickListener {
             val intent1 = Intent(this, createpost::class.java)
             startActivity(intent1)
-        }*/
+        }
 
         notifpg.setOnClickListener {
             val intent1 = Intent(this, followingnotif::class.java)
