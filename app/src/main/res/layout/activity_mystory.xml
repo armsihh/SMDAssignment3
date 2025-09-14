@@ -12,6 +12,7 @@
     android:layout_marginBottom="20dp"
     >
 
+    <!--bg-->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -20,11 +21,14 @@
         android:scaleType="fitCenter"
         ></ImageView>
 
+    <!--top bar-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@android:color/transparent"
         >
+
+        <!--line for story-->
         <View
             android:layout_width="match_parent"
             android:layout_height="2dp"
@@ -34,6 +38,8 @@
             android:layout_marginTop="30dp"
             android:id="@+id/timerbar"
             ></View>
+
+        <!--close btn-->
         <ImageButton
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -45,6 +51,8 @@
             android:layout_below="@+id/timerbar"
             android:id="@+id/closebtn"
             ></ImageButton>
+
+        <!--pfp and un-->
         <de.hdodenhof.circleimageview.CircleImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
@@ -69,12 +77,15 @@
     </RelativeLayout>
 
 
+    <!--btm bar-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="70dp"
         android:backgroundTint="@android:color/transparent"
         android:layout_alignParentBottom="true"
         >
+
+        <!--right buttons-->
         <ImageButton
             android:layout_width="30dp"
             android:layout_height="30dp"
@@ -172,6 +183,8 @@
             android:id="@+id/reelstxt"
             android:layout_marginLeft="-20dp"
             ></TextView>
+
+        <!--left activity-->
         <ImageButton
             android:layout_width="70dp"
             android:layout_height="30dp"

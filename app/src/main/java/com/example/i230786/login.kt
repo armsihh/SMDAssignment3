@@ -13,7 +13,7 @@ class login : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_login)
 
-        var signuptxt = findViewById<TextView>(R.id.signupcmt)
+        var signuptxt = findViewById<TextView>(R.id.signupbtn)
         var loginbtn = findViewById<ImageButton>(R.id.loginbtn)
 
         signuptxt.setOnClickListener {

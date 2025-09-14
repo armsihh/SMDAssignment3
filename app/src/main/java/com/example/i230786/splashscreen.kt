@@ -11,12 +11,11 @@ import androidx.appcompat.app.AppCompatActivity
 @SuppressLint("CustomSplashScreen")
 class splashscreen : AppCompatActivity() {
 
-    private val SPLASH_TIMEOUT: Long = 3000
+    private val SPLASH_TIMEOUT: Long = 1200
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splashscreen)
-        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 
         Handler(Looper.getMainLooper()).postDelayed({
             val intent = Intent(this@splashscreen, signinoptions::class.java) // Target is signup

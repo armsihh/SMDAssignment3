@@ -10,6 +10,7 @@
     android:layout_marginTop="25dp"
     android:layout_marginBottom="20dp">
 
+    <!--bg-->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -18,11 +19,7 @@
         android:scaleType="fitCenter"
         ></ImageView>
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@android:color/transparent"
-        >
+    <!--story wali lines-->
         <View
             android:layout_width="82.5dp"
             android:layout_height="2dp"
@@ -60,6 +57,8 @@
             android:id="@+id/t4"
             android:layout_toRightOf="@id/t3"
             ></View>
+
+    <!--close btn-->
         <ImageButton
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -71,6 +70,8 @@
             android:layout_below="@+id/t1"
             android:id="@+id/closebtn"
             ></ImageButton>
+
+    <!--pfp-->
         <de.hdodenhof.circleimageview.CircleImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
@@ -80,7 +81,9 @@
             android:layout_marginLeft="20dp"
             android:id="@+id/dp"
             ></de.hdodenhof.circleimageview.CircleImageView>
-        <TextView
+
+    <!--username-->
+    <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/friend3"
@@ -94,12 +97,14 @@
             android:textSize="15dp"
             ></TextView>
 
+    <!--bottom bar-->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:backgroundTint="@android:color/transparent"
             android:layout_alignParentBottom="true"
             >
+            <!--reply-->
             <EditText
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
@@ -116,6 +121,7 @@
                 android:layout_toLeftOf="@+id/sharebtn"
                 ></EditText>
 
+            <!--cam-->
             <ImageButton
                 android:layout_width="40dp"
                 android:layout_height="40dp"
@@ -129,6 +135,7 @@
                 android:layout_marginLeft="7dp"
                 ></ImageButton>
 
+            <!--options-->
             <ImageButton
                 android:layout_width="30dp"
                 android:layout_height="30dp"
@@ -142,6 +149,8 @@
                 android:layout_alignTop="@+id/storyreply"
                 android:layout_marginTop="10dp"
                 ></ImageButton>
+
+            <!--share-->
             <ImageButton
                 android:layout_width="30dp"
                 android:layout_height="30dp"
@@ -156,6 +165,6 @@
                 android:layout_marginTop="10dp"
                 ></ImageButton>
 
-        </RelativeLayout>
+
     </RelativeLayout>
 </RelativeLayout>

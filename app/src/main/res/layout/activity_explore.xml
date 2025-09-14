@@ -4,8 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/white">
+    android:background="@color/white"
+    android:id="@+id/explorescreen">
 
+    <!--top search bar-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -15,15 +17,14 @@
         android:layout_marginTop="35dp">
 
         <EditText
-            android:layout_width="325dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:hint="Search"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
             android:background="@drawable/textfieldwithborder"
             android:paddingLeft="40dp"
-            android:textColorHint="@color/iconcolor"
+            android:textColorHint="@color/grey"
             android:id="@+id/searchbar"
-            android:layout_marginLeft="10dp"
+            android:text="@string/friend7"
+            android:layout_marginRight="35dp"
             ></EditText>
         <ImageButton
             android:layout_width="wrap_content"
@@ -44,87 +45,92 @@
             android:background="@null"
             app:tint="@color/iconcolor"
             android:layout_marginStart="8dp"
-            android:layout_toRightOf="@+id/searchbar"
+            android:layout_alignParentEnd="true"
             android:scaleType="fitCenter"
             android:layout_alignTop="@+id/searchbar"
-            android:layout_marginTop="3dp"
-            android:layout_marginRight="10dp"
+            android:layout_alignBottom="@id/searchbar"
             ></ImageButton>
     </RelativeLayout>
 
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
+    <!--tabs-->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:orientation="horizontal"
-            android:weightSum="5"
-            android:layout_marginBottom="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:text="Shop"
-                android:background="@drawable/greyborderbtn"
-                android:textColor="@color/iconcolor"
-                android:textSize="10dp"
-                android:layout_margin="2dp"
-                ></Button>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:orientation="horizontal"
+                android:weightSum="5"
+                android:layout_marginBottom="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginLeft="5dp"
+                android:layout_marginRight="5dp">
 
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:text="Style"
-                android:background="@drawable/greyborderbtn"
-                android:textColor="@color/iconcolor"
-                android:textSize="10dp"
-                android:layout_margin="2dp"
-                ></Button>
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Shop"
+                    android:background="@drawable/greyborderbtn"
+                    android:textColor="@color/iconcolor"
+                    android:textSize="10dp"
+                    android:layout_margin="2dp"
+                    ></Button>
 
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:text="Sports"
-                android:background="@drawable/greyborderbtn"
-                android:textColor="@color/iconcolor"
-                android:textSize="10dp"
-                android:layout_margin="2dp"
-                ></Button>
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Style"
+                    android:background="@drawable/greyborderbtn"
+                    android:textColor="@color/iconcolor"
+                    android:textSize="10dp"
+                    android:layout_margin="2dp"
+                    ></Button>
 
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:text="Auto"
-                android:background="@drawable/greyborderbtn"
-                android:textColor="@color/iconcolor"
-                android:textSize="10dp"
-                android:layout_margin="2dp"
-                ></Button>
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Sports"
+                    android:background="@drawable/greyborderbtn"
+                    android:textColor="@color/iconcolor"
+                    android:textSize="10dp"
+                    android:layout_margin="2dp"
+                    ></Button>
 
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:text="Music"
-                android:background="@drawable/greyborderbtn"
-                android:textColor="@color/iconcolor"
-                android:textSize="10dp"
-                android:layout_margin="2dp"
-                ></Button>
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Auto"
+                    android:background="@drawable/greyborderbtn"
+                    android:textColor="@color/iconcolor"
+                    android:textSize="10dp"
+                    android:layout_margin="2dp"
+                    ></Button>
+
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Music"
+                    android:background="@drawable/greyborderbtn"
+                    android:textColor="@color/iconcolor"
+                    android:textSize="10dp"
+                    android:layout_margin="2dp"
+                    ></Button>
+            </LinearLayout>
+
         </LinearLayout>
+    </RelativeLayout>
 
-    </LinearLayout>
-
+    <!--grid for imgs-->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -264,6 +270,7 @@
         </GridLayout>
     </ScrollView>
 
+    <!--bottom nav-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"

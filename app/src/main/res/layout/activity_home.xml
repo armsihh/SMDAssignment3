@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:weightSum="10"
-    android:background="@color/white">
+    android:background="@color/white"
+    android:id="@+id/homescreen">
 
     <!--top bar-->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:id="@+id/topbar">
 
+        <!--logo-->
         <ImageView
             android:id="@+id/logo"
             android:layout_width="100dp"
@@ -24,6 +26,7 @@
             android:layout_centerInParent="true"
             ></ImageView>
 
+        <!--btns-->
         <ImageButton
             android:id="@+id/camerabtn"
             android:layout_width="30dp"
@@ -72,11 +75,13 @@
     </RelativeLayout>
 
 
+    <!--middle scroll part-->
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="8"
-        android:fillViewport="true">
+        android:layout_height="wrap_content"
+        android:fillViewport="true"
+        android:layout_below="@+id/topbar"
+        android:layout_above="@+id/bottombar">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -291,7 +296,7 @@
                             ></ImageView>
 
                         <de.hdodenhof.circleimageview.CircleImageView
-                            android:id="@+id/urstory"
+                            android:id="@+id/friend3story"
                             android:layout_width="100dp"
                             android:layout_height="100dp"
                             android:scaleType="centerCrop"
@@ -307,9 +312,9 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_below="@+id/urstory"
-                            android:layout_alignLeft="@+id/urstory"
-                            android:layout_alignRight="@+id/urstory"
+                            android:layout_below="@+id/friend3story"
+                            android:layout_alignLeft="@+id/friend3story"
+                            android:layout_alignRight="@+id/friend3story"
                             android:text="@string/friend10"
                             android:textSize="14dp"
                             android:gravity="center"
@@ -385,7 +390,7 @@
                 android:id="@+id/post1"
                 android:layout_marginBottom="10dp">
 
-                <!-- Part 1: Username + PFP -->
+                <!--un and pfp-->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -413,7 +418,7 @@
                         ></TextView>
                 </RelativeLayout>
 
-                <!-- Part 2: Post Image (scrollable horizontally if multiple) -->
+               <!--post img-->
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -448,8 +453,7 @@
                     </LinearLayout>
                 </HorizontalScrollView>
 
-
-                <!-- Part 3: Action Buttons (like, comment, share, save) -->
+                <!--like, comment, share, save btns-->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -501,6 +505,23 @@
                             android:layout_marginRight="5dp"
                             ></ImageButton>
 
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:src="@drawable/options"
+                            app:tint="@color/lightgrey"
+                            android:layout_centerInParent="true"
+                            android:id="@+id/scrolldots1"
+                            ></ImageView>
+                        <ImageView
+                            android:layout_width="6dp"
+                            android:layout_height="6dp"
+                            android:src="@drawable/mauvecircle"
+                            android:layout_alignStart="@+id/scrolldots1"
+                            android:layout_alignTop="@+id/scrolldots1"
+                            android:layout_marginTop="22dp"
+                            android:layout_marginLeft="12dp"
+                            ></ImageView>
                         <ImageButton
                             android:id="@+id/savebtn1"
                             android:layout_width="40dp"
@@ -517,7 +538,7 @@
 
                 </LinearLayout>
 
-                <!-- Part 4: Likes -->
+                <!--liked by-->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -552,7 +573,7 @@
                         ></TextView>
                 </RelativeLayout>
 
-                <!-- Part 5: Caption -->
+                <!--caption-->
                 <RelativeLayout
                     android:id="@+id/post1Caption"
                     android:layout_width="match_parent"
@@ -587,7 +608,6 @@
 
             <!--post 2-->
             <LinearLayout
-                xmlns:android="http://schemas.android.com/apk/res/android"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -595,6 +615,7 @@
                 android:id="@+id/post2"
                 android:layout_marginBottom="10dp">
 
+                <!--un and pfp-->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -636,7 +657,7 @@
                         ></ImageView>
                 </RelativeLayout>
 
-                <!-- Part 2: Post Image (scrollable horizontally if multiple) -->
+                <!--post img-->
                 <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -671,8 +692,7 @@
                     </LinearLayout>
                 </HorizontalScrollView>
 
-
-                <!-- Part 3: Action Buttons (like, comment, share, save) -->
+                <!--like, comment, share, save btns-->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -724,6 +744,24 @@
                             android:layout_marginRight="5dp"
                             ></ImageButton>
 
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:src="@drawable/options"
+                            app:tint="@color/lightgrey"
+                            android:layout_centerInParent="true"
+                            android:id="@+id/scrolldots2"
+                            ></ImageView>
+                        <ImageView
+                            android:layout_width="6dp"
+                            android:layout_height="6dp"
+                            android:src="@drawable/mauvecircle"
+                            android:layout_alignStart="@+id/scrolldots2"
+                            android:layout_alignTop="@+id/scrolldots2"
+                            android:layout_marginTop="22dp"
+                            android:layout_marginLeft="12dp"
+                            ></ImageView>
+
                         <ImageButton
                             android:id="@+id/savebtn2"
                             android:layout_width="40dp"
@@ -740,7 +778,7 @@
 
                 </LinearLayout>
 
-                <!-- Part 4: Likes -->
+                <!--liked by-->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -775,7 +813,7 @@
                         ></TextView>
                 </RelativeLayout>
 
-                <!-- Part 5: Caption -->
+                <!--caption-->
                 <RelativeLayout
                     android:id="@+id/post2caption"
                     android:layout_width="match_parent"
@@ -808,17 +846,15 @@
 
             </LinearLayout>
 
-
         </LinearLayout>
     </ScrollView>
-
 
     <!--bottom nav-->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
+        android:layout_height="wrap_content"
+        android:id="@+id/bottombar"
+        android:layout_alignParentBottom="true">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="50dp"
@@ -907,4 +943,4 @@
             </RelativeLayout>
         </LinearLayout>
     </RelativeLayout>
-</LinearLayout>
+</RelativeLayout>

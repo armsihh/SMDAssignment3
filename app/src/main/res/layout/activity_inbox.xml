@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".inbox"
-    android:weightSum="10"
     android:orientation="vertical"
     android:background="@color/white">
 
+    <!--top bar-->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:layout_marginTop="25dp">
+        android:layout_marginTop="25dp"
+        android:id="@+id/topbar">
+        <!--un-->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -28,6 +29,7 @@
             android:layout_marginTop="5dp"
             ></TextView>
 
+        <!--btns-->
         <ImageButton
             android:layout_width="35dp"
             android:layout_height="35dp"
@@ -54,11 +56,15 @@
 
     </RelativeLayout>
 
+    <!--search bar-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingVertical="8dp"
-        android:paddingHorizontal="20dp">
+        android:paddingHorizontal="20dp"
+        android:id="@+id/searchstuff"
+        android:layout_below="@+id/topbar"
+        android:layout_marginTop="10dp">
 
         <EditText
             android:layout_width="match_parent"
@@ -80,11 +86,12 @@
             android:layout_margin="10dp"/>
     </RelativeLayout>
 
-
-    <LinearLayout
+    <!--dms-->
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="7"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/searchstuff"
+        android:layout_above="@+id/bottombar"
         android:layout_margin="10dp">
 
         <ScrollView
@@ -97,6 +104,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!--each layout contains 1 dm-->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
@@ -533,17 +541,17 @@
 
             </LinearLayout>
         </ScrollView>
-    </LinearLayout>
+    </RelativeLayout>
 
-    <LinearLayout
+    <!--btm camera bar-->
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:id="@+id/bottombar"
+        android:layout_alignParentBottom="true"
         android:layout_marginBottom="20dp"
-        android:gravity="center|top">
-        <RelativeLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+        android:gravity="center|top"
+        android:padding="10dp">
 
             <ImageButton
                 android:layout_width="30dp"
@@ -565,7 +573,6 @@
                 android:layout_marginLeft="13dp"
                 android:textColor="@color/black"></TextView>
 
-        </RelativeLayout>
-    </LinearLayout>
+    </RelativeLayout>
 
-</LinearLayout>
+</RelativeLayout>

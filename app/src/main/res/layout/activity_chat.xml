@@ -1,89 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:weightSum="10"
     android:background="@color/white">
 
+    <!--top bar-->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:background="@color/white"
         android:elevation="8dp"
-        android:layout_marginTop="25dp">
+        android:layout_marginTop="25dp"
+        android:id="@+id/topbar">
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-        <ImageButton
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:src="@drawable/chevronleft"
-            android:layout_marginTop="20dp"
-            android:layout_marginLeft="20dp"
-            android:background="@null"
-            android:scaleType="fitCenter"
-            app:tint="@color/iconcolor"
-            android:id="@+id/backbtn"
-            ></ImageButton>
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:layout_toRightOf="@+id/backbtn"
-            android:layout_marginTop="17.5dp"
-            android:src="@drawable/pfp1"
-            android:id="@+id/dp"
-            ></de.hdodenhof.circleimageview.CircleImageView>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            android:text="@string/friend1"
-            android:layout_marginTop="12.5dp"
-            android:layout_marginLeft="10dp"
-            android:textStyle="bold"
-            android:textSize="17.5dp"
-            android:gravity="center"
-            android:id="@+id/username"
-            android:layout_toRightOf="@+id/dp"
-            android:textColor="@color/black"
-            ></TextView>
+            android:layout_height="wrap_content">
+            <ImageButton
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:src="@drawable/chevronleft"
+                android:layout_marginTop="20dp"
+                android:layout_marginLeft="20dp"
+                android:background="@null"
+                android:scaleType="fitCenter"
+                app:tint="@color/iconcolor"
+                android:id="@+id/backbtn"
+                ></ImageButton>
 
-        <ImageButton
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:layout_toLeftOf="@+id/infobtn"
-            android:src="@drawable/videocallicon"
-            android:background="@null"
-            android:layout_marginTop="20dp"
-            android:layout_marginRight="10dp"
-            android:id="@+id/videocallbtn"
-            ></ImageButton>
-        <ImageButton
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:layout_alignParentRight="true"
-            android:src="@drawable/infoicon"
-            android:background="@null"
-            android:layout_marginTop="20dp"
-            android:layout_marginRight="20dp"
-            android:id="@+id/infobtn"
-            app:tint="@color/bg_mauve"
-            android:scaleType="fitCenter"
-            ></ImageButton>
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_toRightOf="@+id/backbtn"
+                android:layout_marginTop="17.5dp"
+                android:src="@drawable/pfp1"
+                android:id="@+id/dp"
+                ></de.hdodenhof.circleimageview.CircleImageView>
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:text="@string/friend1"
+                android:layout_marginTop="12.5dp"
+                android:layout_marginLeft="10dp"
+                android:textStyle="bold"
+                android:textSize="17.5dp"
+                android:gravity="center"
+                android:id="@+id/username"
+                android:layout_toRightOf="@+id/dp"
+                android:textColor="@color/black"
+                ></TextView>
+
+            <ImageButton
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_toLeftOf="@+id/infobtn"
+                android:src="@drawable/videocallicon"
+                android:background="@null"
+                android:layout_marginTop="20dp"
+                android:layout_marginRight="10dp"
+                android:id="@+id/videocallbtn"
+                ></ImageButton>
+
+            <ImageButton
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_alignParentRight="true"
+                android:src="@drawable/infoicon"
+                android:background="@null"
+                android:layout_marginTop="20dp"
+                android:layout_marginRight="20dp"
+                android:id="@+id/infobtn"
+                app:tint="@color/bg_mauve"
+                android:scaleType="fitCenter"
+                ></ImageButton>
 
         </RelativeLayout>
+
     </LinearLayout>
 
-
+<!--middle msgs view-->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="8"
+        android:layout_below="@+id/topbar"
+        android:layout_above="@+id/bottombar"
         android:background="@color/white">
 
                 <TextView
@@ -98,12 +102,14 @@
                     ></TextView>
     </ScrollView>
 
+    <!--bottom chat bar-->
     <RelativeLayout
+        android:id="@+id/bottombar"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:background="@color/white"
-        android:layout_marginBottom="20dp">
+        android:layout_marginBottom="10dp"
+        android:layout_alignParentBottom="true">
 
         <EditText
             android:layout_width="match_parent"
@@ -174,4 +180,4 @@
 
     </RelativeLayout>
 
-</LinearLayout>
+</RelativeLayout>

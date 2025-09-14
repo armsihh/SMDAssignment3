@@ -14,10 +14,9 @@ class signinoptions : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         setContentView(R.layout.activity_signinoptions)
 
-        var signuptxt = findViewById<TextView>(R.id.signupcmt)
+        var signuptxt = findViewById<TextView>(R.id.signupbtn)
         var switchacct = findViewById<TextView>(R.id.switchaccttxt)
         var loginbtn = findViewById<ImageButton>(R.id.loginbtn)
 

@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:weightSum="10"
     android:orientation="vertical"
-    android:background="@color/white">
+    android:background="@color/white"
+    android:id="@+id/myaccountscreen">
 
     <!--top bar-->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:id="@+id/topbar">
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -61,17 +63,18 @@
             app:tint="@color/iconcolor"
             android:scaleType="fitCenter"
             android:id="@+id/options"
-            android:layout_toRightOf="@+id/username"
+            android:layout_alignParentRight="true"
             android:layout_marginLeft="100dp"
-            android:layout_marginTop="-2dp"
+            android:layout_marginRight="20dp"
             ></ImageButton>
 
     </RelativeLayout>
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="8"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/bottombar"
+        android:layout_below="@+id/topbar"
         >
 
         <!--middle scrollable part-->
@@ -82,7 +85,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:weightSum="10"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:scrollbars="none">
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -636,9 +640,9 @@
     <!--bottom navigationbar-->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        >
+        android:layout_height="wrap_content"
+        android:id="@+id/bottombar"
+        android:layout_alignParentBottom="true">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="50dp"
@@ -728,11 +732,5 @@
 
         </LinearLayout>
     </RelativeLayout>
-</LinearLayout>
+</RelativeLayout>
 
-
-    <!--
-
-
-    </RelativeLayout>
-    -->

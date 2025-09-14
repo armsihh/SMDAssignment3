@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/black">
 
+    <!--bg-->
     <ImageView
         android:id="@+id/storyBackground"
         android:layout_width="match_parent"
@@ -12,18 +13,12 @@
         android:src="@drawable/img27"
         ></ImageView>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:weightSum="10"
-        android:layout_marginTop="25dp">
-
+        <!--top buttons-->
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:padding="5dp">
+            android:layout_height="wrap_content"
+            android:padding="5dp"
+            android:id="@+id/topbtns">
 
             <ImageButton
                 android:id="@+id/settingsbtn"
@@ -51,20 +46,23 @@
 
         </RelativeLayout>
 
-        <!-- Middle area (weight 6) -->
+    <!--middle area for viewing-->
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="6"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/bottombtns"
+            android:layout_below="@+id/topbtns"
             android:gravity="center">
-            <!-- This area is just overlaying the background -->
         </RelativeLayout>
 
+    <!--buttons bar-->
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="2">
+            android:layout_height="wrap_content"
+            android:id="@+id/bottombtns"
+            android:layout_above="@+id/cameratypebar">
 
+            <!--shutter-->
             <ImageButton
                 android:id="@+id/shutterbtn"
                 android:layout_width="80dp"
@@ -74,6 +72,8 @@
                 app:tint="@color/white"
                 android:layout_centerInParent="true"
                 ></ImageButton>
+
+            <!--flash-->
             <ImageButton
                 android:id="@+id/flashbtn"
                 android:layout_width="40dp"
@@ -88,6 +88,8 @@
                 android:layout_margin="15dp"
                 android:scaleType="fitCenter"
                 ></ImageButton>
+
+            <!--reverese cam-->
             <ImageButton
                 android:id="@+id/flipcamerabtn"
                 android:layout_width="40dp"
@@ -102,6 +104,8 @@
                 android:layout_margin="15dp"
                 android:scaleType="fitCenter"
                 ></ImageButton>
+
+            <!--gallerybtn-->
             <ImageButton
                 android:id="@+id/gallerybtn"
                 android:layout_width="40dp"
@@ -116,6 +120,8 @@
                 android:layout_margin="10dp"
                 android:scaleType="fitCenter"
                 ></ImageButton>
+
+            <!--filters btn and dot-->
             <ImageButton
                 android:id="@+id/filtersbtn"
                 android:layout_width="40dp"
@@ -139,14 +145,17 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginRight="3dp"
                 ></ImageView>
+
         </RelativeLayout>
 
+    <!--camera types-->
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:id="@+id/cameratypebar"
             android:padding="10dp"
-            android:layout_marginBottom="20dp">
+            android:layout_marginBottom="10dp"
+            android:layout_alignParentBottom="true">
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
@@ -219,6 +228,5 @@
         </RelativeLayout>
 
 
-    </LinearLayout>
-
 </RelativeLayout>
+

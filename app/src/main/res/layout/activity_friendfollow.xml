@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".friendfollowing"
-    android:weightSum="10"
     android:orientation="vertical"
     android:background="@color/white">
 
     <!--top bar-->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:layout_marginTop="25dp">
+        android:layout_marginTop="25dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp"
+        android:id="@+id/topbar">
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -65,13 +65,14 @@
 
     </RelativeLayout>
 
+    <!--darmian ka sab-->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="8"
-        >
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/topbar"
+        android:layout_above="@+id/bottombar">
 
-        <!--middle scrollable part-->
+        <!--middle scrollable-->
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -80,6 +81,8 @@
                 android:layout_height="match_parent"
                 android:weightSum="10"
                 android:orientation="vertical">
+
+                <!--pfp and numbers-->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -218,7 +221,8 @@
                         </RelativeLayout>
                     </LinearLayout>
                 </RelativeLayout>
-                <!--bio and buttons-->
+
+                <!--bio and btns-->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -466,6 +470,7 @@
                         ></TextView>
 
                 </RelativeLayout>
+
                 <!--highlighst bar-->
                 <HorizontalScrollView
                     android:layout_width="match_parent"
@@ -474,7 +479,7 @@
                     android:scrollbars="none"
                     android:paddingLeft="10dp"
                     android:paddingRight="10dp">
-
+<!--weight sums and then each part in a layout itself-->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -723,7 +728,8 @@
                     </RelativeLayout>
 
                 </LinearLayout>
-                <!--posts-->
+
+                <!--posts in grid-->
                 <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -756,12 +762,12 @@
         </ScrollView>
     </RelativeLayout>
 
-    <!--bottom navigationbar-->
+    <!--bottom navigation bar-->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        >
+        android:layout_height="wrap_content"
+        android:id="@+id/bottombar"
+        android:layout_alignParentBottom="true">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="50dp"
@@ -851,11 +857,5 @@
 
         </LinearLayout>
     </RelativeLayout>
-</LinearLayout>
+</RelativeLayout>
 
-
-    <!--
-
-
-    </RelativeLayout>
-    -->
