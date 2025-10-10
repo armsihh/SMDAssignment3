@@ -1,153 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
     android:background="@color/white">
 
-    <RelativeLayout
+    <ScrollView
+        android:id="@+id/scrollContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:background="@color/white"
-        android:orientation="vertical"
-        android:layout_marginTop="35dp"
-        android:layout_marginBottom="20dp">
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:layout_alignParentBottom="true">
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/pfp2"
-            android:layout_marginBottom="10dp"
-            android:id="@+id/dp"
-            android:layout_centerInParent="true"
-            android:translationY="-50dp"
-            ></de.hdodenhof.circleimageview.CircleImageView>
-
-        <ImageView
-            android:layout_width="200dp"
-            android:layout_height="80dp"
-            android:background="@drawable/socially_logo3"
-            android:layout_centerHorizontal="true"
-            android:layout_marginBottom="80dp"
-            android:id="@+id/logo"
-            android:layout_above="@+id/dp"
-            ></ImageView>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/username"
-            android:textColor="@color/black"
-            android:textStyle="bold"
-            android:id="@+id/username"
-            android:layout_below="@+id/dp"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="-40dp"
-
-            ></TextView>
-        <ImageButton
+        <RelativeLayout
+            android:id="@+id/contentLayout"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:layout_margin="20dp"
-            android:layout_below="@+id/username"
-            android:background="@drawable/mauvebtn"
-            android:id="@+id/loginbtn"
-            ></ImageButton>
-        <TextView
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="12dp"
-            android:textStyle="bold"
-            android:text="Switch account"
-            android:textColor="@color/textmauve"
-            android:layout_below="@+id/loginbtn"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="20dp"
-            android:id="@+id/switchaccttxt"
-            ></TextView>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="60dp"
-            android:text="Log in"
-            android:textColor="@color/white"
-            android:layout_below="@+id/loginbtn"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="-60dp"
-            android:id="@+id/logintext"
-            android:textStyle="bold"
-            ></TextView>
+            android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="10dp"
-            android:gravity="center"
-            android:textAlignment="gravity"
-            android:textColor="@color/grey"
-            android:layout_below="@+id/loginbtn"
-            android:layout_marginLeft="20dp"
-            android:layout_marginRight="20dp"
-            android:text="OR"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="100dp"
-            android:id="@+id/ortxt"
-            ></TextView>
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/lightgrey"
-            android:layout_below="@+id/loginbtn"
-            android:layout_toLeftOf="@id/ortxt"
-            android:layout_alignTop="@+id/ortxt"
-            android:layout_marginTop="5dp"
-            android:layout_marginLeft="20dp"
-            ></View>
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/lightgrey"
-            android:layout_below="@+id/loginbtn"
-            android:layout_toRightOf="@id/ortxt"
-            android:layout_alignTop="@+id/ortxt"
-            android:layout_marginTop="5dp"
-            android:layout_marginRight="20dp"
-            ></View>
+            <!--logo-->
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="200dp"
+                android:layout_height="80dp"
+                android:src="@drawable/socially_logo3"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="40dp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Don't have an account? Sign up."
-            android:textSize="12dp"
-            android:textColor="@color/grey"
-            android:id="@+id/signupcmt"
-            android:layout_below="@+id/ortxt"
-            android:layout_marginTop="40dp"
-            android:layout_centerHorizontal="true"
-            android:clickable="true"
-            android:focusable="true"
-            ></TextView>
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/lightgrey"
-            android:layout_below="@+id/signupcmt"
-            android:layout_marginLeft="30dp"
-            android:layout_marginTop="40dp"
-            android:layout_marginRight="30dp"
-            ></View>
+            <!--pfp and username-->
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/dp"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/mypfp"
+                android:layout_below="@id/logo"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="20dp" />
 
-        <ImageView
-            android:layout_width="50dp"
-            android:layout_height="20dp"
-            android:background="@drawable/socially_logo3"
-            android:layout_centerHorizontal="true"
-            android:layout_marginBottom="10dp"
-            android:id="@+id/btmlogo"
-            android:layout_alignParentBottom="true"
-            ></ImageView>
+            <TextView
+                android:id="@+id/username"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/username"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:layout_below="@id/dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp" />
 
-    </RelativeLayout>
-</ScrollView>
+            <!--login button and text-->
+            <ImageButton
+                android:id="@+id/loginbtn"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_below="@id/username"
+                android:layout_marginTop="25dp"
+                android:background="@drawable/mauvebtn" />
+            <TextView
+                android:id="@+id/logintext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Log in"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:layout_centerHorizontal="true"
+                android:layout_alignTop="@id/loginbtn"
+                android:layout_alignBottom="@id/loginbtn"
+                android:gravity="center" />
+
+            <!--switch account text-->
+            <TextView
+                android:id="@+id/switchaccttxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Switch account"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/textmauve"
+                android:layout_below="@id/loginbtn"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="15dp" />
+
+            <!--div-->
+            <TextView
+                android:id="@+id/ortxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OR"
+                android:textSize="12dp"
+                android:textColor="@color/grey"
+                android:layout_below="@id/switchaccttxt"
+                android:layout_marginTop="60dp"
+                android:layout_centerHorizontal="true"
+                ></TextView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/lightgrey"
+                android:layout_alignTop="@id/ortxt"
+                android:layout_toLeftOf="@id/ortxt"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="9dp"
+                ></View>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/lightgrey"
+                android:layout_alignTop="@id/ortxt"
+                android:layout_toRightOf="@id/ortxt"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginTop="9dp"
+                ></View>
+
+            <!--signup button-->
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/ortxt"
+                android:layout_marginTop="40dp"
+                android:layout_centerHorizontal="true"
+                android:id="@+id/signuptxt">
+                <TextView
+                    android:id="@+id/signupcmt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Don't have an account?"
+                    android:textSize="12dp"
+                    android:textColor="@color/grey"
+                    ></TextView>
+                <TextView
+                    android:id="@+id/signupbtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sign up."
+                    android:textSize="12sp"
+                    android:textColor="@color/iconcolor"
+                    android:layout_toRightOf="@+id/signupcmt"
+                    android:layout_marginLeft="5dp"
+                    ></TextView>
+            </RelativeLayout>
+
+            <!--div-->
+            <View
+                android:id="@+id/divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/lightgrey"
+                android:layout_below="@id/signuptxt"
+                android:layout_marginTop="40dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                ></View>
+
+            <!--bottom logo-->
+            <ImageView
+                android:id="@+id/btmlogo"
+                android:layout_width="50dp"
+                android:layout_height="20dp"
+                android:src="@drawable/socially_logo3"
+                android:layout_below="@+id/divider"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="60dp"
+                ></ImageView>
+
+        </RelativeLayout>
+    </ScrollView>
+</RelativeLayout>

@@ -7,6 +7,12 @@
     tools:context=".callscreen"
     android:background="@color/iconcolor">
 
+    <!--pic-->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/info"
+        android:layout_above="@+id/btnbar">
         <ImageView
             android:id="@+id/dp"
             android:layout_width="150dp"
@@ -20,6 +26,7 @@
             android:layout_centerVertical="true"
             ></ImageView>
 
+    <!--text-->
         <TextView
             android:id="@+id/callerName"
             android:layout_width="wrap_content"
@@ -33,7 +40,6 @@
             android:textStyle="bold"
             ></TextView>
 
-        <!-- call duration -->
         <TextView
             android:id="@+id/callTimer"
             android:layout_width="wrap_content"
@@ -45,17 +51,16 @@
             android:textColor="@android:color/white"
             android:textSize="14sp"
             ></TextView>
-
-        <!-- bottom bar with 3 buttons -->
+    </RelativeLayout>
+    <!--btns at bottom-->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:gravity="center"
             android:orientation="horizontal"
-            android:padding="24dp">
+            android:id="@+id/btnbar">
 
-            <!-- menu button -->
             <ImageButton
                 android:layout_width="40dp"
                 android:layout_height="40dp"
@@ -64,6 +69,7 @@
                 app:tint="@android:color/white"
                 android:scaleType="fitCenter"
                 android:layout_margin="20dp"
+                android:id="@+id/msgsbtn"
                 ></ImageButton>
 
             <ImageButton
@@ -77,7 +83,6 @@
                 android:id="@+id/hangupbtn"
                 ></ImageButton>
 
-            <!-- speaker button -->
             <ImageButton
                 android:layout_width="35dp"
                 android:layout_height="35dp"

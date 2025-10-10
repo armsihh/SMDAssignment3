@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <!--bg-->
+    <ImageView
+        android:id="@+id/storyBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/img27"
+        ></ImageView>
+
+        <!--top buttons-->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="5dp"
+            android:id="@+id/topbtns">
+
+            <ImageButton
+                android:id="@+id/settingsbtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/settings"
+                app:tint="@color/white"
+                android:background="@null"
+                android:layout_alignParentStart="true"
+                android:layout_margin="15dp"
+                android:scaleType="fitCenter"
+                ></ImageButton>
+
+            <ImageButton
+                android:id="@+id/backbtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/chevron_right"
+                app:tint="@color/white"
+                android:background="@null"
+                android:layout_alignParentEnd="true"
+                android:layout_margin="15dp"
+                android:scaleType="fitCenter"
+                ></ImageButton>
+
+        </RelativeLayout>
+
+    <!--middle area for viewing-->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/bottombtns"
+            android:layout_below="@+id/topbtns"
+            android:gravity="center">
+        </RelativeLayout>
+
+    <!--buttons bar-->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/bottombtns"
+            android:layout_above="@+id/cameratypebar">
+
+            <!--shutter-->
+            <ImageButton
+                android:id="@+id/shutterbtn"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:background="@drawable/translucentwhitecircle"
+                android:src="@drawable/whitecircle"
+                app:tint="@color/white"
+                android:layout_centerInParent="true"
+                ></ImageButton>
+
+            <!--flash-->
+            <ImageButton
+                android:id="@+id/flashbtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/flash"
+                android:background="@null"
+                app:tint= "@color/white"
+                android:layout_toLeftOf="@+id/shutterbtn"
+                android:layout_alignTop="@+id/shutterbtn"
+                android:layout_alignBottom="@+id/shutterbtn"
+                android:layout_centerVertical="true"
+                android:layout_margin="15dp"
+                android:scaleType="fitCenter"
+                ></ImageButton>
+
+            <!--reverese cam-->
+            <ImageButton
+                android:id="@+id/flipcamerabtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/flipicon"
+                android:background="@null"
+                app:tint= "@color/white"
+                android:layout_toRightOf="@+id/shutterbtn"
+                android:layout_alignTop="@+id/shutterbtn"
+                android:layout_alignBottom="@+id/shutterbtn"
+                android:layout_centerVertical="true"
+                android:layout_margin="15dp"
+                android:scaleType="fitCenter"
+                ></ImageButton>
+
+            <!--gallerybtn-->
+            <ImageButton
+                android:id="@+id/gallerybtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/galleryicon"
+                android:background="@null"
+                app:tint= "@color/white"
+                android:layout_toLeftOf="@+id/flashbtn"
+                android:layout_alignTop="@+id/shutterbtn"
+                android:layout_alignBottom="@+id/shutterbtn"
+                android:layout_centerVertical="true"
+                android:layout_margin="10dp"
+                android:scaleType="fitCenter"
+                ></ImageButton>
+
+            <!--filters btn and dot-->
+            <ImageButton
+                android:id="@+id/filtersbtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/smiley"
+                android:background="@null"
+                app:tint= "@color/white"
+                android:layout_toRightOf="@+id/flipcamerabtn"
+                android:layout_alignTop="@+id/shutterbtn"
+                android:layout_alignBottom="@+id/shutterbtn"
+                android:layout_centerVertical="true"
+                android:layout_margin="10dp"
+                android:scaleType="fitCenter"
+                ></ImageButton>
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/mauvecircle"
+                android:layout_alignEnd="@+id/filtersbtn"
+                android:layout_alignTop="@+id/filtersbtn"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="3dp"
+                ></ImageView>
+
+        </RelativeLayout>
+
+    <!--camera types-->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/cameratypebar"
+            android:padding="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_alignParentBottom="true">
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:clipToPadding="false"
+                android:paddingStart="100dp"
+                android:paddingEnd="100dp"
+                android:id="@+id/camtypebar">
+
+
+            <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="           "
+                        android:textSize="12dp"
+                        android:padding="10dp"
+                        ></TextView>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TYPE"
+                        android:textSize="12dp"
+                        android:padding="10dp"
+                        android:textColor="@color/iconcolor"
+                        ></TextView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LIVE"
+                        android:textSize="12dp"
+                        android:padding="10dp"
+                        android:textColor="@color/iconcolor"
+                        ></TextView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NORMAL"
+                        android:textSize="14dp"
+                        android:padding="10dp"
+                        android:textColor="@color/lightbrown"
+                        ></TextView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BOOMERANG"
+                        android:textSize="12dp"
+                        android:padding="10dp"
+                        android:textColor="@color/iconcolor"
+                        ></TextView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SUPERZOOM"
+                        android:textSize="12dp"
+                        android:padding="10dp"
+                        android:textColor="@color/iconcolor"
+                        ></TextView>
+                </LinearLayout>
+            </HorizontalScrollView>
+        </RelativeLayout>
+
+
+</RelativeLayout>
+

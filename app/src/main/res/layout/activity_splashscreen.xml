@@ -9,23 +9,26 @@
     android:background="@color/white"
     android:orientation="vertical">
 
+    <!--logo-->
     <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/socially_logo"
+        android:layout_width="300dp"
+        android:layout_height="100dp"
+        android:src="@drawable/socially_logo"
         android:layout_centerInParent="true"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:id="@+id/logo"></ImageView>
+        android:id="@+id/logo"
+        ></ImageView>
+
+    <!--bottom text-->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="from"
-        android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
         android:id="@+id/from"
-        android:layout_marginBottom="50dp"></TextView>
+        android:layout_marginBottom="10dp"
+        android:layout_above="@+id/SMD"
+        >
+    </TextView>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -36,6 +39,7 @@
         android:textColor="@color/textmauve"
         android:textStyle="bold"
         android:id="@+id/SMD"
-        android:layout_marginBottom="30dp"></TextView>
+        android:layout_marginBottom="30dp"
+        ></TextView>
 
 </RelativeLayout>

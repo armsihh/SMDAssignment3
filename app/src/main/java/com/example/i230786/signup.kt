@@ -7,18 +7,18 @@ import android.widget.ImageButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 
-class signup : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
+class signup : AppCompatActivity()
+{
+    override fun onCreate(savedInstanceState: Bundle?)
+    {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         setContentView(R.layout.activity_signup)
-        var btntosigninoptions = findViewById<ImageButton>(R.id.backbtn)
+
+        var back = findViewById<ImageButton>(R.id.backbtn)
 
 
-        btntosigninoptions.setOnClickListener {
-            val intent = Intent(this, signinoptions::class.java)
-            startActivity(intent)
+        back.setOnClickListener {
             finish()
         }
 

@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:id="@+id/followingnotifscreen">
+
+    <!--top bar-->
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="25dp"
+        android:id="@+id/topbar">
+        <!--weigthsum split-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <!--each item in a layout-->
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:id="@+id/followingtab">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Following"
+                    android:textSize="17.5dp"
+                    android:textColor="@color/iconcolor"
+                    android:textStyle="bold"
+                    android:layout_centerVertical="true"
+                    android:layout_centerHorizontal="true"
+                    ></TextView>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/iconcolor"
+                    android:layout_alignParentBottom="true"
+                    ></View>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:id="@+id/youtab">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="You"
+                    android:textSize="17.5dp"
+                    android:textColor="@color/iconcolor"
+                    android:textStyle="bold"
+                    android:layout_centerVertical="true"
+                    android:layout_centerHorizontal="true"
+                    ></TextView>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/lightgrey"
+                    android:layout_alignParentBottom="true"
+                    ></View>
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!--notifs-->
+    <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="8"
+            android:layout_below="@+id/topbar"
+            android:layout_above="@+id/bottombar">
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:weightSum="12"
+                    android:padding="8dp">
+
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_weight="1">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/pfp1"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_alignParentStart="true"
+                            android:src="@drawable/pfp1"
+                            android:scaleType="centerCrop"
+                            android:background="@null"
+                            ></de.hdodenhof.circleimageview.CircleImageView>
+
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_toEndOf="@id/pfp1"
+                            android:layout_marginStart="10dp">
+
+                            <TextView
+                                android:id="@+id/f1username"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/friend1"
+                                android:textSize="14dp"
+                                android:textColor="@color/black"
+                                android:textStyle="bold"
+                                android:layout_marginLeft="5dp"
+                                ></TextView>
+                            <TextView
+                                android:layout_toRightOf="@+id/f1username"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" liked 3 posts."
+                                android:textSize="14dp"
+                                android:textColor="@color/black"
+                                android:id="@+id/notif1"
+                                ></TextView>
+                            <TextView
+                                android:layout_toRightOf="@+id/notif1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="3h"
+                                android:textSize="14dp"
+                                android:layout_marginLeft="5dp"
+                                android:textColor="@color/lightgrey"
+                                ></TextView>
+
+                            <!-- Thumbnails -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginTop="5dp"
+                                android:layout_weight="6"
+                                android:layout_below="@+id/f1username"
+                                android:layout_marginLeft="5dp">
+
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:src="@drawable/img30"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/img2"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/img3"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="4dp"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="4dp"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
+                            android:id="@+id/notif2pic"
+                            android:layout_marginLeft="-4dp">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/pfp21"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_alignParentStart="true"
+                                android:src="@drawable/img14"
+                                android:scaleType="centerCrop"
+                                android:background="@null"
+                                android:padding="5dp"
+                                ></de.hdodenhof.circleimageview.CircleImageView>
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/pfp22"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_alignParentStart="true"
+                                android:src="@drawable/img17"
+                                android:scaleType="centerCrop"
+                                android:background="@drawable/whitecircle"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginLeft="15dp"
+                                android:padding="5dp"
+                                ></de.hdodenhof.circleimageview.CircleImageView>
+
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/notiftxt1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toRightOf="@id/notif2pic"
+                            android:layout_toLeftOf="@+id/postimg1"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:text="kiero_d, zackjohn and craig_love liked joshua_l photo."
+                            android:textSize="14sp"
+                            android:textColor="@color/black"
+                            ></TextView>
+
+                        <TextView
+                            android:id="@+id/time2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/notiftxt1"
+                            android:layout_alignStart="@id/notiftxt1"
+                            android:text="3h"
+                            android:textSize="13dp"
+                            android:textColor="@color/lightgrey"
+                            ></TextView>
+
+                        <ImageView
+                            android:id="@+id/postimg1"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/img18"
+                            android:scaleType="centerCrop"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"/>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
+                            android:id="@+id/notif3pic">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/pfp3"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_alignParentStart="true"
+                                android:src="@drawable/img17"
+                                android:scaleType="centerCrop"
+                                android:background="@null"
+                                ></de.hdodenhof.circleimageview.CircleImageView>
+
+
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/notiftxt3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toRightOf="@id/notif3pic"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:text="kiero_d started following craig_love."
+                            android:textSize="14sp"
+                            android:textColor="@color/black"
+                            ></TextView>
+
+                        <TextView
+                            android:id="@+id/time3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/notiftxt3"
+                            android:layout_alignStart="@+id/notiftxt3"
+                            android:text="3h"
+                            android:textSize="13dp"
+                            android:textColor="@color/lightgrey"
+                            ></TextView>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_weight="1">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/pfp4"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_alignParentStart="true"
+                            android:src="@drawable/img19"
+                            android:scaleType="centerCrop"
+                            android:background="@null"
+                            ></de.hdodenhof.circleimageview.CircleImageView>
+
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_toEndOf="@id/pfp4"
+                            android:layout_marginStart="10dp">
+
+                            <TextView
+                                android:id="@+id/f4username"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/friend12"
+                                android:textSize="14dp"
+                                android:textColor="@color/black"
+                                android:textStyle="bold"
+                                android:layout_marginLeft="5dp"
+                                ></TextView>
+                            <TextView
+                                android:layout_toRightOf="@+id/f4username"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" liked 8 posts."
+                                android:textSize="14dp"
+                                android:textColor="@color/black"
+                                android:id="@+id/notif4"
+                                ></TextView>
+                            <TextView
+                                android:layout_toRightOf="@+id/notif4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="3h"
+                                android:layout_marginLeft="5dp"
+                                android:textSize="14dp"
+                                android:textColor="@color/lightgrey"
+                                ></TextView>
+
+                            <RelativeLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/f4username"
+                                android:layout_marginTop="5dp">
+
+                                <LinearLayout
+                                    android:id="@id/grid2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:layout_weight="6"
+                                    android:layout_marginLeft="5dp">
+
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:src="@drawable/img12"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        android:src="@drawable/img20"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        android:src="@drawable/img13"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        android:src="@drawable/img23"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        android:src="@drawable/img26"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+
+
+                                </LinearLayout>
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:layout_marginTop="5dp"
+                                    android:layout_weight="6"
+                                    android:layout_below="@+id/grid2"
+                                    android:layout_marginLeft="5dp">
+
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:src="@drawable/img8"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        android:src="@drawable/img16"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        android:src="@drawable/img27"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+                                    <ImageView
+                                        android:layout_width="0dp"
+                                        android:layout_height="60dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="4dp"
+                                        android:scaleType="centerCrop"
+                                        ></ImageView>
+
+                                </LinearLayout>
+                        </RelativeLayout>
+                        </RelativeLayout>
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
+                            android:id="@+id/notif5pic"
+                            android:layout_marginLeft="-4dp">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/pfp51"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_alignParentStart="true"
+                                android:src="@drawable/img20"
+                                android:scaleType="centerCrop"
+                                android:background="@null"
+                                android:padding="5dp"
+                                ></de.hdodenhof.circleimageview.CircleImageView>
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/pfp52"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_alignParentStart="true"
+                                android:src="@drawable/img21"
+                                android:scaleType="centerCrop"
+                                android:background="@drawable/whitecircle"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginLeft="15dp"
+                                android:padding="5dp"
+                                ></de.hdodenhof.circleimageview.CircleImageView>
+
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/notiftxt5"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toRightOf="@id/notif5pic"
+                            android:layout_toLeftOf="@+id/postimg5"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:text="maxjacobson and zackjohn liked mis_potter's post."
+                            android:textSize="14dp"
+                            android:textColor="@color/black"
+                            ></TextView>
+
+                        <TextView
+                            android:id="@+id/time5"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/notiftxt5"
+                            android:layout_alignStart="@id/notiftxt5"
+                            android:text="3h"
+                            android:textSize="13dp"
+                            android:textColor="@color/lightgrey"
+                            ></TextView>
+
+                        <ImageView
+                            android:id="@+id/postimg5"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/pfp2"
+                            android:scaleType="centerCrop"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"/>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
+                            android:id="@+id/notif6pic"
+                            android:layout_marginLeft="-4dp">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/pfp61"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_alignParentStart="true"
+                                android:src="@drawable/img19"
+                                android:scaleType="centerCrop"
+                                android:background="@null"
+                                android:padding="5dp"
+                                ></de.hdodenhof.circleimageview.CircleImageView>
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/pfp62"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_alignParentStart="true"
+                                android:src="@drawable/img21"
+                                android:scaleType="centerCrop"
+                                android:background="@drawable/whitecircle"
+                                android:layout_marginTop="15dp"
+                                android:layout_marginLeft="15dp"
+                                android:padding="5dp"
+                                ></de.hdodenhof.circleimageview.CircleImageView>
+
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/notiftxt6"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_toRightOf="@id/notif6pic"
+                            android:layout_toLeftOf="@+id/postimg6"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:text="maxjacobson and craig_love liked martini_rond's post."
+                            android:textSize="14dp"
+                            android:textColor="@color/black"
+                            ></TextView>
+
+                        <TextView
+                            android:id="@+id/time6"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/notiftxt6"
+                            android:layout_alignStart="@id/notiftxt6"
+                            android:text="3h"
+                            android:textSize="13dp"
+                            android:textColor="@color/lightgrey"
+                            ></TextView>
+
+                        <ImageView
+                            android:id="@+id/postimg6"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/img29"
+                            android:scaleType="centerCrop"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"/>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentLeft="true"
+                            android:id="@+id/notif7pic"
+                            android:layout_alignTop="@id/postimg7"
+                            android:layout_alignBottom="@id/postimg7"
+                            android:gravity="center_vertical">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/pfp71"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_alignParentStart="true"
+                                android:src="@drawable/pfp3"
+                                android:scaleType="centerCrop"
+                                android:background="@null"
+                                ></de.hdodenhof.circleimageview.CircleImageView>
+
+                        </RelativeLayout>
+
+                        <TextView
+                            android:layout_toRightOf="@+id/notif7pic"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="karennne liked martini_rond's comment: @martini_rond Nice!."
+                            android:textSize="14dp"
+                            android:textColor="@color/black"
+                            android:id="@+id/notif7"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:layout_alignTop="@id/postimg7"
+                            android:layout_alignBottom="@id/postimg7"
+                            android:layout_toLeftOf="@id/postimg7"
+                            android:gravity="center_vertical"
+
+                            ></TextView>
+                        <TextView
+                            android:layout_below="@+id/notif7"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="3h"
+                            android:textSize="14dp"
+                            android:textColor="@color/lightgrey"
+                            android:layout_alignStart="@id/notif7"
+                            android:layout_marginTop="-15dp"
+                            ></TextView>
+
+                        <ImageView
+                            android:id="@+id/postimg7"
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/img10"
+                            android:scaleType="centerCrop"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"/>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:layout_weight="1">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/pfp8"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_alignParentStart="true"
+                            android:src="@drawable/img21"
+                            android:scaleType="centerCrop"
+                            android:background="@null"
+                            ></de.hdodenhof.circleimageview.CircleImageView>
+
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_toEndOf="@id/pfp8"
+                            android:layout_marginStart="10dp">
+
+                            <TextView
+                                android:id="@+id/f8username"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/friend6"
+                                android:textSize="14dp"
+                                android:textColor="@color/black"
+                                android:textStyle="bold"
+                                android:layout_marginLeft="5dp"
+                                ></TextView>
+                            <TextView
+                                android:layout_toRightOf="@+id/f8username"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" liked 3 posts."
+                                android:textSize="14dp"
+                                android:textColor="@color/black"
+                                android:id="@+id/notif8"
+                                ></TextView>
+                            <TextView
+                                android:layout_toRightOf="@+id/notif8"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="3h"
+                                android:layout_marginLeft="5dp"
+                                android:textSize="14dp"
+                                android:textColor="@color/lightgrey"
+                                ></TextView>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginTop="5dp"
+                                android:layout_below="@+id/f8username"
+                                android:layout_marginLeft="5dp">
+
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:src="@drawable/img16"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/img10"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/img14"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="4dp"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+                                <ImageView
+                                    android:layout_width="0dp"
+                                    android:layout_height="60dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginStart="4dp"
+                                    android:scaleType="centerCrop"
+                                    ></ImageView>
+
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </RelativeLayout>
+
+                </LinearLayout>
+            </ScrollView>
+        </RelativeLayout>
+
+    <!--bottom nav-->
+    <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:layout_alignParentBottom="true"
+            android:id="@+id/bottombar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:orientation="horizontal"
+                android:weightSum="5"
+                android:background="@color/white"
+                android:gravity="center_vertical"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp">
+
+                <ImageButton
+                    android:id="@+id/homebtn"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_weight="1"
+                    android:src="@drawable/homeicon"
+                    app:tint="@color/iconcolor"
+                    android:background="@null"
+                    android:scaleType="fitCenter"
+                    ></ImageButton>
+
+                <ImageButton
+                    android:id="@+id/searchbtn"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_weight="1"
+                    android:src="@drawable/searchicon"
+                    app:tint="@color/bg_mauve"
+                    android:background="@null"
+                    android:scaleType="fitCenter"
+                    ></ImageButton>
+
+                <ImageButton
+                    android:id="@+id/newpostbtn"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_weight="1"
+                    android:src="@drawable/newposticon"
+                    app:tint="@color/iconcolor"
+                    android:background="@null"
+                    android:scaleType="fitCenter"
+                    ></ImageButton>
+
+                <ImageButton
+                    android:id="@+id/notifbtn"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_weight="1"
+                    android:src="@drawable/like__filled_"
+                    app:tint="@color/iconcolor"
+                    android:background="@null"
+                    android:scaleType="fitCenter"
+                    android:layout_margin="10dp"
+                    ></ImageButton>
+
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/mypfbase"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:src="@drawable/mauvebordercircle"
+                        android:background="@null"
+                        android:layout_margin="7.5dp"
+                        android:layout_centerVertical="true"
+                        ></ImageView>
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/myaccbtn"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:src="@drawable/mypfp"
+                        android:background="@null"
+                        android:layout_alignLeft="@id/mypfbase"
+                        android:layout_alignTop="@id/mypfbase"
+                        android:layout_alignRight="@id/mypfbase"
+                        android:layout_alignBottom="@id/mypfbase"
+                        android:layout_margin="2dp"
+                        ></de.hdodenhof.circleimageview.CircleImageView>
+                </RelativeLayout>
+            </LinearLayout>
+        </RelativeLayout>
+
+
+</RelativeLayout>

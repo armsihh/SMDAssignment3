@@ -4,8 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/white">
+    android:background="@color/white"
+    android:id="@+id/explorescreen">
 
+    <!--top search bar-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -15,15 +17,14 @@
         android:layout_marginTop="35dp">
 
         <EditText
-            android:layout_width="325dp"
-            android:layout_height="40dp"
-            android:layout_weight="1"
-            android:hint="Search"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
             android:background="@drawable/textfieldwithborder"
             android:paddingLeft="40dp"
-            android:textColorHint="@color/iconcolor"
+            android:textColorHint="@color/grey"
             android:id="@+id/searchbar"
-            android:layout_marginLeft="10dp"
+            android:text="@string/friend7"
+            android:layout_marginRight="35dp"
             ></EditText>
         <ImageButton
             android:layout_width="wrap_content"
@@ -44,16 +45,19 @@
             android:background="@null"
             app:tint="@color/iconcolor"
             android:layout_marginStart="8dp"
-            android:layout_toRightOf="@+id/searchbar"
+            android:layout_alignParentEnd="true"
             android:scaleType="fitCenter"
             android:layout_alignTop="@+id/searchbar"
-            android:layout_marginTop="3dp"
-            android:layout_marginRight="10dp"
+            android:layout_alignBottom="@id/searchbar"
             ></ImageButton>
     </RelativeLayout>
 
+    <!--tabs-->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
@@ -124,8 +128,9 @@
             </LinearLayout>
 
         </LinearLayout>
+    </RelativeLayout>
 
-    <!-- Scrollable Grid Area -->
+    <!--grid for imgs-->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -235,13 +240,13 @@
                 ></ImageView>
 
             <ImageView
-                android:layout_width="131dp"
+                android:layout_width="0dp"
                 android:layout_height="120dp"
                 android:layout_row="5"
                 android:layout_column="0"
                 android:layout_columnWeight="1"
                 android:scaleType="centerCrop"
-                android:src="@drawable/img3"></ImageView>
+                android:src="@drawable/img3" />
 
             <ImageView
                 android:layout_width="0dp"
@@ -250,8 +255,7 @@
                 android:layout_column="1"
                 android:layout_columnWeight="1"
                 android:scaleType="centerCrop"
-                android:src="@drawable/img1"
-                ></ImageView>
+                android:src="@drawable/img1" />
 
             <ImageView
                 android:layout_width="0dp"
@@ -260,12 +264,13 @@
                 android:layout_column="2"
                 android:layout_columnWeight="1"
                 android:scaleType="centerCrop"
-                android:src="@drawable/img12"
-                ></ImageView>
+                android:src="@drawable/img12" />
+
 
         </GridLayout>
     </ScrollView>
 
+    <!--bottom nav-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"
@@ -286,6 +291,7 @@
             app:tint="@color/iconcolor"
             android:background="@null"
             android:scaleType="fitCenter"
+            android:id="@+id/homebtn"
             ></ImageButton>
 
         <ImageButton
@@ -296,6 +302,7 @@
             app:tint="@color/bg_mauve"
             android:background="@null"
             android:scaleType="fitCenter"
+            android:id="@+id/searchbtn"
             ></ImageButton>
 
         <ImageButton
@@ -306,17 +313,19 @@
             app:tint="@color/iconcolor"
             android:background="@null"
             android:scaleType="fitCenter"
+            android:id="@+id/newpostbtn"
             ></ImageButton>
 
         <ImageButton
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_weight="1"
-            android:src="@drawable/notificon"
+            android:src="@drawable/likeicon"
             app:tint="@color/iconcolor"
             android:background="@null"
             android:scaleType="fitCenter"
             android:layout_margin="10dp"
+            android:id="@+id/notifbtn"
             ></ImageButton>
 
         <LinearLayout
@@ -328,10 +337,10 @@
             <de.hdodenhof.circleimageview.CircleImageView
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:src="@drawable/pfp2"
+                android:src="@drawable/mypfp"
                 android:background="@null"
                 android:scaleType="centerCrop"
-                android:id="@+id/profilebtn"
+                android:id="@+id/myaccbtn"
                 ></de.hdodenhof.circleimageview.CircleImageView>
         </LinearLayout>
 

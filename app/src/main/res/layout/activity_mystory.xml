@@ -8,23 +8,27 @@
     tools:ignore="NamespaceTypo"
     android:orientation="vertical"
     android:background="@color/black"
-    android:layout_marginTop="35dp"
+    android:layout_marginTop="25dp"
     android:layout_marginBottom="20dp"
     >
 
+    <!--bg-->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/storybg"
+        android:src="@drawable/img27"
         android:backgroundTint="@color/black"
         android:scaleType="fitCenter"
         ></ImageView>
 
+    <!--top bar-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@android:color/transparent"
         >
+
+        <!--line for story-->
         <View
             android:layout_width="match_parent"
             android:layout_height="2dp"
@@ -34,6 +38,8 @@
             android:layout_marginTop="30dp"
             android:id="@+id/timerbar"
             ></View>
+
+        <!--close btn-->
         <ImageButton
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -45,6 +51,8 @@
             android:layout_below="@+id/timerbar"
             android:id="@+id/closebtn"
             ></ImageButton>
+
+        <!--pfp and un-->
         <de.hdodenhof.circleimageview.CircleImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
@@ -66,26 +74,18 @@
             android:layout_gravity="center"
             android:id="@+id/username"
             ></TextView>
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:background="@drawable/verfied_badge_small"
-            android:backgroundTint="@color/white"
-            android:layout_toRightOf="@+id/username"
-            android:layout_below="@+id/timerbar"
-            android:layout_alignTop="@+id/username"
-            android:id="@+id/badge"
-            android:layout_marginLeft="5dp"
-            ></de.hdodenhof.circleimageview.CircleImageView>
     </RelativeLayout>
 
 
+    <!--btm bar-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="70dp"
         android:backgroundTint="@android:color/transparent"
         android:layout_alignParentBottom="true"
         >
+
+        <!--right buttons-->
         <ImageButton
             android:layout_width="30dp"
             android:layout_height="30dp"
@@ -183,6 +183,8 @@
             android:id="@+id/reelstxt"
             android:layout_marginLeft="-20dp"
             ></TextView>
+
+        <!--left activity-->
         <ImageButton
             android:layout_width="70dp"
             android:layout_height="30dp"
@@ -191,6 +193,7 @@
             android:layout_alignParentLeft="true"
             android:layout_marginLeft="20dp"
             android:id="@+id/viewers"
+            android:scaleType="fitCenter"
             ></ImageButton>
         <TextView
             android:layout_width="70dp"

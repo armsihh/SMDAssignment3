@@ -9,17 +9,19 @@
     tools:ignore="NamespaceTypo"
     android:orientation="vertical"
     android:background="@color/black"
-    android:layout_marginTop="35dp"
+    android:layout_marginTop="25dp"
     android:layout_marginBottom="20dp"
 >
+    <!--bg-->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/storybg"
+        android:src="@drawable/img27"
         android:backgroundTint="@color/black"
         android:scaleType="fitCenter"
         ></ImageView>
 
+    <!--top actions-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -43,11 +45,12 @@
             android:layout_alignParentLeft="true"
             android:layout_marginLeft="15dp"
             android:layout_alignTop="@+id/storyactions"
+            android:id="@+id/closebtn"
         ></ImageButton>
     </RelativeLayout>
 
 
-
+<!--bottom actions-->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -55,6 +58,7 @@
         android:layout_alignParentBottom="true"
         >
         <ImageButton
+            android:id="@+id/nextbtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/poststory"
@@ -63,6 +67,7 @@
             android:layout_margin="15dp"
             ></ImageButton>
         <ImageButton
+            android:id="@+id/postbtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/storyactions"

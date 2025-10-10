@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+        <!--top bar-->
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:id="@+id/topbar">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:id="@+id/followingtab">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Following"
+                        android:textSize="17.5dp"
+                        android:textColor="@color/iconcolor"
+                        android:textStyle="bold"
+                        android:layout_centerVertical="true"
+                        android:layout_centerHorizontal="true"
+                        ></TextView>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/lightgrey"
+                        android:layout_alignParentBottom="true"
+                        ></View>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:id="@+id/youtab">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="You"
+                        android:textSize="17.5dp"
+                        android:textColor="@color/iconcolor"
+                        android:textStyle="bold"
+                        android:layout_centerVertical="true"
+                        android:layout_centerHorizontal="true"
+                        ></TextView>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/iconcolor"
+                        android:layout_alignParentBottom="true"
+                        ></View>
+                </RelativeLayout>
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <!--notifs-->
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_below="@+id/topbar"
+            android:layout_above="@+id/bottombar">
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:weightSum="12"
+                    android:padding="8dp">
+
+                </LinearLayout>
+            </ScrollView>
+        </RelativeLayout>
+        <!--bottom bar-->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:layout_alignParentBottom="true"
+            android:id="@+id/bottombar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:orientation="horizontal"
+                android:weightSum="5"
+                android:background="@color/white"
+                android:gravity="center_vertical"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp">
+
+                <ImageButton
+                    android:id="@+id/homebtn"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_weight="1"
+                    android:src="@drawable/homeicon"
+                    app:tint="@color/iconcolor"
+                    android:background="@null"
+                    android:scaleType="fitCenter"
+                    ></ImageButton>
+
+                <ImageButton
+                    android:id="@+id/searchbtn"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_weight="1"
+                    android:src="@drawable/searchicon"
+                    app:tint="@color/bg_mauve"
+                    android:background="@null"
+                    android:scaleType="fitCenter"
+                    ></ImageButton>
+
+                <ImageButton
+                    android:id="@+id/newpostbtn"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_weight="1"
+                    android:src="@drawable/newposticon"
+                    app:tint="@color/iconcolor"
+                    android:background="@null"
+                    android:scaleType="fitCenter"
+                    ></ImageButton>
+
+                <ImageButton
+                    android:id="@+id/notifbtn"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_weight="1"
+                    android:src="@drawable/like__filled_"
+                    app:tint="@color/iconcolor"
+                    android:background="@null"
+                    android:scaleType="fitCenter"
+                    android:layout_margin="10dp"
+                    ></ImageButton>
+
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/mypfbase"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:src="@drawable/mauvebordercircle"
+                        android:background="@null"
+                        android:layout_margin="7.5dp"
+                        android:layout_centerVertical="true"
+                        ></ImageView>
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/myaccbtn"
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:src="@drawable/mypfp"
+                        android:background="@null"
+                        android:layout_alignLeft="@id/mypfbase"
+                        android:layout_alignTop="@id/mypfbase"
+                        android:layout_alignRight="@id/mypfbase"
+                        android:layout_alignBottom="@id/mypfbase"
+                        android:layout_margin="2dp"
+                        ></de.hdodenhof.circleimageview.CircleImageView>
+                </RelativeLayout>
+            </LinearLayout>
+        </RelativeLayout>
+
+</RelativeLayout>
