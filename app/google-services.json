@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "901077665511",
+    "project_id": "smdassignment-dda0c",
+    "storage_bucket": "smdassignment-dda0c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901077665511:android:f790e1676197175356c442",
+        "android_client_info": {
+          "package_name": "com.example.i230786"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrch9zqRe1kGv929Ep11QIw1MSB1zaK3E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
