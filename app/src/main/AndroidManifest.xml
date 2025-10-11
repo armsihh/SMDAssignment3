@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.I230786">
         <activity
+            android:name=".comments"
+            android:exported="false" />
+        <activity
             android:name=".younotif"
             android:exported="false" />
         <activity

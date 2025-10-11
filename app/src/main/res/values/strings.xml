@@ -11,6 +11,9 @@
     <string name="friend9">hello123</string>
     <string name="friend10">haechan</string>
     <string name="friend11">bashogayi</string>
+    <string name="friend12">craig_love</string>
+    <string name="friend13">maxjacobson</string>
+    <string name="friend14">mis_potter</string>
     <string name="msg1">helloooo</string>
     <string name="myusername">yellow_3to3</string>
     <string name="myname">Huang Renjun</string>
@@ -29,6 +32,6 @@
     <string name="caption1">The game in Japan was amazing and I want to share some photos.</string>
     <string name="caption2">hi why are you scrolling</string>
     <string name="location">Internshala, B-610, Untech Business Zone...</string>
-    <string name="friend12">craig_love</string>
+
 
 </resources>
