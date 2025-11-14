@@ -25,6 +25,11 @@ class myaccount : AppCompatActivity()
         var hlpage=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.hl1)
         var storypg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.profile_pic)
         var editpg=findViewById<ImageView>(R.id.editprofilebtn)
+        var options = findViewById<ImageView>(R.id.options)
+
+        options.setOnClickListener {
+            startActivity(Intent(this, logout::class.java))
+        }
 
         homepg.setOnClickListener {
             val intent1 = Intent(this, home::class.java)
