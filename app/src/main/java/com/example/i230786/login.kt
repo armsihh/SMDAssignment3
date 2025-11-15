@@ -18,7 +18,7 @@ class login : AppCompatActivity() {
 
         SessionManager.init(this)
 
-        val emailField = findViewById<EditText>(R.id.usernamefield)   // This is actually email
+        val emailField = findViewById<EditText>(R.id.usernamefield)  // Email field
         val passwordField = findViewById<EditText>(R.id.passwordfield)
         val loginBtn = findViewById<ImageButton>(R.id.loginbtn)
         val signupTxt = findViewById<TextView>(R.id.signupbtn)
@@ -28,8 +28,8 @@ class login : AppCompatActivity() {
         }
 
         loginBtn.setOnClickListener {
-            val email = emailField.text.toString()
-            val password = passwordField.text.toString()
+            val email = emailField.text.toString().trim()
+            val password = passwordField.text.toString().trim()
 
             if (email.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Enter email & password", Toast.LENGTH_SHORT).show()
@@ -41,6 +41,7 @@ class login : AppCompatActivity() {
     }
 
     private fun loginUser(email: String, password: String) {
+
         Thread {
             try {
                 val url = URL(API_LOGIN)
@@ -48,7 +49,6 @@ class login : AppCompatActivity() {
                 conn.requestMethod = "POST"
                 conn.doOutput = true
 
-                // IMPORTANT: send "email=" (NOT username=)
                 val postData = "email=$email&password=$password"
                 conn.outputStream.write(postData.toByteArray())
 
@@ -56,22 +56,28 @@ class login : AppCompatActivity() {
                 val json = JSONObject(response)
 
                 runOnUiThread {
+
                     if (json.getBoolean("status")) {
 
                         val userObj = json.getJSONObject("user")
 
+                        val userId = userObj.getInt("id")
+
+                        // Save user ID in SharedPreferences (separate)
+                        val prefs = getSharedPreferences("USER_DATA", MODE_PRIVATE)
+                        prefs.edit().putString("user_id", userId.toString()).apply()
+
+                        // Also save in SessionManager
                         SessionManager.saveUser(
-                            userObj.getInt("id"),
+                            userId,
                             userObj.getString("username"),
                             userObj.getInt("first_time"),
                             userObj.getString("profile_pic")
                         )
 
-                        if (userObj.getInt("first_time") == 1) {
-                            startActivity(Intent(this, home::class.java))
-                        } else {
-                            startActivity(Intent(this, home::class.java))
-                        }
+                        Toast.makeText(this, "Login Successful!", Toast.LENGTH_SHORT).show()
+
+                        startActivity(Intent(this, home::class.java))
                         finish()
 
                     } else {

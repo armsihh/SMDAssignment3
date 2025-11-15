@@ -2,74 +2,66 @@ package com.example.i230786
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ImageButton
-import android.widget.ImageView
-import androidx.activity.enableEdgeToEdge
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import de.hdodenhof.circleimageview.CircleImageView
+import org.json.JSONObject
 
-class myaccount : AppCompatActivity()
-{
-    override fun onCreate(savedInstanceState: Bundle?)
-    {
+class myaccount : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_myaccount)
 
-        var homepg=findViewById<ImageButton>(R.id.homebtn)
-        var explorepg=findViewById<ImageButton>(R.id.searchbtn)
-        var newpostpg=findViewById<ImageButton>(R.id.newpostbtn)
-        var notifpg=findViewById<ImageButton>(R.id.notifbtn)
-        var myaccountpg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
-        var hlpage=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.hl1)
-        var storypg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.profile_pic)
-        var editpg=findViewById<ImageView>(R.id.editprofilebtn)
-        var options = findViewById<ImageView>(R.id.options)
+        // Load user ID **from SessionManager**
+        val userId = SessionManager.getUserId()
+
+        if (userId != -1) {
+            Toast.makeText(this, "User ID Loaded: $userId", Toast.LENGTH_SHORT).show()
+            loadUserData(userId.toString())
+        } else {
+            Toast.makeText(this, "Error: No User ID Found!", Toast.LENGTH_LONG).show()
+        }
+
+        val explorepg = findViewById<ImageButton>(R.id.searchbtn)
+        val options = findViewById<ImageView>(R.id.options)
 
         options.setOnClickListener {
             startActivity(Intent(this, logout::class.java))
         }
 
-        homepg.setOnClickListener {
-            val intent1 = Intent(this, home::class.java)
-            startActivity(intent1)
-            finish()
-        }
-
         explorepg.setOnClickListener {
-            val intent1 = Intent(this, explore::class.java)
-            startActivity(intent1)
+            startActivity(Intent(this, explore::class.java))
         }
+    }
 
-        newpostpg.setOnClickListener {
-            val intent1 = Intent(this, createpost::class.java)
-            startActivity(intent1)
-        }
+    private fun loadUserData(userId: String) {
+        val url = "http://192.168.10.9/smdass3/get_user.php?id=$userId"
 
-        notifpg.setOnClickListener {
-            val intent1 = Intent(this, followingnotif::class.java)
-            startActivity(intent1)
-        }
+        val request = StringRequest(
+            Request.Method.GET, url,
+            { response ->
 
-        /*myaccountpg.setOnClickListener {
-            val intent1 = Intent(this, myaccount::class.java)
-            startActivity(intent1)
-        }*/
+                Toast.makeText(this, "Server OK", Toast.LENGTH_SHORT).show()
 
-        hlpage.setOnClickListener {
-            val intent1 = Intent(this, highlight::class.java)
-            startActivity(intent1)
-        }
+                val obj = JSONObject(response)
 
-        storypg.setOnClickListener {
-            val intent=Intent(this, mystory::class.java)
-            startActivity(intent)
-        }
+                findViewById<TextView>(R.id.username).text = obj.getString("username")
+                findViewById<TextView>(R.id.name).text =
+                    obj.getString("first_name") + " " + obj.getString("last_name")
+                findViewById<TextView>(R.id.bio).text = obj.getString("email")
+                findViewById<CircleImageView>(R.id.profile_pic).setImageBitmap(SessionManager.getProfileBitmap())
 
-        editpg.setOnClickListener {
-            var intent=Intent(this,editprofile::class.java)
-            startActivity(intent)
-        }
+
+            },
+            {
+                Toast.makeText(this, "Server Error: ${it.message}", Toast.LENGTH_LONG).show()
+            }
+        )
+
+        Volley.newRequestQueue(this).add(request)
     }
 }

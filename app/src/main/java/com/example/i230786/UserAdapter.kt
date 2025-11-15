@@ -10,8 +10,8 @@ class UserAdapter(private val list: ArrayList<User>) :
     RecyclerView.Adapter<UserAdapter.ViewHolder>() {
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val username: TextView = itemView.findViewById(R.id.usernameTxt)
-        val email: TextView = itemView.findViewById(R.id.emailTxt)
+        val username: TextView = itemView.findViewById(R.id.name)
+        val email: TextView = itemView.findViewById(R.id.username)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {

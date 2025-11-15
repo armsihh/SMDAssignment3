@@ -11,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 @SuppressLint("CustomSplashScreen")
 class splashscreen : AppCompatActivity() {
 
-    private val SPLASH_TIMEOUT: Long = 1200
+    private val SPLASH_TIMEOUT: Long = 5000
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
