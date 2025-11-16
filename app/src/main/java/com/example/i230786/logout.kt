@@ -10,7 +10,7 @@ import java.net.URL
 
 class logout : AppCompatActivity() {
 
-    private val API_LOGOUT = "http://192.168.10.9/smdass3/logout.php"
+    private val API_LOGOUT = "http://192.168.1.3/smdass3/logout.php"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
