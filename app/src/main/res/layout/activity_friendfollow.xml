@@ -239,50 +239,6 @@
                         android:layout_marginTop="8dp"
                         android:id="@+id/name"
                         android:textColor="@color/black"/>
-                    <ImageButton
-                        android:layout_width="120dp"
-                        android:layout_height="35dp"
-                        android:src="@drawable/greyoval"
-                        android:layout_below="@+id/name"
-                        android:layout_marginTop="2dp"
-                        android:id="@+id/threadsbtn"
-                        android:scaleType="centerInside"
-                        android:background="@null"
-                        ></ImageButton>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/friend8"
-                        android:textSize="13dp"
-                        android:textColor="@color/black"
-                        android:id="@+id/threads"
-                        android:layout_below="@+id/name"
-                        android:layout_alignEnd="@+id/threadsbtn"
-                        android:layout_marginRight="10dp"
-                        android:layout_alignTop="@+id/threadsbtn"
-                        android:layout_marginTop="8dp"
-                        ></TextView>
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:src="@drawable/threads"
-                        app:tint="@color/black"
-                        android:layout_alignLeft="@+id/threadsbtn"
-                        android:layout_alignTop="@+id/threadsbtn"
-                        android:scaleType="fitCenter"
-                        android:layout_marginTop="9dp"
-                        android:layout_marginLeft="8dp"
-                        ></ImageView>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Blogger"
-                        android:textSize="14sp"
-                        android:textColor="@color/grey"
-                        android:id="@+id/job"
-                        android:layout_below="@+id/threads"
-                        android:layout_marginTop="8dp"/>
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -291,7 +247,7 @@
                         android:textSize="14sp"
                         android:layout_marginTop="4dp"
                         android:id="@+id/bio"
-                        android:layout_below="@+id/job"
+                        android:layout_below="@+id/name"
                         android:textColor="@color/black"
                         ></TextView>
                     <TextView

@@ -1,5 +1,6 @@
 package com.example.i230786
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -26,21 +27,32 @@ class search : AppCompatActivity() {
         val searchBar = findViewById<EditText>(R.id.searchbar)
         val cancel = findViewById<TextView>(R.id.clearbtn)
 
-        // Setup RecyclerView
         recycler = findViewById(R.id.searchRecycler)
         recycler.layoutManager = LinearLayoutManager(this)
-        adapter = UserAdapter(list)
+
+        // adapter with click listener
+        adapter = UserAdapter(list) { selectedUser ->
+
+            val intent = Intent(this, friendfollow::class.java)
+            intent.putExtra("id", selectedUser.id)
+            intent.putExtra("username", selectedUser.username)
+            intent.putExtra("first_name", selectedUser.firstName)
+            intent.putExtra("last_name", selectedUser.lastName)
+            intent.putExtra("email", selectedUser.email)
+            intent.putExtra("id", selectedUser.id)
+
+            startActivity(intent)
+        }
+
+
         recycler.adapter = adapter
 
-        // Press Clear → close screen
         cancel.setOnClickListener {
             finish()
         }
 
-        // Listen to text change in search bar
         searchBar.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {}
-
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -51,8 +63,7 @@ class search : AppCompatActivity() {
     }
 
     private fun searchUser(query: String) {
-        val url = "http://192.168.1.3/smdass3/search_user.php?q=$query"
-        // Use your PC/LAN IP if testing on real device.
+        val url = "http://192.168.10.9/smdass3/search_user.php?q=$query"
 
         val queue = Volley.newRequestQueue(this)
 
@@ -74,7 +85,7 @@ class search : AppCompatActivity() {
                                 obj.getString("username"),
                                 obj.getString("first_name"),
                                 obj.getString("last_name"),
-                                obj.getString("email")
+                                obj.getString("email") ,
                             )
                         )
                     }
