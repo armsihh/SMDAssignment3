@@ -303,23 +303,17 @@
                             android:layout_weight="3"
                             android:gravity="center">
 
-                            <ImageButton
-                                android:id="@+id/followbtn"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:src="@drawable/tanbutton"
-                                android:background="@null"
-                                android:scaleType="fitCenter"
-                                android:layout_centerInParent="true" />
-
-                            <TextView
-                                android:id="@+id/followtext"
+                            <Button
+                                android:id="@+id/followButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Follow"
-                                android:textSize="14sp"
-                                android:textColor="@color/black"
-                                android:layout_centerInParent="true"/>
+                                android:backgroundTint="@color/tan"
+                                android:textColor="@android:color/white"
+
+                                />
+
+
                         </RelativeLayout>
 
                         <!-- Message Button -->
