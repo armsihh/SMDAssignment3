@@ -17,7 +17,7 @@ import java.net.URL
 
 class signup : AppCompatActivity() {
 
-    private val API_SIGNUP = "http://192.168.10.9/smdass3/signup.php"
+    private val API_SIGNUP = "http://192.168.1.3/smdass3/signup.php"
 
     private lateinit var dp: de.hdodenhof.circleimageview.CircleImageView
     private var encodedImage: String = ""

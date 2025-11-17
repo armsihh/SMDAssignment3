@@ -1,0 +1,7 @@
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/imageItem"
+    android:layout_width="133dp"
+    android:layout_height="133dp"
+    android:scaleType="centerCrop"
+    android:background="#000000"
+    android:adjustViewBounds="true" />
