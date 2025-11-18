@@ -43,16 +43,11 @@ class StoryAdapter(
 
         // open mystory screen with uid + nodeKey (you can implement mystory however you like)
         h.itemView.setOnClickListener {
-            if (!s.userId.isNullOrEmpty() && !s.nodeKey.isNullOrEmpty()) {
-                val i = Intent(context, mystory::class.java).apply {
-                    putExtra("uid", s.userId)
-                    putExtra("nodeKey", s.nodeKey)               // story_id from PHP
-                    putExtra("timestamp", s.timestamp ?: 0L)
-                    putExtra("username", s.username ?: "User")
-                }
-                context.startActivity(i)
-            }
+            val intent = Intent(context, mystory::class.java)
+            intent.putExtra("storyImage", s.storyBase64)
+            context.startActivity(intent)
         }
+
     }
 
     override fun getItemCount(): Int = items.size
