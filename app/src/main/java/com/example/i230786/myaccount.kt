@@ -20,6 +20,7 @@ class myaccount : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_myaccount)
+
         val optionsBtn = findViewById<ImageButton>(R.id.options)
 
         optionsBtn.setOnClickListener {
@@ -32,9 +33,16 @@ class myaccount : AppCompatActivity() {
         if (userId != -1) {
             loadUserData(userId.toString())
             loadUserPosts(userId.toString())
+            loadFollowingCount(userId.toString())
+
         } else {
             Toast.makeText(this, "No User ID found!", Toast.LENGTH_LONG).show()
         }
+
+        findViewById<ImageButton>(R.id.searchbtn).setOnClickListener {
+            startActivity(Intent(this, explore::class.java))
+        }
+
 
         val recyclerView = findViewById<RecyclerView>(R.id.posts)
         postList = ArrayList()
@@ -102,4 +110,19 @@ class myaccount : AppCompatActivity() {
         )
         Volley.newRequestQueue(this).add(request)
     }
+
+    private fun loadFollowingCount(userId: String) {
+        val url = "http://192.168.1.3/smdass3/get_following_count.php?user_id=$userId"
+
+        val req = StringRequest(Request.Method.GET, url,
+            { response ->
+                val obj = JSONObject(response)
+                findViewById<TextView>(R.id.followingcount).text = obj.getString("total")
+            },
+            {}
+        )
+
+        Volley.newRequestQueue(this).add(req)
+        }
+
 }
