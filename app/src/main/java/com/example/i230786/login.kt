@@ -10,7 +10,7 @@ import java.net.URL
 
 class login : AppCompatActivity() {
 
-    private val API_LOGIN = "http://192.168.10.9/smdass3/login.php"
+    private val API_LOGIN = "http://192.168.1.3/smdass3/login.php"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
