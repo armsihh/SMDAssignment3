@@ -31,12 +31,10 @@ class inbox : AppCompatActivity() {
 
         recycler = findViewById(R.id.recyclerView)
         recycler.layoutManager = LinearLayoutManager(this)
-        recycler.adapter = InboxAdapter(userList) { user ->
-            val intent = Intent(this, chat::class.java)
-            intent.putExtra("user_id", user.id)
-            intent.putExtra("username", user.username)
-            startActivity(intent)
+        recycler.adapter = InboxAdapter(userList) { clickedUser ->
+            openOrCreateChat(clickedUser)
         }
+
 
         backBtn.setOnClickListener { finish() }
         camBtn.setOnClickListener {
@@ -84,5 +82,42 @@ class inbox : AppCompatActivity() {
 
         Volley.newRequestQueue(this).add(request)
     }
+
+    private fun openOrCreateChat(clickedUser: UserForInbox) {
+        val currentUserId = SessionManager.getUserId().toString()
+        val url = "http://192.168.1.3/smdass3/open_or_create_chat.php"
+        val queue = Volley.newRequestQueue(this)
+
+        val request = object : StringRequest(
+            Request.Method.POST, url,
+            { response ->
+                val chatId = response.toIntOrNull()
+                if (chatId != null) {
+                    val intent = Intent(this, chat::class.java)
+                    intent.putExtra("chatId", chatId)
+                    intent.putExtra("chatUserId", clickedUser.id)
+                    intent.putExtra("chatUsername", clickedUser.username)
+                    intent.putExtra("chatUserPfp", clickedUser.profilePic)
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(this, "Failed to open chat", Toast.LENGTH_SHORT).show()
+                }
+            },
+            { error ->
+                Toast.makeText(this, "Error: ${error.message}", Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return mutableMapOf(
+                    "user1_id" to currentUserId,
+                    "user2_id" to clickedUser.id
+                )
+            }
+        }
+
+        queue.add(request)
+    }
+
+
 
 }
