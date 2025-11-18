@@ -20,6 +20,13 @@ class myaccount : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_myaccount)
+        val optionsBtn = findViewById<ImageButton>(R.id.options)
+
+        optionsBtn.setOnClickListener {
+            val intent = Intent(this, logout::class.java)
+            startActivity(intent)
+        }
+
 
         val userId = SessionManager.getUserId()
         if (userId != -1) {
