@@ -14,12 +14,10 @@
 >
     <!--bg-->
     <ImageView
+        android:id="@+id/storyPreview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/img27"
-        android:backgroundTint="@color/black"
-        android:scaleType="fitCenter"
-        ></ImageView>
+        android:scaleType="centerCrop" />
 
     <!--top actions-->
     <RelativeLayout
