@@ -29,6 +29,15 @@ object SessionManager {
             .apply()
     }
 
+    fun getProfilePicBase64(): String? {
+        return prefs.getString(KEY_PROFILE_PIC, null)
+    }
+
+    fun getProfilePic(): String {
+        return prefs.getString(KEY_PROFILE_PIC, "") ?: ""
+    }
+
+
     fun isLoggedIn(): Boolean = prefs.contains(KEY_USER_ID)
 
     fun getUserId(): Int = prefs.getInt(KEY_USER_ID, -1)

@@ -1,58 +1,87 @@
 package com.example.i230786
 
-import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.ImageButton
-import android.widget.RelativeLayout
-import androidx.activity.enableEdgeToEdge
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import org.json.JSONArray
 
 class younotif : AppCompatActivity() {
+
+    lateinit var adapter: RequestsAdapter
+    val list = ArrayList<RequestModel>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_younotif)
 
-        var homepg=findViewById<ImageButton>(R.id.homebtn)
-        var explorepg=findViewById<ImageButton>(R.id.searchbtn)
-        var newpostpg=findViewById<ImageButton>(R.id.newpostbtn)
-        var notifpg=findViewById<ImageButton>(R.id.notifbtn)
-        var myaccountpg=findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
-        var followingpg=findViewById<RelativeLayout>(R.id.followingtab)
+        val rv = findViewById<RecyclerView>(R.id.requestsRecycler)
+        rv.layoutManager = LinearLayoutManager(this)
+        adapter = RequestsAdapter(this, list)
+        rv.adapter = adapter
 
-        homepg.setOnClickListener {
-            val intent1 = Intent(this, home::class.java)
-            startActivity(intent1)
-            finish()
-        }
+        loadRequests()
 
-        explorepg.setOnClickListener {
-            val intent1 = Intent(this, explore::class.java)
-            startActivity(intent1)
-        }
-
-        newpostpg.setOnClickListener {
-            val intent1 = Intent(this, createpost::class.java)
-            startActivity(intent1)
-        }
-
-        /*notifpg.setOnClickListener {
-            val intent1 = Intent(this, followingnotif::class.java)
-            startActivity(intent1)
-        }*/
-
-        myaccountpg.setOnClickListener {
-            val intent1 = Intent(this, myaccount::class.java)
-            startActivity(intent1)
-        }
-
-        followingpg.setOnClickListener {
-            var intent = Intent(this, followingnotif::class.java)
-            startActivity(intent)
-            finish()
-        }
-
+        findViewById<ImageButton>(R.id.homebtn).setOnClickListener { finish() }
     }
+
+    private fun loadRequests() {
+
+        val uid = SessionManager.getUserId()
+        Toast.makeText(this, "Loading requests for UID = $uid", Toast.LENGTH_LONG).show()
+
+        val url = "http://192.168.10.9/smdass3/get_request.php?user_id=$uid"
+
+        val req = StringRequest(Request.Method.GET, url,
+            { response ->
+
+                Toast.makeText(this, "Response: $response", Toast.LENGTH_LONG).show()
+                Log.e("YOUNOTIF", "SERVER RESPONSE = $response")
+
+                try {
+                    val arr = JSONArray(response)
+                    Toast.makeText(this, "Array length=${arr.length()}", Toast.LENGTH_LONG).show()
+
+                    list.clear()
+
+                    for (i in 0 until arr.length()) {
+                        val obj = arr.getJSONObject(i)
+
+                        Toast.makeText(
+                            this,
+                            "Adding: ${obj.getString("username")}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        list.add(
+                            RequestModel(
+                                obj.getString("id"),
+                                obj.getString("sender_id"),
+                                obj.getString("username")
+                            )
+                        )
+                    }
+
+                    adapter.notifyDataSetChanged()
+                    Toast.makeText(this, "Adapter Updated", Toast.LENGTH_SHORT).show()
+
+                } catch (e: Exception) {
+                    Toast.makeText(this, "JSON Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Log.e("YOUNOTIF", "JSON PARSE ERROR", e)
+                }
+            },
+            { error ->
+                Toast.makeText(this, "Volley Error: ${error.message}", Toast.LENGTH_LONG).show()
+                Log.e("YOUNOTIF", "VOLLEY ERROR", error)
+            })
+
+        Volley.newRequestQueue(this).add(req)
+    }
+
 }
