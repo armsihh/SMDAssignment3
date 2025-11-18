@@ -18,7 +18,7 @@ class login : AppCompatActivity() {
 
         SessionManager.init(this)
 
-        val emailField = findViewById<EditText>(R.id.usernamefield)  // Email field
+        val emailField = findViewById<EditText>(R.id.usernamefield)
         val passwordField = findViewById<EditText>(R.id.passwordfield)
         val loginBtn = findViewById<ImageButton>(R.id.loginbtn)
         val signupTxt = findViewById<TextView>(R.id.signupbtn)
@@ -41,33 +41,22 @@ class login : AppCompatActivity() {
     }
 
     private fun loginUser(email: String, password: String) {
-
         Thread {
             try {
                 val url = URL(API_LOGIN)
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.doOutput = true
-
-                val postData = "email=$email&password=$password"
-                conn.outputStream.write(postData.toByteArray())
+                conn.outputStream.write("email=$email&password=$password".toByteArray())
 
                 val response = conn.inputStream.bufferedReader().readText()
                 val json = JSONObject(response)
 
                 runOnUiThread {
-
                     if (json.getBoolean("status")) {
-
                         val userObj = json.getJSONObject("user")
-
                         val userId = userObj.getInt("id")
 
-                        // Save user ID in SharedPreferences (separate)
-                        val prefs = getSharedPreferences("USER_DATA", MODE_PRIVATE)
-                        prefs.edit().putString("user_id", userId.toString()).apply()
-
-                        // Also save in SessionManager
                         SessionManager.saveUser(
                             userId,
                             userObj.getString("username"),
@@ -75,16 +64,25 @@ class login : AppCompatActivity() {
                             userObj.getString("profile_pic")
                         )
 
-                        Toast.makeText(this, "Login Successful!", Toast.LENGTH_SHORT).show()
+                        // set online
+                        Thread {
+                            try {
+                                val onlineUrl = URL("http://192.168.1.3/smdass3/go_online.php")
+                                val onlineConn = onlineUrl.openConnection() as HttpURLConnection
+                                onlineConn.requestMethod = "POST"
+                                onlineConn.doOutput = true
+                                onlineConn.outputStream.write("id=$userId".toByteArray())
+                                onlineConn.inputStream.bufferedReader().readText()
+                            } catch (_: Exception) {}
+                        }.start()
 
+                        Toast.makeText(this, "Login Successful!", Toast.LENGTH_SHORT).show()
                         startActivity(Intent(this, home::class.java))
                         finish()
-
                     } else {
                         Toast.makeText(this, json.getString("message"), Toast.LENGTH_SHORT).show()
                     }
                 }
-
             } catch (e: Exception) {
                 runOnUiThread {
                     Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()

@@ -10,8 +10,6 @@ import java.net.URL
 
 class logout : AppCompatActivity() {
 
-    private val API_LOGOUT = "http://192.168.1.3/smdass3/logout.php"
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_logout)
@@ -21,35 +19,28 @@ class logout : AppCompatActivity() {
         val backBtn = findViewById<ImageButton>(R.id.backbtn)
         val logoutBtn = findViewById<RelativeLayout>(R.id.logoutbtn)
 
-        backBtn.setOnClickListener {
-            finish()
-        }
+        backBtn.setOnClickListener { finish() }
 
-        logoutBtn.setOnClickListener {
-            logoutUser()
-        }
+        logoutBtn.setOnClickListener { logoutUser() }
     }
 
     private fun logoutUser() {
+        val userId = SessionManager.getUserId()
+
+        // set offline
         Thread {
             try {
-                val url = URL(API_LOGOUT)
+                val url = URL("http://192.168.1.3/smdass3/go_offline.php")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.doOutput = true
-
-                val id = SessionManager.getUserId()
-                conn.outputStream.write("id=$id".toByteArray())
-
+                conn.outputStream.write("id=$userId".toByteArray())
                 conn.inputStream.bufferedReader().readText()
-
             } catch (_: Exception) {}
-
-            runOnUiThread {
-                SessionManager.logout()
-                startActivity(Intent(this, login::class.java))
-                finish()
-            }
         }.start()
+
+        SessionManager.logout()
+        startActivity(Intent(this, login::class.java))
+        finish()
     }
 }
