@@ -1,13 +1,12 @@
 package com.example.i230786
 
 import android.Manifest
-import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.util.Base64
 import android.provider.MediaStore
+import android.util.Base64
 import android.util.Log
 import android.widget.ImageButton
 import android.widget.Toast
@@ -20,11 +19,14 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
-import de.hdodenhof.circleimageview.CircleImageView
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 
 class home : AppCompatActivity() {
+
+    private lateinit var recycler: RecyclerView
+    private val list = ArrayList<PostWithDetails>()
 
     private val CAMERA_PERMISSION_CODE = 100
     private val IMAGE_CAPTURE_CODE = 101
@@ -40,16 +42,6 @@ class home : AppCompatActivity() {
     private val USER_ID by lazy { SessionManager.getUserId().toString() }
     private val USERNAME by lazy { SessionManager.getUsername() ?: "User" }
     private val USER_PROFILE_PIC_BASE64 by lazy { SessionManager.getProfilePicBase64() ?: "" }
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.android.volley.toolbox.StringRequest
-import com.android.volley.toolbox.Volley
-import org.json.JSONArray
-
-class home : AppCompatActivity() {
-
-    private lateinit var recycler: RecyclerView
-    private val list = ArrayList<PostWithDetails>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,15 +60,13 @@ class home : AppCompatActivity() {
 
         loadStories()
 
-        // -------------------------------------------------------
-        // NAVIGATION BUTTONS
-        // -------------------------------------------------------
         val explorepg = findViewById<ImageButton>(R.id.searchbtn)
         val newpostpg = findViewById<ImageButton>(R.id.newpostbtn)
         val notifpg = findViewById<ImageButton>(R.id.notifbtn)
-        val myaccountpg = findViewById<CircleImageView>(R.id.myaccbtn)
+        val myaccountpg = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
         val dmpg = findViewById<ImageButton>(R.id.dmbtn)
         val camerapg = findViewById<ImageButton>(R.id.camerabtn)
+
 
         explorepg.setOnClickListener { startActivity(Intent(this, explore::class.java)) }
         newpostpg.setOnClickListener { startActivity(Intent(this, createpost::class.java)) }
@@ -85,11 +75,18 @@ class home : AppCompatActivity() {
         dmpg.setOnClickListener { startActivity(Intent(this, inbox::class.java)) }
 
         camerapg.setOnClickListener { checkCameraPermission() }
+
+        recycler = findViewById(R.id.postsRecyclerView)
+        recycler.layoutManager = LinearLayoutManager(this)
+
+        fetchPosts()
     }
 
-    // -------------------------------------------------------
-    // CAMERA PERMISSION HANDLING
-    // -------------------------------------------------------
+    override fun onResume() {
+        super.onResume()
+        fetchPosts()
+    }
+
     private fun checkCameraPermission() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
             != PackageManager.PERMISSION_GRANTED
@@ -133,7 +130,7 @@ class home : AppCompatActivity() {
     // -------------------------------------------------------
     private fun loadStories() {
 
-        val url = "http://192.168.10.9/smdass3/get_stories.php"
+        val url = "http://192.168.1.3/smdass3/get_stories.php"
 
         val request = StringRequest(
             Request.Method.GET, url,
@@ -184,7 +181,7 @@ class home : AppCompatActivity() {
     // -------------------------------------------------------
     private fun uploadStory(base64Story: String) {
 
-        val url = "http://192.168.10.9/smdass3/upload_story.php"
+        val url = "http://192.168.1.3/smdass3/upload_story.php"
 
         val request = object : StringRequest(
             Request.Method.POST, url,
@@ -209,9 +206,6 @@ class home : AppCompatActivity() {
         Volley.newRequestQueue(this).add(request)
     }
 
-    // -------------------------------------------------------
-    // HANDLE CAMERA + STORY EDITOR RESULT
-    // -------------------------------------------------------
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
@@ -232,39 +226,8 @@ class home : AppCompatActivity() {
             val finalStory = data?.getStringExtra("finalStory")
             if (!finalStory.isNullOrEmpty()) uploadStory(finalStory)
         }
-        val explorepg = findViewById<ImageButton>(R.id.searchbtn)
-        val newpostpg = findViewById<ImageButton>(R.id.newpostbtn)
-        val notifpg = findViewById<ImageButton>(R.id.notifbtn)
-        val myaccountpg = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
-        val dmpg = findViewById<ImageButton>(R.id.dmbtn)
-        val camerapg = findViewById<ImageButton>(R.id.camerabtn)
-
-
-        explorepg.setOnClickListener { startActivity(Intent(this, explore::class.java)) }
-        newpostpg.setOnClickListener { startActivity(Intent(this, createpost::class.java)) }
-        notifpg.setOnClickListener { startActivity(Intent(this, followingnotif::class.java)) }
-        myaccountpg.setOnClickListener { startActivity(Intent(this, myaccount::class.java)) }
-        dmpg.setOnClickListener { startActivity(Intent(this, inbox::class.java)) }
-
-        camerapg.setOnClickListener {
-            val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            if (cameraIntent.resolveActivity(packageManager) != null) {
-                startActivityForResult(cameraIntent, 1002)
-            } else {
-                Toast.makeText(this, "Camera not available", Toast.LENGTH_SHORT).show()
-            }
-        }
-
-        recycler = findViewById(R.id.postsRecyclerView)
-        recycler.layoutManager = LinearLayoutManager(this)
-
-        fetchPosts()
     }
 
-    override fun onResume() {
-        super.onResume()
-        fetchPosts()
-    }
 
     private fun fetchPosts() {
         val url = "http://192.168.1.3/smdass3/get_posts.php"

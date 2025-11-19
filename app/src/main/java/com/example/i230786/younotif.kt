@@ -36,7 +36,7 @@ class younotif : AppCompatActivity() {
         val uid = SessionManager.getUserId()
         Toast.makeText(this, "Loading requests for UID = $uid", Toast.LENGTH_LONG).show()
 
-        val url = "http://192.168.10.9/smdass3/get_request.php?user_id=$uid"
+        val url = "http://192.168.1.3/smdass3/get_request.php?user_id=$uid"
 
         val req = StringRequest(Request.Method.GET, url,
             { response ->

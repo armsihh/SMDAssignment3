@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="8dp"
+    android:gravity="start">
+
+    <!--sender pfp-->
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/msgSenderPfp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/mypfp"
+        android:layout_gravity="bottom" />
+
+    <!--msg-->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/greybutton"
+        android:padding="10dp"
+        android:clipToOutline="true">
+
+        <!--text-->
+        <TextView
+            android:id="@+id/msgText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hello!"
+            android:textSize="20sp"
+            android:textColor="@android:color/black"
+            android:visibility="visible" />
+
+        <!--img-->
+        <ImageView
+            android:id="@+id/msgImage"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="6dp"
+            android:scaleType="centerCrop"
+            android:adjustViewBounds="true"
+            android:visibility="gone" />
+
+        <!--post-->
+        <LinearLayout
+            android:id="@+id/postContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp"
+            android:background="@color/white"
+            android:elevation="3dp"
+            android:padding="8dp"
+            android:visibility="gone">
+
+            <!-- Post Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/postUserPfp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/mypfp" />
+
+                <TextView
+                    android:id="@+id/postUsername"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="username"
+                    android:textStyle="bold"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Post Image -->
+            <ImageView
+                android:id="@+id/postImage"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_marginTop="6dp"
+                android:scaleType="centerCrop"
+                android:adjustViewBounds="true" />
+
+            <!-- Post Caption -->
+            <TextView
+                android:id="@+id/postCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Shared post caption goes here..."
+                android:textColor="@android:color/black"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>

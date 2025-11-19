@@ -18,13 +18,9 @@ import java.net.URL
 class signup : AppCompatActivity() {
 
     private val API_SIGNUP = "http://192.168.1.3/smdass3/signup.php"
-
     private lateinit var dp: de.hdodenhof.circleimageview.CircleImageView
     private var encodedImage: String = ""
-
-    companion object {
-        private const val PICK_IMAGE = 1001
-    }
+    companion object { private const val PICK_IMAGE = 1001 }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,26 +55,15 @@ class signup : AppCompatActivity() {
         }
     }
 
-    private fun signupUser(
-        username: String,
-        fname: String,
-        lname: String,
-        email: String,
-        password: String,
-        image: String
-    ) {
+    private fun signupUser(username: String, fname: String, lname: String, email: String, password: String, image: String) {
         Thread {
             try {
                 val url = URL(API_SIGNUP)
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.doOutput = true
-
                 val safeImage = Uri.encode(image)
-
-                val postData =
-                    "username=$username&first_name=$fname&last_name=$lname&email=$email&password=$password&profile_pic=$safeImage"
-
+                val postData = "username=$username&first_name=$fname&last_name=$lname&email=$email&password=$password&profile_pic=$safeImage"
                 conn.outputStream.write(postData.toByteArray())
 
                 val response = conn.inputStream.bufferedReader().readText()
@@ -86,6 +71,21 @@ class signup : AppCompatActivity() {
 
                 runOnUiThread {
                     if (json.getBoolean("status")) {
+                        val userId = json.getInt("id") // make sure signup.php returns new user id
+                        SessionManager.saveUser(userId, username, 1, image)
+
+                        // set online
+                        Thread {
+                            try {
+                                val onlineUrl = URL("http://192.168.1.3/smdass3/go_online.php")
+                                val onlineConn = onlineUrl.openConnection() as HttpURLConnection
+                                onlineConn.requestMethod = "POST"
+                                onlineConn.doOutput = true
+                                onlineConn.outputStream.write("id=$userId".toByteArray())
+                                onlineConn.inputStream.bufferedReader().readText()
+                            } catch (_: Exception) {}
+                        }.start()
+
                         Toast.makeText(this, "Account created", Toast.LENGTH_SHORT).show()
                         startActivity(Intent(this, home::class.java))
                         finish()
@@ -102,7 +102,6 @@ class signup : AppCompatActivity() {
         }.start()
     }
 
-
     private fun pickImage() {
         val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         startActivityForResult(intent, PICK_IMAGE)
@@ -110,7 +109,6 @@ class signup : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-
         if (requestCode == PICK_IMAGE && resultCode == Activity.RESULT_OK && data != null) {
             val uri = data.data
             val bitmap = MediaStore.Images.Media.getBitmap(contentResolver, uri)
@@ -124,5 +122,4 @@ class signup : AppCompatActivity() {
         bitmap.compress(Bitmap.CompressFormat.JPEG, 75, baos)
         return Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP)
     }
-
 }

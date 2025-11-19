@@ -2,10 +2,7 @@ package com.example.i230786
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ImageButton
-import android.widget.ImageView
-import android.widget.TextView
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -23,12 +20,9 @@ class myaccount : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_myaccount)
+
         val optionsBtn = findViewById<ImageButton>(R.id.options)
 
-        // -------------------------
-        // Load user ID from session
-        // -------------------------
-        val userId = SessionManager.getUserId()
         optionsBtn.setOnClickListener {
             val intent = Intent(this, logout::class.java)
             startActivity(intent)
@@ -38,23 +32,17 @@ class myaccount : AppCompatActivity() {
         val userId = SessionManager.getUserId()
         if (userId != -1) {
             loadUserData(userId.toString())
+            loadUserPosts(userId.toString())
             loadFollowingCount(userId.toString())
+
         } else {
-            Toast.makeText(this, "Error: No User ID Found!", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "No User ID found!", Toast.LENGTH_LONG).show()
         }
 
-        // Navigation
         findViewById<ImageButton>(R.id.searchbtn).setOnClickListener {
             startActivity(Intent(this, explore::class.java))
         }
 
-        findViewById<ImageView>(R.id.options).setOnClickListener {
-            startActivity(Intent(this, logout::class.java))
-        }
-            loadUserPosts(userId.toString())
-        } else {
-            Toast.makeText(this, "No User ID found!", Toast.LENGTH_LONG).show()
-        }
 
         val recyclerView = findViewById<RecyclerView>(R.id.posts)
         postList = ArrayList()
@@ -63,9 +51,6 @@ class myaccount : AppCompatActivity() {
         recyclerView.adapter = adapter
     }
 
-    // -------------------------
-    // Load User Profile
-    // -------------------------
     private fun loadUserData(userId: String) {
         val url = "http://192.168.1.3/smdass3/get_user.php?id=$userId"
         val request = StringRequest(
@@ -77,9 +62,6 @@ class myaccount : AppCompatActivity() {
                     obj.getString("first_name") + " " + obj.getString("last_name")
                 findViewById<TextView>(R.id.bio).text = obj.getString("email")
 
-                // Load saved bitmap
-                findViewById<CircleImageView>(R.id.profile_pic)
-                    .setImageBitmap(SessionManager.getProfileBitmap())
                 val profileBitmap = SessionManager.getProfileBitmap()
                 if (profileBitmap != null) {
                     findViewById<CircleImageView>(R.id.profile_pic).setImageBitmap(profileBitmap)
@@ -129,11 +111,8 @@ class myaccount : AppCompatActivity() {
         Volley.newRequestQueue(this).add(request)
     }
 
-    // -------------------------
-    // Load Following Count
-    // -------------------------
     private fun loadFollowingCount(userId: String) {
-        val url = "http://192.168.10.9/smdass3/get_following_count.php?user_id=$userId"
+        val url = "http://192.168.1.3/smdass3/get_following_count.php?user_id=$userId"
 
         val req = StringRequest(Request.Method.GET, url,
             { response ->
@@ -144,5 +123,6 @@ class myaccount : AppCompatActivity() {
         )
 
         Volley.newRequestQueue(this).add(req)
-    }
+        }
+
 }
