@@ -79,7 +79,7 @@ class friendfollow : AppCompatActivity() {
     private fun checkFollowStatus(receiverId: String, followBtn: Button) {
         val senderId = SessionManager.getUserId().toString()
         val url =
-            "http://192.168.1.3/smdass3/follow_status.php?sender_id=$senderId&receiver_id=$receiverId"
+            "http://192.168.18.20/smdass3/follow_status.php?sender_id=$senderId&receiver_id=$receiverId"
 
         val req = StringRequest(Request.Method.GET, url,
             { response ->
@@ -103,7 +103,7 @@ class friendfollow : AppCompatActivity() {
     // ---------------------------------------------------
     private fun sendFollowRequest(receiverId: String, followBtn: Button) {
         val senderId = SessionManager.getUserId().toString()
-        val url = "http://192.168.1.3/smdass3/send_request.php"
+        val url = "http://192.168.18.20/smdass3/send_request.php"
 
         val req = object : StringRequest(Method.POST, url,
             {

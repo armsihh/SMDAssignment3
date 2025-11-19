@@ -17,7 +17,7 @@ import java.net.URL
 
 class signup : AppCompatActivity() {
 
-    private val API_SIGNUP = "http://192.168.1.3/smdass3/signup.php"
+    private val API_SIGNUP = "http://192.168.18.20/smdass3/signup.php"
     private lateinit var dp: de.hdodenhof.circleimageview.CircleImageView
     private var encodedImage: String = ""
     companion object { private const val PICK_IMAGE = 1001 }
@@ -77,7 +77,7 @@ class signup : AppCompatActivity() {
                         // set online
                         Thread {
                             try {
-                                val onlineUrl = URL("http://192.168.1.3/smdass3/go_online.php")
+                                val onlineUrl = URL("http://192.168.18.20/smdass3/go_online.php")
                                 val onlineConn = onlineUrl.openConnection() as HttpURLConnection
                                 onlineConn.requestMethod = "POST"
                                 onlineConn.doOutput = true

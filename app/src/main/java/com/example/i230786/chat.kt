@@ -1,51 +1,442 @@
 package com.example.i230786
 
+import android.Manifest
+import android.app.Activity
 import android.content.Intent
+import android.database.ContentObserver
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
 import android.util.Base64
+import android.util.Log
+import android.view.View
+import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.Toast
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
 import de.hdodenhof.circleimageview.CircleImageView
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.InputStream
 
 class chat : AppCompatActivity() {
+
+    private val BASE_URL = "http://192.168.18.20/smdass3/"
+
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var adapter: ChatAdapter
+    private val messageList = ArrayList<Message>()
+
+    private lateinit var messageInput: EditText
+    private lateinit var sendBtn: ImageButton
+    private lateinit var galleryBtn: ImageButton
+
+    private lateinit var editOverlay: View
+    private lateinit var editingIndicator: View
+    private lateinit var cancelEditBtn: ImageButton
+
+    private var editMessage: Message? = null
+
+    private var chatId = 0
+    private var chatUserId = 0
+    private var chatUsername = ""
+    private var chatUserPfp = ""
+
+    private val PICK_IMAGE = 11
+    private val handler = Handler(Looper.getMainLooper())
+    private val POLL_INTERVAL = 1500L
+    private var lastTimestamp = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_chat)
 
-        val backtoinbox = findViewById<ImageButton>(R.id.backbtn)
-        val callbtn = findViewById<ImageButton>(R.id.videocallbtn)
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(Manifest.permission.READ_MEDIA_IMAGES),
+            100
+        )
+
+        chatId = intent.getIntExtra("chatId", 0)
+        chatUserId = intent.getStringExtra("chatUserId")?.toIntOrNull() ?: 0
+        chatUsername = intent.getStringExtra("chatUsername") ?: ""
+        chatUserPfp = intent.getStringExtra("chatUserPfp") ?: ""
+
+        initUI()
+        initAdapter()
+
+        fetchMessages()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handler.post(fetchRunnable)
+        startScreenshotObserver()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(fetchRunnable)
+        stopScreenshotObserver()
+    }
+
+    // ------------------------------------------------------------------
+    // UI INITIALIZATION
+    // ------------------------------------------------------------------
+
+    private fun initUI() {
+        val backBtn = findViewById<ImageButton>(R.id.backbtn)
         val dp = findViewById<CircleImageView>(R.id.dp)
-        val usernameTv = findViewById<TextView>(R.id.username)
+        val name = findViewById<TextView>(R.id.username)
 
-        // get data from intent
-        val chatUsername = intent.getStringExtra("chatUsername")
-        val chatUserPfp = intent.getStringExtra("chatUserPfp")
+        name.text = chatUsername
 
-        // set username
-        usernameTv.text = chatUsername
-
-        // set profile pic if available
-        if (!chatUserPfp.isNullOrEmpty()) {
+        if (chatUserPfp.isNotEmpty()) {
             try {
                 val bytes = Base64.decode(chatUserPfp, Base64.DEFAULT)
                 dp.setImageBitmap(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
-            } catch (e: Exception) {
-                dp.setImageResource(R.drawable.pfp1) // fallback
+            } catch (_: Exception) {
+                dp.setImageResource(R.drawable.pfp1)
             }
-        } else {
-            dp.setImageResource(R.drawable.pfp1) // fallback
         }
 
-        backtoinbox.setOnClickListener { finish() }
+        backBtn.setOnClickListener { finish() }
 
-        callbtn.setOnClickListener {
-            val intent = Intent(this, callscreen::class.java)
-            startActivity(intent)
+        messageInput = findViewById(R.id.message_input)
+        sendBtn = findViewById(R.id.sendmsgbtn)
+        galleryBtn = findViewById(R.id.gallerybtn)
+        editOverlay = findViewById(R.id.editOverlay)
+        editingIndicator = findViewById(R.id.editingIndicatorLayout)
+        cancelEditBtn = findViewById(R.id.cancelEditBtn)
+
+        cancelEditBtn.setOnClickListener { stopEditing() }
+
+        sendBtn.setOnClickListener {
+            val text = messageInput.text.toString().trim()
+            if (text.isNotEmpty()) {
+                if (editMessage == null) sendTextMessage(text)
+                else confirmEditMessage(text)
+            }
+        }
+
+        galleryBtn.setOnClickListener {
+            val intent = Intent(Intent.ACTION_GET_CONTENT)
+            intent.type = "image/*"
+            startActivityForResult(intent, PICK_IMAGE)
+        }
+    }
+
+    private fun initAdapter() {
+        recyclerView = findViewById(R.id.recyclerViewChat)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+
+        adapter = ChatAdapter(
+            messages = messageList,
+            currentUserId = SessionManager.getUserId(),
+            onEditClick = { startEditing(it) },
+            onDeleteClick = { deleteMessage(it) },
+            receiverPfpBase64 = chatUserPfp
+        )
+
+        recyclerView.adapter = adapter
+    }
+
+    // ------------------------------------------------------------------
+    // FETCH MESSAGES (polling)
+    // ------------------------------------------------------------------
+
+    private val fetchRunnable = object : Runnable {
+        override fun run() {
+            fetchMessages()
+            handler.postDelayed(this, POLL_INTERVAL)
+        }
+    }
+
+    private fun fetchMessages() {
+        val url = BASE_URL + "get_messages.php?chat_id=$chatId&since=$lastTimestamp"
+
+        val request = StringRequest(
+            Request.Method.GET,
+            url,
+            { response ->
+                val arr = JSONArray(response)
+                if (arr.length() == 0) return@StringRequest
+
+                for (i in 0 until arr.length()) {
+                    val obj = arr.getJSONObject(i)
+                    val msg = parseMessage(obj)
+
+                    messageList.add(msg)
+                    if (msg.timestamp > lastTimestamp) lastTimestamp = msg.timestamp
+                }
+
+                adapter.notifyItemRangeInserted(
+                    messageList.size - arr.length(),
+                    arr.length()
+                )
+                recyclerView.scrollToPosition(messageList.size - 1)
+            },
+            { Log.e("CHAT", "fetch error: ${it.message}") }
+        )
+
+        Volley.newRequestQueue(this).add(request)
+    }
+
+    private fun parseMessage(o: JSONObject): Message {
+        return Message(
+            id = o.optInt("id"),
+            chat_id = o.optInt("chat_id"),
+            sender_id = o.optInt("sender_id"),
+            type = o.optString("type"),
+            text = o.optString("text", null),
+            image = o.optString("image", null),
+            post_id = if (o.isNull("post_id")) null else o.optInt("post_id"),
+            postpfp = o.optString("postpfp", null),
+            postusername = o.optString("postusername", null),
+            postImage = o.optString("postImage", null),
+            postCaption = o.optString("postCaption", null),
+            timestamp = o.optLong("timestamp"),
+            seen = o.optInt("seen")
+        )
+    }
+
+    // ------------------------------------------------------------------
+    // SENDING MESSAGES
+    // ------------------------------------------------------------------
+
+    private fun sendTextMessage(text: String) {
+        sendToServer(
+            mapOf(
+                "chat_id" to chatId.toString(),
+                "sender_id" to SessionManager.getUserId().toString(),
+                "type" to "text",
+                "text" to text
+            )
+        ) {
+            messageInput.text.clear()
+        }
+    }
+
+    private fun sendImageMessage(base64: String) {
+        sendToServer(
+            mapOf(
+                "chat_id" to chatId.toString(),
+                "sender_id" to SessionManager.getUserId().toString(),
+                "type" to "image",
+                "image" to base64
+            )
+        )
+    }
+
+    private fun sendPostMessage(postId: Int, pfp: String, username: String, image: String, caption: String) {
+        sendToServer(
+            mapOf(
+                "chat_id" to chatId.toString(),
+                "sender_id" to SessionManager.getUserId().toString(),
+                "type" to "post",
+                "post_id" to postId.toString(),
+                "postpfp" to pfp,
+                "postusername" to username,
+                "postImage" to image,
+                "postCaption" to caption
+            )
+        )
+    }
+
+    private fun sendScreenshotMessage(text: String) {
+        sendToServer(
+            mapOf(
+                "chat_id" to chatId.toString(),
+                "sender_id" to SessionManager.getUserId().toString(),
+                "type" to "screenshot",
+                "text" to text
+            )
+        )
+    }
+
+    private fun sendToServer(params: Map<String, String>, after: (() -> Unit)? = null) {
+        val request = object : StringRequest(
+            Method.POST,
+            BASE_URL + "send_message.php",
+            { response ->
+                try {
+                    val obj = JSONObject(response)
+                    val msg = parseMessage(obj)
+                    messageList.add(msg)
+                    adapter.notifyItemInserted(messageList.size - 1)
+                    recyclerView.scrollToPosition(messageList.size - 1)
+                    if (msg.timestamp > lastTimestamp) lastTimestamp = msg.timestamp
+                } catch (_: Exception) { }
+                after?.invoke()
+            },
+            { Toast.makeText(this, "Send failed", Toast.LENGTH_SHORT).show() }
+        ) {
+            override fun getParams(): MutableMap<String, String> = params.toMutableMap()
+        }
+
+        Volley.newRequestQueue(this).add(request)
+    }
+
+    // ------------------------------------------------------------------
+    // HANDLE IMAGE PICK
+    // ------------------------------------------------------------------
+
+    override fun onActivityResult(req: Int, res: Int, data: Intent?) {
+        super.onActivityResult(req, res, data)
+        if (req == PICK_IMAGE && res == Activity.RESULT_OK && data?.data != null) {
+            val base64 = uriToBase64(data.data!!)
+            if (base64 != null) sendImageMessage(base64)
+        }
+    }
+
+    private fun uriToBase64(uri: Uri): String? {
+        return try {
+            val stream: InputStream? = contentResolver.openInputStream(uri)
+            val bytes = stream?.readBytes()
+            Base64.encodeToString(bytes, Base64.DEFAULT)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // EDIT & DELETE
+    // ------------------------------------------------------------------
+
+    private fun startEditing(msg: Message) {
+        editMessage = msg
+        messageInput.setText(msg.text)
+        editingIndicator.visibility = View.VISIBLE
+        editOverlay.visibility = View.VISIBLE
+        galleryBtn.visibility = View.GONE
+    }
+
+    private fun stopEditing() {
+        editMessage = null
+        messageInput.text.clear()
+        editingIndicator.visibility = View.GONE
+        editOverlay.visibility = View.GONE
+        galleryBtn.visibility = View.VISIBLE
+    }
+
+    private fun confirmEditMessage(newText: String) {
+        val msg = editMessage ?: return
+
+        val request = object : StringRequest(
+            Method.POST,
+            BASE_URL + "edit_message.php",
+            { response ->
+                val obj = JSONObject(response)
+                if (obj.optString("status") == "success") {
+                    msg.text = newText
+                    adapter.notifyDataSetChanged()
+                }
+                stopEditing()
+            },
+            { stopEditing() }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return mutableMapOf(
+                    "message_id" to msg.id.toString(),
+                    "sender_id" to SessionManager.getUserId().toString(),
+                    "text" to newText
+                )
+            }
+        }
+
+        Volley.newRequestQueue(this).add(request)
+    }
+
+    private fun deleteMessage(msg: Message) {
+        val request = object : StringRequest(
+            Method.POST,
+            BASE_URL + "delete_message.php",
+            {
+                val index = messageList.indexOfFirst { it.id == msg.id }
+                if (index != -1) {
+                    messageList.removeAt(index)
+                    adapter.notifyItemRemoved(index)
+                }
+            },
+            {}
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return mutableMapOf(
+                    "message_id" to msg.id.toString(),
+                    "sender_id" to SessionManager.getUserId().toString()
+                )
+            }
+        }
+
+        Volley.newRequestQueue(this).add(request)
+    }
+
+    // ------------------------------------------------------------------
+    // SCREENSHOT DETECTION
+    // ------------------------------------------------------------------
+
+    private var screenshotObserver: ContentObserver? = null
+    private var lastShot = 0L
+
+    private fun startScreenshotObserver() {
+        val handler = Handler(mainLooper)
+        screenshotObserver = object : ContentObserver(handler) {
+            override fun onChange(selfChange: Boolean) {
+                checkScreenshots()
+            }
+        }
+
+        contentResolver.registerContentObserver(
+            MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+            true,
+            screenshotObserver!!
+        )
+    }
+
+    private fun stopScreenshotObserver() {
+        screenshotObserver?.let {
+            contentResolver.unregisterContentObserver(it)
+            screenshotObserver = null
+        }
+    }
+
+    private fun checkScreenshots() {
+        val projection = arrayOf(
+            MediaStore.Images.Media.DISPLAY_NAME,
+            MediaStore.Images.Media.DATE_ADDED
+        )
+
+        val cursor = contentResolver.query(
+            MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+            projection,
+            null,
+            null,
+            "${MediaStore.Images.Media.DATE_ADDED} DESC"
+        )
+
+        cursor?.use {
+            if (it.moveToFirst()) {
+                val name = it.getString(0).lowercase()
+                val time = it.getLong(1)
+
+                if ("screenshot" in name && time != lastShot) {
+                    lastShot = time
+                    val text = "${SessionManager.getUsername()} took a screenshot!"
+                    sendScreenshotMessage(text)
+                }
+            }
         }
     }
 }
