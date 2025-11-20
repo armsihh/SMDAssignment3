@@ -46,7 +46,7 @@ class inbox : AppCompatActivity() {
 
     private fun loadUsers() {
         val currentUserId = SessionManager.getUserId().toString()
-        val url = "http://192.168.18.20/smdass3/get_all_users.php"
+        val url = "http://192.168.10.9/smdass3/get_all_users.php"
 
         val request = StringRequest(
             com.android.volley.Request.Method.GET, url,
@@ -85,7 +85,7 @@ class inbox : AppCompatActivity() {
 
     private fun openOrCreateChat(clickedUser: UserForInbox) {
         val currentUserId = SessionManager.getUserId().toString()
-        val url = "http://192.168.18.20/smdass3/open_or_create_chat.php"
+        val url = "http://192.168.10.9/smdass3/open_or_create_chat.php"
         val queue = Volley.newRequestQueue(this)
 
         val request = object : StringRequest(
