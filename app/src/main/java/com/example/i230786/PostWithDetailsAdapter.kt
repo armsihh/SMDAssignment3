@@ -1,5 +1,6 @@
 package com.example.i230786
 
+import android.content.Intent
 import android.graphics.BitmapFactory
 import android.util.Base64
 import android.view.LayoutInflater
@@ -23,6 +24,7 @@ class PostWithDetailsAdapter (
         val captionText = v.findViewById<TextView>(R.id.captionText)
         val likeBtn = v.findViewById<ImageButton>(R.id.likeButton)
         val likesCount = v.findViewById<TextView>(R.id.likesCountText)
+        val shareBtn = v.findViewById<ImageButton>(R.id.shareButton) // make sure shareButton exists in item_postwithdetails.xml
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PostViewHolder {
@@ -41,21 +43,26 @@ class PostWithDetailsAdapter (
         holder.captionText.text = p.caption
         holder.likesCount.text = "${p.likeCount} likes"
 
-        // decode base64 post image
         val postBytes = Base64.decode(p.image, Base64.DEFAULT)
         holder.postImage.setImageBitmap(BitmapFactory.decodeByteArray(postBytes,0,postBytes.size))
 
-        // decode base64 dp
         val dpBytes = Base64.decode(p.profilePic, Base64.DEFAULT)
         holder.dp.setImageBitmap(BitmapFactory.decodeByteArray(dpBytes,0,dpBytes.size))
 
-        // like icon state
         holder.likeBtn.setImageResource(
             if (p.userLiked) R.drawable.like_filled else R.drawable.likeicon
         )
 
         holder.likeBtn.setOnClickListener {
             onLikeClick(p)
+        }
+
+        // share button click
+        holder.shareBtn.setOnClickListener {
+            val context = holder.itemView.context
+            val intent = Intent(context, sharepost::class.java)
+            intent.putExtra("postId", p.id) // send postId to SharePosts activity
+            context.startActivity(intent)
         }
     }
 }

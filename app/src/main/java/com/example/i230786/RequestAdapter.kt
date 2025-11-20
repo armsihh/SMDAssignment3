@@ -61,9 +61,9 @@ class RequestsAdapter(
         Toast.makeText(context, "Updating request $requestId ($action)", Toast.LENGTH_SHORT).show()
 
         val url = if (action == "accept")
-            "http://192.168.1.3/smdass3/accept_request.php"
+            "http://192.168.18.20/smdass3/accept_request.php"
         else
-            "http://192.168.1.3/smdass3/reject_request.php"
+            "http://192.168.18.20/smdass3/reject_request.php"
 
         val req = object : StringRequest(Method.POST, url,
             { response ->
