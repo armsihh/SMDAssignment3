@@ -95,6 +95,7 @@ class home : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        loadStories()
         fetchPosts()
     }
 
