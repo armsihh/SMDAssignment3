@@ -1,6 +1,7 @@
 package com.example.i230786
 
 import android.os.Bundle
+import android.widget.ImageButton
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,6 +22,10 @@ class sharepost : AppCompatActivity() {
         setContentView(R.layout.activity_sharepost)
 
         val postId = intent.getStringExtra("postId")
+        var back = findViewById<ImageButton>(R.id.backBtn)
+
+        back.setOnClickListener { finish() }
+
 
         recycler = findViewById(R.id.recyclerViewUsers)
         recycler.layoutManager = LinearLayoutManager(this)
@@ -35,7 +40,7 @@ class sharepost : AppCompatActivity() {
 
     private fun loadUsers() {
         val currentUserId = SessionManager.getUserId().toString()
-        val url = "http://192.168.18.20/smdass3/get_all_users.php"
+        val url = "http://192.168.1.3/smdass3/get_all_users.php"
 
         val request = StringRequest(Request.Method.GET, url,
             { response ->

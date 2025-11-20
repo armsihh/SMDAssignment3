@@ -28,6 +28,14 @@ class myaccount : AppCompatActivity() {
             startActivity(intent)
         }
 
+        var editprofilebtn = findViewById<ImageButton>(R.id.editprofilebtn)
+
+        editprofilebtn.setOnClickListener {
+            val intent = Intent(this, editprofile::class.java)
+            startActivity(intent)
+        }
+
+
 
         val userId = SessionManager.getUserId()
         if (userId != -1) {
@@ -52,7 +60,7 @@ class myaccount : AppCompatActivity() {
     }
 
     private fun loadUserData(userId: String) {
-        val url = "http://192.168.18.20/smdass3/get_user.php?id=$userId"
+        val url = "http://192.168.1.3/smdass3/get_user.php?id=$userId"
         val request = StringRequest(
             Request.Method.GET, url,
             { response ->
@@ -75,7 +83,7 @@ class myaccount : AppCompatActivity() {
     }
 
     private fun loadUserPosts(userId: String) {
-        val url = "http://192.168.18.20/smdass3/get_user_posts.php?user_id=$userId"
+        val url = "http://192.168.1.3/smdass3/get_user_posts.php?user_id=$userId"
         val request = StringRequest(
             Request.Method.GET, url,
             { response ->
@@ -112,7 +120,7 @@ class myaccount : AppCompatActivity() {
     }
 
     private fun loadFollowingCount(userId: String) {
-        val url = "http://192.168.18.20/smdass3/get_following_count.php?user_id=$userId"
+        val url = "http://192.168.1.3/smdass3/get_following_count.php?user_id=$userId"
 
         val req = StringRequest(Request.Method.GET, url,
             { response ->

@@ -113,29 +113,55 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Name     "
+                    android:text="First Name"
                     android:textColor="@color/black"
                     android:textSize="15dp"
                     android:layout_alignParentLeft="true"
-                    android:layout_alignTop="@+id/namefield"
-                    android:layout_alignBottom="@+id/namefield"
+                    android:layout_alignTop="@+id/fnamefield"
+                    android:layout_alignBottom="@+id/fnamefield"
                     android:gravity="center_vertical|left"
-                    android:id="@+id/nametxt"
+                    android:id="@+id/fnametxt"
                     android:layout_marginLeft="20dp"
                     ></TextView>
 
                 <EditText
-                    android:id="@+id/namefield"
+                    android:id="@+id/fnamefield"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="15dp"
-                    android:hint="Name"
-                    android:text="@string/myname"
+                    android:hint="First Name"
                     android:textColor="@color/black"
-                    android:layout_toRightOf="@+id/nametxt"
+                    android:layout_toRightOf="@+id/fnametxt"
                     android:layout_marginTop="30dp"
                     android:layout_marginLeft="30dp"
                     android:layout_marginRight="30dp"
+                    android:layout_marginBottom="10dp"
+                    ></EditText>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Last Name"
+                    android:textColor="@color/black"
+                    android:textSize="15dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignTop="@+id/lnamefield"
+                    android:layout_alignBottom="@+id/lnamefield"
+                    android:gravity="center"
+                    android:id="@+id/lnametxt"
+                    android:layout_marginLeft="20dp"
+                    ></TextView>
+
+                <EditText
+                    android:id="@+id/lnamefield"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="15dp"
+                    android:hint="Last Name"
+                    android:textColor="@color/black"
+                    android:layout_below="@id/fnamefield"
+                    android:layout_alignLeft="@+id/fnamefield"
+                    android:layout_alignRight="@+id/fnamefield"
                     android:layout_marginBottom="10dp"
                     ></EditText>
 
@@ -158,12 +184,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textSize="15dp"
-                    android:text="@string/myusername"
                     android:hint="Username"
                     android:textColor="@color/black"
-                    android:layout_below="@id/namefield"
-                    android:layout_alignLeft="@+id/namefield"
-                    android:layout_alignRight="@+id/namefield"
+                    android:layout_below="@id/lnamefield"
+                    android:layout_alignLeft="@+id/lnamefield"
+                    android:layout_alignRight="@+id/lnamefield"
                     android:layout_marginBottom="10dp"
                     ></EditText>
 
@@ -215,11 +240,11 @@
                     android:textSize="15dp"
                     android:hint="Bio"
                     android:textColor="@color/black"
-                    android:text="@string/mybio"
                     android:layout_below="@id/websitefield"
                     android:layout_alignLeft="@+id/websitefield"
                     android:layout_alignRight="@+id/websitefield"
                     android:layout_marginBottom="10dp"
+                    android:maxLines="3"
                     ></EditText>
 
                 <View
@@ -281,7 +306,6 @@
                     android:textSize="15dp"
                     android:hint="Email"
                     android:textColor="@color/black"
-                    android:text="@string/myemail"
                     android:layout_below="@id/privinfotxt"
                     android:layout_toRightOf="@+id/emailtxt"
                     android:layout_marginTop="10dp"
@@ -311,7 +335,6 @@
                     android:textSize="15dp"
                     android:hint="Phone"
                     android:textColor="@color/black"
-                    android:text="@string/myphone"
                     android:layout_below="@id/emailfield"
                     android:layout_alignLeft="@+id/emailfield"
                     android:layout_alignRight="@+id/emailfield"
@@ -339,7 +362,6 @@
                     android:textSize="15dp"
                     android:hint="Gender"
                     android:textColor="@color/black"
-                    android:text="@string/mygender"
                     android:layout_below="@id/phonefield"
                     android:layout_alignLeft="@+id/phonefield"
                     android:layout_alignRight="@+id/phonefield"
