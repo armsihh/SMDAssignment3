@@ -21,6 +21,15 @@ class younotif : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_younotif)
 
+        val myaccountpg = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
+        val profileBitmap = SessionManager.getProfileBitmap()
+        if (profileBitmap != null) {
+            myaccountpg.setImageBitmap(profileBitmap)
+        } else {
+            // Fallback to default drawable
+            myaccountpg.setImageResource(R.drawable.mypfp)
+        }
+
         val rv = findViewById<RecyclerView>(R.id.requestsRecycler)
         rv.layoutManager = LinearLayoutManager(this)
         adapter = RequestsAdapter(this, list)

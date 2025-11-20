@@ -22,7 +22,6 @@ class myaccount : AppCompatActivity() {
         setContentView(R.layout.activity_myaccount)
 
         val optionsBtn = findViewById<ImageButton>(R.id.options)
-
         optionsBtn.setOnClickListener {
             val intent = Intent(this, logout::class.java)
             startActivity(intent)
@@ -36,6 +35,39 @@ class myaccount : AppCompatActivity() {
         }
 
 
+        var homebtn = findViewById<ImageButton>(R.id.homebtn)
+        homebtn.setOnClickListener {
+            val intent = Intent(this, home::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        var notifbtn = findViewById<ImageButton>(R.id.notifbtn)
+        notifbtn.setOnClickListener {
+            val intent = Intent(this, followingnotif::class.java)
+            startActivity(intent)
+        }
+
+        var createpostbtn = findViewById<ImageButton>(R.id.newpostbtn)
+        createpostbtn.setOnClickListener {
+            val intent = Intent(this, createpost::class.java)
+            startActivity(intent)
+        }
+
+        var searchbtn = findViewById<ImageButton>(R.id.searchbtn)
+        searchbtn.setOnClickListener {
+            val intent = Intent(this, explore::class.java)
+            startActivity(intent)
+        }
+
+        val myaccountpg = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
+        val profileBitmap = SessionManager.getProfileBitmap()
+        if (profileBitmap != null) {
+            myaccountpg.setImageBitmap(profileBitmap)
+        } else {
+            // Fallback to default drawable
+            myaccountpg.setImageResource(R.drawable.mypfp)
+        }
 
         val userId = SessionManager.getUserId()
         if (userId != -1) {
@@ -47,11 +79,6 @@ class myaccount : AppCompatActivity() {
             Toast.makeText(this, "No User ID found!", Toast.LENGTH_LONG).show()
         }
 
-        findViewById<ImageButton>(R.id.searchbtn).setOnClickListener {
-            startActivity(Intent(this, explore::class.java))
-        }
-
-
         val recyclerView = findViewById<RecyclerView>(R.id.posts)
         postList = ArrayList()
         adapter = UserPostAdapter(postList)
@@ -59,20 +86,38 @@ class myaccount : AppCompatActivity() {
         recyclerView.adapter = adapter
     }
 
-    private fun loadUserData(userId: String) {
-        val url = "http://192.168.1.3/smdass3/get_user.php?id=$userId"
-        val request = StringRequest(
-            Request.Method.GET, url,
-            { response ->
-                val obj = JSONObject(response)
-                findViewById<TextView>(R.id.username).text = obj.getString("username")
-                findViewById<TextView>(R.id.name).text =
-                    obj.getString("first_name") + " " + obj.getString("last_name")
-                findViewById<TextView>(R.id.bio).text = obj.getString("email")
+    override fun onResume() {
+        super.onResume()
+        loadUserData(SessionManager.getUserId().toString())
+    }
 
-                val profileBitmap = SessionManager.getProfileBitmap()
-                if (profileBitmap != null) {
-                    findViewById<CircleImageView>(R.id.profile_pic).setImageBitmap(profileBitmap)
+    private fun loadUserData(userId: String) {
+        val url = "http://192.168.1.3/smdass3/get_user_full.php?id=$userId"
+
+        val request = StringRequest(Request.Method.GET, url,
+            { response ->
+                try {
+                    val obj = JSONObject(response)
+
+                    // set username and name
+                    findViewById<TextView>(R.id.username).text = obj.optString("username")
+                    findViewById<TextView>(R.id.name).text =
+                        obj.optString("first_name") + " " + obj.optString("last_name")
+
+                    // set bio (from users_info)
+                    findViewById<TextView>(R.id.bio).text = obj.optString("bio")
+
+                    // set profile pic if available
+                    val profileBase64 = obj.optString("profile_pic")
+                    if (profileBase64.isNotEmpty()) {
+                        val bytes = android.util.Base64.decode(profileBase64, android.util.Base64.DEFAULT)
+                        val bitmap = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        findViewById<CircleImageView>(R.id.profile_pic).setImageBitmap(bitmap)
+                    }
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Toast.makeText(this, "Parsing error", Toast.LENGTH_SHORT).show()
                 }
             },
             {
@@ -81,6 +126,7 @@ class myaccount : AppCompatActivity() {
         )
         Volley.newRequestQueue(this).add(request)
     }
+
 
     private fun loadUserPosts(userId: String) {
         val url = "http://192.168.1.3/smdass3/get_user_posts.php?user_id=$userId"

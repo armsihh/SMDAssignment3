@@ -45,6 +45,14 @@ class followingnotif : AppCompatActivity() {
             startActivity(intent1)
         }*/
 
+        val profileBitmap = SessionManager.getProfileBitmap()
+        if (profileBitmap != null) {
+            myaccountpg.setImageBitmap(profileBitmap)
+        } else {
+            // Fallback to default drawable
+            myaccountpg.setImageResource(R.drawable.mypfp)
+        }
+
         myaccountpg.setOnClickListener {
             val intent1 = Intent(this, myaccount::class.java)
             startActivity(intent1)
