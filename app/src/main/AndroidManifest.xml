@@ -11,6 +11,8 @@
     <!-- Optional: for observing changes in media content -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
 
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -29,6 +31,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.I230786"
         android:usesCleartextTraffic="true">
+        <activity
+            android:name=".CallActivity"
+            android:exported="false" />
+        <activity
+            android:name=".callscreen"
+            android:exported="false" />
+        <activity
+            android:name=".videocall"
+            android:exported="false" />
         <activity
             android:name=".sharepost"
             android:exported="false" />
@@ -64,9 +75,6 @@
             android:exported="false" />
         <activity
             android:name=".followingnotif"
-            android:exported="false" />
-        <activity
-            android:name=".callscreen"
             android:exported="false" />
         <activity
             android:name=".friendstory"

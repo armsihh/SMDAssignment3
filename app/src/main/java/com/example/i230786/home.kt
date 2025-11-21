@@ -68,11 +68,22 @@ class home : AppCompatActivity() {
         val camerapg = findViewById<ImageButton>(R.id.camerabtn)
 
 
+        val profileBitmap = SessionManager.getProfileBitmap()
+        if (profileBitmap != null) {
+            myaccountpg.setImageBitmap(profileBitmap)
+        } else {
+            // Fallback to default drawable
+            myaccountpg.setImageResource(R.drawable.mypfp)
+        }
+
+
         explorepg.setOnClickListener { startActivity(Intent(this, explore::class.java)) }
         newpostpg.setOnClickListener { startActivity(Intent(this, createpost::class.java)) }
         notifpg.setOnClickListener { startActivity(Intent(this, followingnotif::class.java)) }
         myaccountpg.setOnClickListener { startActivity(Intent(this, myaccount::class.java)) }
         dmpg.setOnClickListener { startActivity(Intent(this, inbox::class.java)) }
+
+
 
         camerapg.setOnClickListener { checkCameraPermission() }
 
@@ -84,6 +95,7 @@ class home : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        loadStories()
         fetchPosts()
     }
 

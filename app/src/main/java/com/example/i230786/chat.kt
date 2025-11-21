@@ -100,6 +100,8 @@ class chat : AppCompatActivity() {
         val backBtn = findViewById<ImageButton>(R.id.backbtn)
         val dp = findViewById<CircleImageView>(R.id.dp)
         val name = findViewById<TextView>(R.id.username)
+        val voiceCallBtn = findViewById<ImageButton>(R.id.voicecallbtn)
+        val videoCallBtn = findViewById<ImageButton>(R.id.videocallbtn)
 
         name.text = chatUsername
 
@@ -129,6 +131,17 @@ class chat : AppCompatActivity() {
                 if (editMessage == null) sendTextMessage(text)
                 else confirmEditMessage(text)
             }
+        }
+
+
+        voiceCallBtn.setOnClickListener {
+            val intent = Intent(this, callscreen::class.java)
+            intent.putExtra("callerUid", chatUserId)
+            startActivity(intent)
+        }
+
+        videoCallBtn.setOnClickListener {
+            startActivity(Intent(this, videocall::class.java))
         }
 
         galleryBtn.setOnClickListener {

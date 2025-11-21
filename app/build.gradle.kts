@@ -37,6 +37,8 @@ android {
 }
 
 dependencies {
+    implementation("io.agora.rtc:full-sdk:<36>")
+    implementation("io.agora.rtc:full-sdk:4.3.0")
     implementation ("com.github.bumptech.glide:glide:4.16.0")
     annotationProcessor ("com.github.bumptech.glide:compiler:4.16.0")
     implementation("de.hdodenhof:circleimageview:3.1.0")

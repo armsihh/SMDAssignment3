@@ -41,12 +41,14 @@ class StoryAdapter(
             }
         } ?: run { h.dp.setImageResource(R.drawable.mypfp) }
 
-        // open mystory screen with uid + nodeKey (you can implement mystory however you like)
         h.itemView.setOnClickListener {
             val intent = Intent(context, mystory::class.java)
             intent.putExtra("storyImage", s.storyBase64)
+            intent.putExtra("storyUsername", s.username)
+            intent.putExtra("storyProfilePic", s.profilePicBase64)
             context.startActivity(intent)
         }
+
 
     }
 
