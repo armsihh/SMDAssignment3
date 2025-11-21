@@ -60,17 +60,17 @@ class ChatAdapter(
 
     override fun getItemCount() = messages.size
 
-    override fun onBindViewHolder(h: RecyclerView.ViewHolder, pos: Int) {
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, pos: Int) {
         val m = messages[pos]
-        when (h) {
-            is SentHolder -> h.bind(m)
-            is RecvHolder -> h.bind(m)
-            is ShotHolder -> h.bind(m)
+        when (holder) {
+            is SentHolder -> holder.bind(m)
+            is RecvHolder -> holder.bind(m)
+            is ShotHolder -> holder.bind(m)
         }
     }
 
     // ----------------------------------------------------
-    // Screenshot Notification
+    // SCREENSHOT NOTIFICATION HOLDER
     // ----------------------------------------------------
 
     class ShotHolder(v: View) : RecyclerView.ViewHolder(v) {
@@ -104,7 +104,7 @@ class ChatAdapter(
                 try {
                     val bytes = Base64.decode(pfp, Base64.DEFAULT)
                     senderPfp.setImageBitmap(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
-                } catch (_: Exception) { }
+                } catch (_: Exception) {}
             }
         }
 
@@ -117,8 +117,6 @@ class ChatAdapter(
 
                 "post" -> {
                     postContainer.visibility = View.VISIBLE
-                    msgText.visibility = View.GONE
-                    msgImg.visibility = View.GONE
 
                     loadBase64IntoView(m.postpfp, postPfp)
                     loadBase64IntoView(m.postImage, postImage)
@@ -129,17 +127,11 @@ class ChatAdapter(
 
                 "image" -> {
                     msgImg.visibility = View.VISIBLE
-                    msgText.visibility = View.GONE
-                    postContainer.visibility = View.GONE
-
                     loadBase64IntoView(m.image, msgImg)
                 }
 
-                else -> {   // TEXT MESSAGE ONLY
+                else -> { // TEXT
                     msgText.visibility = View.VISIBLE
-                    msgImg.visibility = View.GONE
-                    postContainer.visibility = View.GONE
-
                     msgText.text = m.text ?: ""
                 }
             }
@@ -150,7 +142,7 @@ class ChatAdapter(
             try {
                 val bytes = Base64.decode(base64, Base64.DEFAULT)
                 imageView.setImageBitmap(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
-            } catch (_: Exception) { }
+            } catch (_: Exception) {}
         }
     }
 
@@ -181,6 +173,7 @@ class ChatAdapter(
             msgText.visibility = View.GONE
             msgImg.visibility = View.GONE
             postContainer.visibility = View.GONE
+            btns.visibility = View.GONE
 
             val canEditDelete = (System.currentTimeMillis() - m.timestamp) <= 5 * 60 * 1000
 
@@ -188,10 +181,6 @@ class ChatAdapter(
 
                 "post" -> {
                     postContainer.visibility = View.VISIBLE
-                    msgText.visibility = View.GONE
-                    msgImg.visibility = View.GONE
-                    btns.visibility = View.GONE     // cannot edit/delete posts
-
                     load(m.postpfp, postPfp)
                     load(m.postImage, postImage)
 
@@ -201,26 +190,19 @@ class ChatAdapter(
 
                 "image" -> {
                     msgImg.visibility = View.VISIBLE
-                    msgText.visibility = View.GONE
-                    postContainer.visibility = View.GONE
-                    btns.visibility = View.GONE     // images cannot be edited
-
                     load(m.image, msgImg)
                 }
 
-                else -> {   // TEXT MESSAGE
+                else -> { // TEXT
                     msgText.visibility = View.VISIBLE
-                    msgImg.visibility = View.GONE
-                    postContainer.visibility = View.GONE
-
                     msgText.text = m.text ?: ""
 
-                    // edit/delete only for text
-                    btns.visibility = if (canEditDelete) View.VISIBLE else View.GONE
-                    editBtn.setOnClickListener { onEdit(m) }
-                    deleteBtn.setOnClickListener { onDelete(m) }
+                    if (canEditDelete) {
+                        btns.visibility = View.VISIBLE
+                        editBtn.setOnClickListener { onEdit(m) }
+                        deleteBtn.setOnClickListener { onDelete(m) }
+                    }
                 }
-
             }
         }
 
@@ -229,7 +211,7 @@ class ChatAdapter(
             try {
                 val bytes = Base64.decode(b64, Base64.DEFAULT)
                 iv.setImageBitmap(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
-            } catch (_: Exception) { }
+            } catch (_: Exception) {}
         }
     }
 }

@@ -37,6 +37,8 @@ class chat : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: ChatAdapter
     private val messageList = ArrayList<Message>()
+    private var lastScreenshotSentAt = 0L   // <-- add this
+
 
     private lateinit var messageInput: EditText
     private lateinit var sendBtn: ImageButton
@@ -187,25 +189,34 @@ class chat : AppCompatActivity() {
                 val arr = JSONArray(response)
                 if (arr.length() == 0) return@StringRequest
 
+                var added = 0
+
                 for (i in 0 until arr.length()) {
                     val obj = arr.getJSONObject(i)
                     val msg = parseMessage(obj)
 
+                    // 🔥 Prevent duplicates by id
+                    if (messageList.any { it.id == msg.id }) continue
+
                     messageList.add(msg)
-                    if (msg.timestamp > lastTimestamp) lastTimestamp = msg.timestamp
+                    added++
+
+                    if (msg.timestamp > lastTimestamp) {
+                        lastTimestamp = msg.timestamp
+                    }
                 }
 
-                adapter.notifyItemRangeInserted(
-                    messageList.size - arr.length(),
-                    arr.length()
-                )
-                recyclerView.scrollToPosition(messageList.size - 1)
+                if (added > 0) {
+                    adapter.notifyItemRangeInserted(messageList.size - added, added)
+                    recyclerView.scrollToPosition(messageList.size - 1)
+                }
             },
             { Log.e("CHAT", "fetch error: ${it.message}") }
         )
 
         Volley.newRequestQueue(this).add(request)
     }
+
 
     private fun parseMessage(o: JSONObject): Message {
         return Message(
@@ -442,14 +453,27 @@ class chat : AppCompatActivity() {
         cursor?.use {
             if (it.moveToFirst()) {
                 val name = it.getString(0).lowercase()
-                val time = it.getLong(1)
+                val time = it.getLong(1)          // seconds since epoch-ish
 
-                if ("screenshot" in name && time != lastShot) {
-                    lastShot = time
-                    val text = "${SessionManager.getUsername()} took a screenshot!"
-                    sendScreenshotMessage(text)
+                // Only react to SCREENSHOT images
+                if ("screenshot" in name) {
+
+                    val nowSeconds = System.currentTimeMillis() / 1000
+
+                    // 🛡️ Cooldown: ignore multiple triggers within 2 seconds
+                    if (nowSeconds - lastScreenshotSentAt > 2) {
+                        lastScreenshotSentAt = nowSeconds
+
+                        // Optional: avoid re-sending for same file based on DATE_ADDED
+                        if (time != lastShot) {
+                            lastShot = time
+                            val text = "${SessionManager.getUsername()} took a screenshot!"
+                            sendScreenshotMessage(text)
+                        }
+                    }
                 }
             }
         }
     }
+
 }

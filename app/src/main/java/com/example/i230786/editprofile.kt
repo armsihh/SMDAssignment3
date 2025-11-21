@@ -110,7 +110,7 @@ class editprofile : AppCompatActivity() {
         bioField: EditText,
         pfpView: CircleImageView
     ) {
-        val url = "http://192.168.1.3/smdass3/get_user_full.php?id=$userId"
+        val url = "http://192.168.10.9/smdass3/get_user_full.php?id=$userId"
 
         val request = StringRequest(Request.Method.GET, url,
             { response ->
@@ -156,7 +156,7 @@ class editprofile : AppCompatActivity() {
         email: String,
         profileBitmap: Bitmap?
     ) {
-        val url = "http://192.168.1.3/smdass3/update_core.php"
+        val url = "http://192.168.10.9/smdass3/update_core.php"
         val profileBase64 = profileBitmap?.let {
             val baos = ByteArrayOutputStream()
             it.compress(Bitmap.CompressFormat.JPEG, 80, baos)
@@ -188,7 +188,7 @@ class editprofile : AppCompatActivity() {
         website: String,
         bio: String
     ) {
-        val url = "http://192.168.1.3/smdass3/update_info.php"
+        val url = "http://192.168.10.9/smdass3/update_info.php"
 
         val request = object : StringRequest(Request.Method.POST, url,
             { response ->
