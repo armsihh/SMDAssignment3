@@ -41,7 +41,7 @@ class editprofile : AppCompatActivity() {
         val userId = SessionManager.getUserId()
         Log.d(TAG, "Fetching data for user id: $userId")
 
-        val url = "http://192.168.1.3/smdass3/get_user.php?id=$userId"
+        val url = "http://192.168.10.9/smdass3/get_user.php?id=$userId"
 
         val request = StringRequest(Request.Method.GET, url,
             { response ->
@@ -117,7 +117,7 @@ class editprofile : AppCompatActivity() {
         email: String,
         profileBitmap: Bitmap?
     ) {
-        val url = "http://192.168.1.3/smdass3/update_profile.php"
+        val url = "http://192.168.10.9/smdass3/update_profile.php"
 
         val profileBase64 = profileBitmap?.let {
             val baos = ByteArrayOutputStream()

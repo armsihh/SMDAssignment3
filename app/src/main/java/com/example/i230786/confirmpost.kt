@@ -74,7 +74,7 @@ class confirmpost : AppCompatActivity() {
         val caption = captionBox.text.toString()
         val userId = SessionManager.getUserId().toString()
 
-        val url = "http://192.168.1.3/smdass3/upload_post.php"
+        val url = "http://192.168.10.9/smdass3/upload_post.php"
 
         val request = object : StringRequest(
             Method.POST, url,

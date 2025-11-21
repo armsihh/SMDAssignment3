@@ -32,7 +32,7 @@ import java.io.InputStream
 
 class chat : AppCompatActivity() {
 
-    private val BASE_URL = "http://192.168.1.3/smdass3/"
+    private val BASE_URL = "http://192.168.10.9/smdass3/"
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: ChatAdapter

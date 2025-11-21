@@ -76,7 +76,7 @@ class comments : AppCompatActivity() {
     // LOAD COMMENTS (GET request)
     // -------------------------------------------------------------------
     private fun loadComments() {
-        val url = "http://192.168.1.3/smdass3/get_comments.php?post_id=$postId"
+        val url = "http://192.168.10.9/smdass3/get_comments.php?post_id=$postId"
         Log.d(TAG, "Fetching comments from: $url")
 
         val request = StringRequest(
@@ -131,7 +131,7 @@ class comments : AppCompatActivity() {
             return
         }
 
-        val url = "http://192.168.1.3/smdass3/add_comment.php"
+        val url = "http://192.168.10.9/smdass3/add_comment.php"
         Log.d(TAG, "Posting comment to: $url")
         Log.d(TAG, "Comment text: $text")
 
