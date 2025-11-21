@@ -29,10 +29,18 @@ import de.hdodenhof.circleimageview.CircleImageView
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.RequestBody.Companion.toRequestBody
+
 
 class chat : AppCompatActivity() {
 
     private val BASE_URL = "http://192.168.10.9/smdass3/"
+    private val FCM_WORKER_URL = "https://black-mountain-ff90.i230504.workers.dev/"
+    private val client = OkHttpClient()
+
+
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: ChatAdapter
@@ -97,6 +105,34 @@ class chat : AppCompatActivity() {
     // ------------------------------------------------------------------
     // UI INITIALIZATION
     // ------------------------------------------------------------------
+
+
+    private fun sendMessageNotification(toToken: String, messageText: String, senderName: String) {
+        Thread {
+            try {
+                val json = JSONObject().apply {
+                    put("token", toToken)
+                    put("title", senderName)
+                    put("message", messageText)
+                    put("type", "new_message")
+                    put("senderName", senderName)
+                }
+
+                val body = json.toString().toRequestBody("application/json; charset=utf-8".toMediaType())
+
+                val request = okhttp3.Request.Builder()
+                    .url(FCM_WORKER_URL)
+                    .post(body)
+                    .build()
+
+                client.newCall(request).execute().use {
+                    Log.d("NOTIF", "Message notification sent")
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }.start()
+    }
 
     private fun initUI() {
         val backBtn = findViewById<ImageButton>(R.id.backbtn)
@@ -241,17 +277,47 @@ class chat : AppCompatActivity() {
     // ------------------------------------------------------------------
 
     private fun sendTextMessage(text: String) {
-        sendToServer(
-            mapOf(
-                "chat_id" to chatId.toString(),
-                "sender_id" to SessionManager.getUserId().toString(),
-                "type" to "text",
-                "text" to text
-            )
-        ) {
-            messageInput.text.clear()
+        getReceiverToken(chatUserId) { token ->
+
+            if (token.isNotEmpty()) {
+                SessionManager.getUsername()?.let {
+                    sendMessageNotification(
+                        toToken = token,
+                        messageText = text,
+                        senderName = it
+                    )
+                }
+            }
+
+            sendToServer(
+                mapOf(
+                    "chat_id" to chatId.toString(),
+                    "sender_id" to SessionManager.getUserId().toString(),
+                    "type" to "text",
+                    "text" to text
+                )
+            ) {
+                messageInput.text.clear()
+            }
         }
     }
+
+
+    private fun getReceiverToken(receiverId: Int, callback: (String) -> Unit) {
+        val url = "$BASE_URL/get_fcm_token.php?user_id=$receiverId"
+
+        val request = StringRequest(Request.Method.GET, url,
+            { token ->
+                callback(token.trim())
+            },
+            {
+                Log.e("FCM", "Failed to load token: ${it.message}")
+                callback("")
+            })
+
+        Volley.newRequestQueue(this).add(request)
+    }
+
 
     private fun sendImageMessage(base64: String) {
         sendToServer(

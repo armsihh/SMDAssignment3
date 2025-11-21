@@ -2,8 +2,10 @@ package com.example.i230786
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.messaging.FirebaseMessaging
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -37,8 +39,15 @@ class login : AppCompatActivity() {
             }
 
             loginUser(email, password)
+            FirebaseMessaging.getInstance().token.addOnCompleteListener {
+                val tok = it.result
+                Toast.makeText(this, "TOKEN: $tok", Toast.LENGTH_LONG).show()
+                Log.d("FCM_TEST", "TOKEN = $tok")
+            }
+
         }
     }
+
 
     private fun loginUser(email: String, password: String) {
         Thread {
@@ -63,6 +72,12 @@ class login : AppCompatActivity() {
                             userObj.getInt("first_time"),
                             userObj.getString("profile_pic")
                         )
+
+                        // 🔥 SAVE FCM TOKEN TO SERVER AFTER LOGIN
+                        FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+                            saveFcmTokenToServer(userId, token)
+                        }
+
 
                         // set online
                         Thread {
@@ -90,6 +105,29 @@ class login : AppCompatActivity() {
             }
         }.start()
     }
+
+    private fun saveFcmTokenToServer(userId: Int, token: String) {
+        val url = "http://192.168.10.9/smdass3/save_fcm_token.php"
+
+        Thread {
+            try {
+                val connection = URL(url).openConnection() as HttpURLConnection
+                connection.requestMethod = "POST"
+                connection.doOutput = true
+
+                val data = "user_id=$userId&fcm_token=$token"
+                connection.outputStream.write(data.toByteArray())
+
+                val response = connection.inputStream.bufferedReader().readText()
+                runOnUiThread {
+                    Toast.makeText(this, "FCM Token Saved", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }.start()
+    }
+
 
     override fun onStart() {
         super.onStart()

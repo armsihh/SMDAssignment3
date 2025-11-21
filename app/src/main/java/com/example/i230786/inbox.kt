@@ -98,6 +98,7 @@ class inbox : AppCompatActivity() {
                     intent.putExtra("chatUserId", clickedUser.id)
                     intent.putExtra("chatUsername", clickedUser.username)
                     intent.putExtra("chatUserPfp", clickedUser.profilePic)
+
                     startActivity(intent)
                 } else {
                     Toast.makeText(this, "Failed to open chat", Toast.LENGTH_SHORT).show()
