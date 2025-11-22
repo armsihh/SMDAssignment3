@@ -30,7 +30,6 @@ class search : AppCompatActivity() {
         recycler = findViewById(R.id.searchRecycler)
         recycler.layoutManager = LinearLayoutManager(this)
 
-        // adapter with click listener
         adapter = UserAdapter(list) { selectedUser ->
 
             val intent = Intent(this, friendfollow::class.java)
@@ -81,13 +80,15 @@ class search : AppCompatActivity() {
 
                         list.add(
                             User(
-                                obj.getString("id"),
-                                obj.getString("username"),
-                                obj.getString("first_name"),
-                                obj.getString("last_name"),
-                                obj.getString("email") ,
+                                id = obj.getString("id"),
+                                username = obj.getString("username"),
+                                firstName = obj.getString("first_name"),
+                                lastName = obj.getString("last_name"),
+                                email = obj.getString("email"),
+                                profilePicBase64 = obj.optString("profile_pic_base64")
                             )
                         )
+
                     }
 
                     adapter.notifyDataSetChanged()
@@ -97,7 +98,6 @@ class search : AppCompatActivity() {
                 }
             },
             {
-                // error
             }
         )
 

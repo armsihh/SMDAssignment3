@@ -29,7 +29,7 @@ class UserPostAdapter(private val postList: List<Post>) :
             holder.imageView.setImageBitmap(bitmap)
         } catch (e: Exception) {
             e.printStackTrace()
-            holder.imageView.setImageResource(R.drawable.img1) // fallback
+            holder.imageView.setImageResource(R.drawable.img1)
         }
     }
 

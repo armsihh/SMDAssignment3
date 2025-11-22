@@ -1,5 +1,7 @@
 package com.example.i230786
 
+import android.graphics.BitmapFactory
+import android.util.Base64
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +16,7 @@ class UserAdapter(
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val username: TextView = itemView.findViewById(R.id.name)
         val email: TextView = itemView.findViewById(R.id.username)
+        val pfp: de.hdodenhof.circleimageview.CircleImageView = itemView.findViewById(R.id.userPfp)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -28,8 +31,20 @@ class UserAdapter(
         holder.username.text = user.username
         holder.email.text = user.email
 
+        if (!user.profilePicBase64.isNullOrEmpty()) {
+            try {
+                val bytes = Base64.decode(user.profilePicBase64, Base64.DEFAULT)
+                val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                holder.pfp.setImageBitmap(bitmap)
+            } catch (e: Exception) {
+                holder.pfp.setImageResource(R.drawable.mypfp)
+            }
+        } else {
+            holder.pfp.setImageResource(R.drawable.mypfp)
+        }
+
         holder.itemView.setOnClickListener {
-            onItemClick(user)   // send clicked user back to Activity
+            onItemClick(user)
         }
     }
 

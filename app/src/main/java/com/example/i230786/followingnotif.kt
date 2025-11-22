@@ -49,7 +49,6 @@ class followingnotif : AppCompatActivity() {
         if (profileBitmap != null) {
             myaccountpg.setImageBitmap(profileBitmap)
         } else {
-            // Fallback to default drawable
             myaccountpg.setImageResource(R.drawable.mypfp)
         }
 

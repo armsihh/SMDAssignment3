@@ -112,11 +112,6 @@ class chat : AppCompatActivity() {
     }
 
 
-    // ------------------------------------------------------------------
-    // UI INITIALIZATION
-    // ------------------------------------------------------------------
-
-
     private fun sendMessageNotification(toToken: String, messageText: String, senderName: String) {
         Thread {
             try {
@@ -218,10 +213,6 @@ class chat : AppCompatActivity() {
         recyclerView.adapter = adapter
     }
 
-    // ------------------------------------------------------------------
-    // FETCH MESSAGES (polling)
-    // ------------------------------------------------------------------
-
     private val fetchRunnable = object : Runnable {
         override fun run() {
             fetchMessages()
@@ -245,7 +236,7 @@ class chat : AppCompatActivity() {
                     val obj = arr.getJSONObject(i)
                     val msg = parseMessage(obj)
 
-                    // 🔥 Prevent duplicates by id
+                    //prevent duplicate ids
                     if (messageList.any { it.id == msg.id }) continue
 
                     messageList.add(msg)
@@ -285,10 +276,6 @@ class chat : AppCompatActivity() {
             seen = o.optInt("seen")
         )
     }
-
-    // ------------------------------------------------------------------
-    // SENDING MESSAGES
-    // ------------------------------------------------------------------
 
     private fun sendTextMessage(text: String) {
         getReceiverToken(chatUserId) { token ->
@@ -393,10 +380,6 @@ class chat : AppCompatActivity() {
         Volley.newRequestQueue(this).add(request)
     }
 
-    // ------------------------------------------------------------------
-    // HANDLE IMAGE PICK
-    // ------------------------------------------------------------------
-
     override fun onActivityResult(req: Int, res: Int, data: Intent?) {
         super.onActivityResult(req, res, data)
         if (req == PICK_IMAGE && res == Activity.RESULT_OK && data?.data != null) {
@@ -415,11 +398,7 @@ class chat : AppCompatActivity() {
         }
     }
 
-    // ------------------------------------------------------------------
-    // EDIT & DELETE
-    // ------------------------------------------------------------------
-
-    private fun startEditing(msg: Message) {
+  private fun startEditing(msg: Message) {
         editMessage = msg
         messageInput.setText(msg.text)
         editingIndicator.visibility = View.VISIBLE
@@ -487,10 +466,6 @@ class chat : AppCompatActivity() {
         Volley.newRequestQueue(this).add(request)
     }
 
-    // ------------------------------------------------------------------
-    // SCREENSHOT DETECTION
-    // ------------------------------------------------------------------
-
     private var screenshotObserver: ContentObserver? = null
     private var lastShot = 0L
 
@@ -533,18 +508,16 @@ class chat : AppCompatActivity() {
         cursor?.use {
             if (it.moveToFirst()) {
                 val name = it.getString(0).lowercase()
-                val time = it.getLong(1)          // seconds since epoch-ish
+                val time = it.getLong(1)
 
-                // Only react to SCREENSHOT images
                 if ("screenshot" in name) {
 
                     val nowSeconds = System.currentTimeMillis() / 1000
 
-                    // 🛡️ Cooldown: ignore multiple triggers within 2 seconds
+                    //ignore multiple click within 2 seconds
                     if (nowSeconds - lastScreenshotSentAt > 2) {
                         lastScreenshotSentAt = nowSeconds
 
-                        // Optional: avoid re-sending for same file based on DATE_ADDED
                         if (time != lastShot) {
                             lastShot = time
                             val text = "${SessionManager.getUsername()} took a screenshot!"
@@ -563,7 +536,7 @@ class chat : AppCompatActivity() {
             Method.POST,
             url,
             { response ->
-                // update local messages from other person
+                //update messages from other person
                 messageList.forEach { if (it.sender_id != SessionManager.getUserId()) it.seen = 1 }
                 adapter.notifyDataSetChanged()
             },

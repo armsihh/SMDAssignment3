@@ -55,10 +55,10 @@ class sharepost : AppCompatActivity() {
                 try {
                     val obj = JSONObject(response)
 
-                    val postImage = obj.getString("image")        // Base64
+                    val postImage = obj.getString("image")
                     val postCaption = obj.getString("caption")
                     val postUsername = obj.getString("username")
-                    val postPfp = obj.getString("profile_pic")     // Base64
+                    val postPfp = obj.getString("profile_pic")
 
                     sendPostToChat(
                         receiverId,
@@ -141,7 +141,7 @@ class sharepost : AppCompatActivity() {
                                 UserForShare(
                                     id = userId,
                                     username = obj.optString("username"),
-                                    profilePic = obj.optString("profile_pic") // make sure API returns base64
+                                    profilePic = obj.optString("profile_pic")
                                 )
                             )
                         }

@@ -73,13 +73,12 @@ class login : AppCompatActivity() {
                             userObj.getString("profile_pic")
                         )
 
-                        // 🔥 SAVE FCM TOKEN TO SERVER AFTER LOGIN
                         FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
                             saveFcmTokenToServer(userId, token)
                         }
 
 
-                        // set online
+                        //set online
                         Thread {
                             try {
                                 val onlineUrl = URL("http://192.168.1.3/smdass3/go_online.php")

@@ -65,7 +65,6 @@ class myaccount : AppCompatActivity() {
         if (profileBitmap != null) {
             myaccountpg.setImageBitmap(profileBitmap)
         } else {
-            // Fallback to default drawable
             myaccountpg.setImageResource(R.drawable.mypfp)
         }
 
@@ -100,15 +99,12 @@ class myaccount : AppCompatActivity() {
                 try {
                     val obj = JSONObject(response)
 
-                    // set username and name
                     findViewById<TextView>(R.id.username).text = obj.optString("username")
                     findViewById<TextView>(R.id.name).text =
                         obj.optString("first_name") + " " + obj.optString("last_name")
 
-                    // set bio (from users_info)
                     findViewById<TextView>(R.id.bio).text = obj.optString("bio")
 
-                    // set profile pic if available
                     val profileBase64 = obj.optString("profile_pic")
                     if (profileBase64.isNotEmpty()) {
                         val bytes = android.util.Base64.decode(profileBase64, android.util.Base64.DEFAULT)

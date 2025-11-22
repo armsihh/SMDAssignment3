@@ -36,10 +36,7 @@ class home : AppCompatActivity() {
     private lateinit var storyList: ArrayList<Story>
     private lateinit var storyAdapter: StoryAdapter
 
-    // -------------------------------------------------------
-    // THE LOGGED-IN USER VALUES (From SessionManager)
-    // -------------------------------------------------------
-    private val USER_ID by lazy { SessionManager.getUserId().toString() }
+   private val USER_ID by lazy { SessionManager.getUserId().toString() }
     private val USERNAME by lazy { SessionManager.getUsername() ?: "User" }
     private val USER_PROFILE_PIC_BASE64 by lazy { SessionManager.getProfilePicBase64() ?: "" }
 
@@ -48,9 +45,6 @@ class home : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_home)
 
-        // -------------------------------------------------------
-        // STORY RECYCLER VIEW SETUP
-        // -------------------------------------------------------
         storyRV = findViewById(R.id.storyRecyclerView)
         storyList = ArrayList()
         storyAdapter = StoryAdapter(this, storyList)
@@ -72,7 +66,6 @@ class home : AppCompatActivity() {
         if (profileBitmap != null) {
             myaccountpg.setImageBitmap(profileBitmap)
         } else {
-            // Fallback to default drawable
             myaccountpg.setImageResource(R.drawable.mypfp)
         }
 
@@ -129,17 +122,11 @@ class home : AppCompatActivity() {
         }
     }
 
-    // -------------------------------------------------------
-    // OPEN CAMERA
-    // -------------------------------------------------------
     private fun openCamera() {
         val intent = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
         startActivityForResult(intent, IMAGE_CAPTURE_CODE)
     }
 
-    // -------------------------------------------------------
-    // LOAD STORIES (GET API)
-    // -------------------------------------------------------
     private fun loadStories() {
         val userId = SessionManager.getUserId().toString()
         val url = "http://192.168.1.3/smdass3/get_stories.php?user_id=$userId"
@@ -188,9 +175,6 @@ class home : AppCompatActivity() {
         Volley.newRequestQueue(this).add(request)
     }
 
-    // -------------------------------------------------------
-    // UPLOAD STORY (POST API)
-    // -------------------------------------------------------
     private fun uploadStory(base64Story: String) {
 
         val url = "http://192.168.1.3/smdass3/upload_story.php"

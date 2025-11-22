@@ -57,7 +57,7 @@ class inbox : AppCompatActivity() {
                     for (i in 0 until arr.length()) {
                         val obj = arr.getJSONObject(i)
                         val userId = obj.optString("id")
-                        if (userId != currentUserId) { // skip current user
+                        if (userId != currentUserId) {
                             userList.add(
                                 UserForInbox(
                                     id = userId,

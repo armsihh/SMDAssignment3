@@ -18,7 +18,7 @@ class splashscreen : AppCompatActivity() {
         setContentView(R.layout.activity_splashscreen)
 
         Handler(Looper.getMainLooper()).postDelayed({
-            val intent = Intent(this@splashscreen, signinoptions::class.java) // Target is signup
+            val intent = Intent(this@splashscreen, signinoptions::class.java)
             startActivity(intent)
             finish()
         }, SPLASH_TIMEOUT)

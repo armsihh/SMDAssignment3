@@ -24,7 +24,6 @@
             android:paddingLeft="40dp"
             android:textColorHint="@color/grey"
             android:id="@+id/searchbar"
-            android:text="@string/friend7"
             android:layout_marginRight="60dp"
             ></EditText>
         <TextView

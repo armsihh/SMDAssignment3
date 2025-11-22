@@ -36,14 +36,11 @@ class callscreen : AppCompatActivity() {
         val hangup = findViewById<ImageButton>(R.id.hangupbtn)
         hangup.setOnClickListener { endCall() }
 
-        // Get caller name passed from intent (no Firebase)
         val nameFromIntent = intent.getStringExtra("callerName")
         callerName.text = nameFromIntent ?: "Caller"
 
-        // Set default DP
         callerDp.setImageResource(R.drawable.mypfp)
 
-        // Request microphone permission
         ActivityCompat.requestPermissions(
             this,
             arrayOf(Manifest.permission.RECORD_AUDIO),

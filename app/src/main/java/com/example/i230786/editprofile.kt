@@ -59,7 +59,6 @@ class editprofile : AppCompatActivity() {
         doneBtn.setOnClickListener {
             Log.d(TAG, "Updating core and additional info...")
 
-            // Update core info
             updateCoreProfile(
                 userId = userId,
                 firstName = fnameField.text.toString(),
@@ -69,7 +68,6 @@ class editprofile : AppCompatActivity() {
                 profileBitmap = profileBitmap
             )
 
-            // Update optional info
             updateUserInfo(
                 userId = userId,
                 phone = phoneField.text.toString(),
@@ -89,7 +87,7 @@ class editprofile : AppCompatActivity() {
                 inputStream?.close()
                 bitmap?.let {
                     profileBitmap = it
-// Use the existing reference instead of findViewById
+
                     val pfpView = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.pfp)
                     pfpView.setImageBitmap(it)
                     Log.d(TAG, "Profile picture updated from gallery")
@@ -193,7 +191,7 @@ class editprofile : AppCompatActivity() {
         val request = object : StringRequest(Request.Method.POST, url,
             { response ->
                 Log.d(TAG, "Info update response: $response")
-                finish() // Finish activity after info update
+                finish()
             },
             { error -> Log.e(TAG, "Volley error info", error) }
         ) {

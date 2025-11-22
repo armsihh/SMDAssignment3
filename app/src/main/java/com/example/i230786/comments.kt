@@ -37,21 +37,17 @@ class comments : AppCompatActivity() {
 
         SessionManager.init(this)
 
-        // Find the profile ImageView
         val profile = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.profileImage)
         var back = findViewById<ImageView>(R.id.backBtn)
 
         back.setOnClickListener { finish() }
 
-
-        // Load current user's profile pic from SessionManager
         val profileBase64 = SessionManager.getProfilePic()
         if (!profileBase64.isNullOrEmpty()) {
             val bytes = android.util.Base64.decode(profileBase64, android.util.Base64.DEFAULT)
             val bitmap = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
             profile.setImageBitmap(bitmap)
         } else {
-            // Optional: set a default image if profile pic is empty
             profile.setImageResource(R.drawable.mypfp)
         }
 
@@ -72,9 +68,7 @@ class comments : AppCompatActivity() {
     }
 
 
-    // -------------------------------------------------------------------
-    // LOAD COMMENTS (GET request)
-    // -------------------------------------------------------------------
+
     private fun loadComments() {
         val url = "http://192.168.1.3/smdass3/get_comments.php?post_id=$postId"
         Log.d(TAG, "Fetching comments from: $url")
@@ -121,9 +115,6 @@ class comments : AppCompatActivity() {
         Volley.newRequestQueue(this).add(request)
     }
 
-    // -------------------------------------------------------------------
-    // ADD COMMENT (POST request)
-    // -------------------------------------------------------------------
     private fun addComment() {
         val text = commentInput.text.toString().trim()
         if (text.isEmpty()) {

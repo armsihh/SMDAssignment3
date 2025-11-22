@@ -28,13 +28,11 @@ class confirmpost : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_confirmpost)
 
-        // Views
         confirmImage = findViewById(R.id.confirmImage)
         captionBox = findViewById(R.id.captionEditText)
         dp = findViewById(R.id.dp)
         postBtn = findViewById(R.id.postBtn)
 
-        // Load selected image
         val uriString = intent.getStringExtra("selectedImageUri")
         if (uriString != null) {
             selectedUri = Uri.parse(uriString)
@@ -43,17 +41,14 @@ class confirmpost : AppCompatActivity() {
             selectedBitmap = MediaStore.Images.Media.getBitmap(contentResolver, selectedUri)
         }
 
-        // Load DP from session
         SessionManager.init(this)
         val userBitmap = SessionManager.getProfileBitmap()
         if (userBitmap != null) dp.setImageBitmap(userBitmap)
 
-        // BACK BUTTON
         findViewById<ImageButton>(R.id.backBtn).setOnClickListener {
             finish()
         }
 
-        // POST BTN
         postBtn.setOnClickListener { uploadPost() }
     }
 

@@ -69,10 +69,6 @@ class ChatAdapter(
         }
     }
 
-    // ----------------------------------------------------
-    // SCREENSHOT NOTIFICATION HOLDER
-    // ----------------------------------------------------
-
     class ShotHolder(v: View) : RecyclerView.ViewHolder(v) {
         private val text: TextView = v.findViewById(R.id.screenshotNotifText)
 
@@ -80,10 +76,6 @@ class ChatAdapter(
             text.text = m.text ?: "Screenshot taken"
         }
     }
-
-    // ----------------------------------------------------
-    // RECEIVED VIEW HOLDER
-    // ----------------------------------------------------
 
     class RecvHolder(v: View, private val pfp: String?) : RecyclerView.ViewHolder(v) {
 
@@ -130,7 +122,7 @@ class ChatAdapter(
                     loadBase64IntoView(m.image, msgImg)
                 }
 
-                else -> { // TEXT
+                else -> {
                     msgText.visibility = View.VISIBLE
                     msgText.text = m.text ?: ""
                 }
@@ -145,10 +137,6 @@ class ChatAdapter(
             } catch (_: Exception) {}
         }
     }
-
-    // ----------------------------------------------------
-    // SENT VIEW HOLDER
-    // ----------------------------------------------------
 
     class SentHolder(
         v: View,
@@ -193,7 +181,7 @@ class ChatAdapter(
                     load(m.image, msgImg)
                 }
 
-                else -> { // TEXT
+                else -> {
                     msgText.visibility = View.VISIBLE
                     msgText.text = m.text ?: ""
 

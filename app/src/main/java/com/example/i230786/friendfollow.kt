@@ -26,9 +26,6 @@ class friendfollow : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_friendfollow)
 
-        // ---------------------------------------------------
-        // Get user data from Intent
-        // ---------------------------------------------------
         val userId = intent.getStringExtra("id")!!
         val username = intent.getStringExtra("username")!!
         val firstName = intent.getStringExtra("first_name")!!
@@ -42,16 +39,14 @@ class friendfollow : AppCompatActivity() {
         recyclerView.layoutManager = GridLayoutManager(this, 3)
         recyclerView.adapter = friendAdapter
 
-// Load all profile info
+
+
         loadUserData(userId)
         loadFollowerCount(userId)
         loadFollowingCount(userId)
         loadUserPosts(userId)
 
 
-        // ---------------------------------------------------
-        // Bind Views
-        // ---------------------------------------------------
         findViewById<TextView>(R.id.username).text = username
         findViewById<TextView>(R.id.name).text = "$firstName $lastName"
         findViewById<TextView>(R.id.bio).text = email
@@ -59,7 +54,6 @@ class friendfollow : AppCompatActivity() {
         val followBtn = findViewById<Button>(R.id.followButton)
         val backBtn = findViewById<ImageButton>(R.id.backbtn)
 
-        // ---------- Bottom Navigation ----------
         findViewById<ImageButton>(R.id.homebtn).setOnClickListener { finish() }
 
         findViewById<ImageButton>(R.id.searchbtn).setOnClickListener {
@@ -74,29 +68,27 @@ class friendfollow : AppCompatActivity() {
             startActivity(Intent(this, followingnotif::class.java))
         }
 
-        findViewById<CircleImageView>(R.id.myaccbtn).setOnClickListener {
+        val myaccountpg = findViewById<CircleImageView>(R.id.myaccbtn)
+        val profileBitmap = SessionManager.getProfileBitmap()
+        if (profileBitmap != null) {
+            myaccountpg.setImageBitmap(profileBitmap)
+        } else {
+            myaccountpg.setImageResource(R.drawable.mypfp)
+        }
+        myaccountpg.setOnClickListener {
             startActivity(Intent(this, myaccount::class.java))
         }
 
         backBtn.setOnClickListener { finish() }
 
-        // ---------------------------------------------------
-        // Check follow status first
-        // ---------------------------------------------------
-        checkFollowStatus(userId, followBtn)
+       checkFollowStatus(userId, followBtn)
 
-        // ---------------------------------------------------
-        // Follow Button Click
-        // ---------------------------------------------------
-        followBtn.setOnClickListener {
+       followBtn.setOnClickListener {
             sendFollowRequest(userId, followBtn)
         }
     }
 
-    // ---------------------------------------------------
-    // Check Follow Status
-    // ---------------------------------------------------
-    private fun checkFollowStatus(receiverId: String, followBtn: Button) {
+   private fun checkFollowStatus(receiverId: String, followBtn: Button) {
         val senderId = SessionManager.getUserId().toString()
         val url =
             "http://192.168.1.3/smdass3/follow_status.php?sender_id=$senderId&receiver_id=$receiverId"
@@ -118,9 +110,6 @@ class friendfollow : AppCompatActivity() {
         Volley.newRequestQueue(this).add(req)
     }
 
-    // ---------------------------------------------------
-    // Send Follow Request
-    // ---------------------------------------------------
     private fun sendFollowRequest(receiverId: String, followBtn: Button) {
         val senderId = SessionManager.getUserId().toString()
         val url = "http://192.168.1.3/smdass3/send_request.php"
@@ -150,20 +139,19 @@ class friendfollow : AppCompatActivity() {
                 try {
                     val obj = JSONObject(response)
 
-                    // set username and name
                     findViewById<TextView>(R.id.username).text = obj.optString("username")
                     findViewById<TextView>(R.id.name).text =
-                        obj.optString("first_name") + " " + obj.optString("last_name")
-
-                    // set bio (from users_info)
+                        "${obj.optString("first_name")} ${obj.optString("last_name")}"
                     findViewById<TextView>(R.id.bio).text = obj.optString("bio")
+                    findViewById<TextView>(R.id.linktxt).text = obj.optString("website")
 
-                    // set profile pic if available
                     val profileBase64 = obj.optString("profile_pic")
                     if (profileBase64.isNotEmpty()) {
                         val bytes = android.util.Base64.decode(profileBase64, android.util.Base64.DEFAULT)
                         val bitmap = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
                         findViewById<CircleImageView>(R.id.profile_pic).setImageBitmap(bitmap)
+                    } else {
+                        findViewById<CircleImageView>(R.id.profile_pic).setImageResource(R.drawable.pfp8)
                     }
 
                 } catch (e: Exception) {
@@ -177,6 +165,7 @@ class friendfollow : AppCompatActivity() {
         )
         Volley.newRequestQueue(this).add(request)
     }
+
 
 
     private fun loadUserPosts(userId: String) {

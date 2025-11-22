@@ -38,10 +38,8 @@ class CommentsAdapter(
         holder.username.text = c.username
         holder.text.text = c.commentText
 
-        // Set "time ago"
         holder.time.text = getTimeAgo(c.createdAt)
 
-        // load dp
         val bytes = Base64.decode(c.profilePic, Base64.DEFAULT)
         holder.userImg.setImageBitmap(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
     }
@@ -49,16 +47,15 @@ class CommentsAdapter(
     private fun getTimeAgo(createdAt: String): String {
         return try {
             val format = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
-            // Don't set timezone if server timestamp is local
             val postDate = format.parse(createdAt)?.time ?: return "0s"
 
             val diff = max(0L, System.currentTimeMillis() - postDate)
 
             when {
-                diff < 60_000 -> "${diff / 1000}s"           // seconds
-                diff < 3_600_000 -> "${diff / 60_000}m"     // minutes
-                diff < 86_400_000 -> "${diff / 3_600_000}h" // hours
-                else -> "${diff / 86_400_000}d"            // days
+                diff < 60_000 -> "${diff / 1000}s"
+                diff < 3_600_000 -> "${diff / 60_000}m"
+                diff < 86_400_000 -> "${diff / 3_600_000}h"
+                else -> "${diff / 86_400_000}d"
             }
         } catch (e: Exception) {
             e.printStackTrace()

@@ -31,7 +31,6 @@ class StoryAdapter(
 
         h.username.text = (s.username ?: "User").ifBlank { "User" }
 
-        // profile picture from Base64
         s.profilePicBase64?.let {
             try {
                 val b = Base64.decode(it, Base64.DEFAULT)

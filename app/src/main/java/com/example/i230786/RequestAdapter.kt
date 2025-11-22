@@ -33,7 +33,6 @@ class RequestsAdapter(
     override fun onBindViewHolder(holder: RequestViewHolder, position: Int) {
         val item = list[position]
 
-        // DEBUGGING TOAST
         Toast.makeText(context, "Binding: ${item.username}", Toast.LENGTH_SHORT).show()
         Log.e("ADAPTER", "Binding item -> username: ${item.username}, request_id: ${item.id}")
 

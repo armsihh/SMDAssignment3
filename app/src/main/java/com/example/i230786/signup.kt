@@ -71,7 +71,7 @@ class signup : AppCompatActivity() {
 
                 runOnUiThread {
                     if (json.getBoolean("status")) {
-                        val userId = json.getInt("id") // make sure signup.php returns new user id
+                        val userId = json.getInt("id")
                         SessionManager.saveUser(userId, username, 1, image)
 
                         // set online

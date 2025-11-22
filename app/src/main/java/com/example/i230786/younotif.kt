@@ -1,5 +1,6 @@
 package com.example.i230786
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.ImageButton
@@ -10,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+import de.hdodenhof.circleimageview.CircleImageView
 import org.json.JSONArray
 
 class younotif : AppCompatActivity() {
@@ -21,15 +23,6 @@ class younotif : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_younotif)
 
-        val myaccountpg = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
-        val profileBitmap = SessionManager.getProfileBitmap()
-        if (profileBitmap != null) {
-            myaccountpg.setImageBitmap(profileBitmap)
-        } else {
-            // Fallback to default drawable
-            myaccountpg.setImageResource(R.drawable.mypfp)
-        }
-
         val rv = findViewById<RecyclerView>(R.id.requestsRecycler)
         rv.layoutManager = LinearLayoutManager(this)
         adapter = RequestsAdapter(this, list)
@@ -38,6 +31,30 @@ class younotif : AppCompatActivity() {
         loadRequests()
 
         findViewById<ImageButton>(R.id.homebtn).setOnClickListener { finish() }
+
+        findViewById<ImageButton>(R.id.searchbtn).setOnClickListener {
+            startActivity(Intent(this, explore::class.java))
+        }
+
+        findViewById<ImageButton>(R.id.newpostbtn).setOnClickListener {
+            startActivity(Intent(this, createpost::class.java))
+        }
+
+        findViewById<ImageButton>(R.id.notifbtn).setOnClickListener {
+            startActivity(Intent(this, followingnotif::class.java))
+        }
+
+        val myaccountpg = findViewById<de.hdodenhof.circleimageview.CircleImageView>(R.id.myaccbtn)
+        val profileBitmap = SessionManager.getProfileBitmap()
+        if (profileBitmap != null) {
+            myaccountpg.setImageBitmap(profileBitmap)
+        } else {
+            myaccountpg.setImageResource(R.drawable.mypfp)
+        }
+        myaccountpg.setOnClickListener {
+            startActivity(Intent(this, myaccount::class.java))
+        }
+
     }
 
     private fun loadRequests() {
