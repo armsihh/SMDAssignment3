@@ -30,7 +30,7 @@ class logout : AppCompatActivity() {
         // set offline
         Thread {
             try {
-                val url = URL("http://192.168.10.9/smdass3/go_offline.php")
+                val url = URL("http://192.168.1.3/smdass3/go_offline.php")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.doOutput = true

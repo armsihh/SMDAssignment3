@@ -93,7 +93,7 @@ class myaccount : AppCompatActivity() {
     }
 
     private fun loadUserData(userId: String) {
-        val url = "http://192.168.10.9/smdass3/get_user_full.php?id=$userId"
+        val url = "http://192.168.1.3/smdass3/get_user_full.php?id=$userId"
 
         val request = StringRequest(Request.Method.GET, url,
             { response ->
@@ -130,7 +130,7 @@ class myaccount : AppCompatActivity() {
 
 
     private fun loadUserPosts(userId: String) {
-        val url = "http://192.168.10.9/smdass3/get_user_posts.php?user_id=$userId"
+        val url = "http://192.168.1.3/smdass3/get_user_posts.php?user_id=$userId"
         val request = StringRequest(
             Request.Method.GET, url,
             { response ->
@@ -167,7 +167,7 @@ class myaccount : AppCompatActivity() {
     }
 
     private fun loadFollowingCount(userId: String) {
-        val url = "http://192.168.10.9/smdass3/get_following_count.php?user_id=$userId"
+        val url = "http://192.168.1.3/smdass3/get_following_count.php?user_id=$userId"
 
         val req = StringRequest(Request.Method.GET, url,
             { response ->
@@ -181,7 +181,7 @@ class myaccount : AppCompatActivity() {
     }
 
     private fun loadFollowerCount(userId: String) {
-        val url = "http://192.168.10.9/smdass3/get_follow_counts.php?user_id=$userId"
+        val url = "http://192.168.1.3/smdass3/get_follow_counts.php?user_id=$userId"
 
         val req = StringRequest(Request.Method.GET, url,
             { response ->

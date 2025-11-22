@@ -36,7 +36,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 
 class chat : AppCompatActivity() {
 
-    private val BASE_URL = "http://192.168.10.9/smdass3/"
+    private val BASE_URL = "http://192.168.1.3/smdass3/"
     private val FCM_WORKER_URL = "https://black-mountain-ff90.i230504.workers.dev/"
     private val client = OkHttpClient()
 
@@ -45,7 +45,7 @@ class chat : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: ChatAdapter
     private val messageList = ArrayList<Message>()
-    private var lastScreenshotSentAt = 0L   // <-- add this
+    private var lastScreenshotSentAt = 0L
 
 
     private lateinit var messageInput: EditText
@@ -84,8 +84,11 @@ class chat : AppCompatActivity() {
         chatUsername = intent.getStringExtra("chatUsername") ?: ""
         chatUserPfp = intent.getStringExtra("chatUserPfp") ?: ""
 
+        Log.d("CHAT", "chatId: $chatId, chatUserId: $chatUserId, chatUsername: $chatUsername")
         initUI()
         initAdapter()
+
+        markOtherPersonMessagesSeen()
 
         fetchMessages()
     }
@@ -94,6 +97,7 @@ class chat : AppCompatActivity() {
         super.onResume()
         handler.post(fetchRunnable)
         startScreenshotObserver()
+        markOtherPersonMessagesSeen()
     }
 
     override fun onPause() {
@@ -101,6 +105,12 @@ class chat : AppCompatActivity() {
         handler.removeCallbacks(fetchRunnable)
         stopScreenshotObserver()
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        deleteSeenMessages()
+    }
+
 
     // ------------------------------------------------------------------
     // UI INITIALIZATION
@@ -152,7 +162,11 @@ class chat : AppCompatActivity() {
             }
         }
 
-        backBtn.setOnClickListener { finish() }
+        backBtn.setOnClickListener {
+            deleteSeenMessages()
+            finish()
+
+        }
 
         messageInput = findViewById(R.id.message_input)
         sendBtn = findViewById(R.id.sendmsgbtn)
@@ -541,5 +555,86 @@ class chat : AppCompatActivity() {
             }
         }
     }
+
+    private fun markOtherPersonMessagesSeen() {
+        val url = BASE_URL + "mark_seen.php"
+
+        val request = object : StringRequest(
+            Method.POST,
+            url,
+            { response ->
+                // update local messages from other person
+                messageList.forEach { if (it.sender_id != SessionManager.getUserId()) it.seen = 1 }
+                adapter.notifyDataSetChanged()
+            },
+            { Log.e("CHAT", "Failed to mark seen: ${it.message}") }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                return mutableMapOf(
+                    "chat_id" to chatId.toString(),
+                    "receiver_id" to SessionManager.getUserId().toString()
+                )
+            }
+        }
+
+        Volley.newRequestQueue(this).add(request)
+    }
+
+    private fun deleteSeenMessages() {
+        val url = BASE_URL + "delete_seen.php"
+        Log.d("CHAT_DELETE", "starting delete request → $url")
+
+        val request = object : StringRequest(
+            Method.POST,
+            url,
+            { response ->
+                Log.d("CHAT_DELETE", "server response → $response")
+
+                val iterator = messageList.iterator()
+                val currentUserId = SessionManager.getUserId()
+
+                Log.d("CHAT_DELETE", "current user id → $currentUserId")
+                Log.d("CHAT_DELETE", "messages before delete → ${messageList.size}")
+
+                var deletedCount = 0
+
+                while (iterator.hasNext()) {
+                    val msg = iterator.next()
+                    Log.d("CHAT_DELETE", "checking msg id=${msg.id}, sender=${msg.sender_id}, seen=${msg.seen}")
+
+                    if (msg.sender_id != currentUserId && msg.seen == 1) {
+                        iterator.remove()
+                        deletedCount++
+                        Log.d("CHAT_DELETE", "deleted msg id=${msg.id}")
+                    }
+                }
+
+                Log.d("CHAT_DELETE", "total deleted → $deletedCount")
+                Log.d("CHAT_DELETE", "messages after delete → ${messageList.size}")
+
+                adapter.notifyDataSetChanged()
+                Log.d("CHAT_DELETE", "adapter updated")
+            },
+            { error ->
+                Log.e("CHAT_DELETE", "request failed → ${error.message}")
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = mutableMapOf(
+                    "chat_id" to chatId.toString(),
+                    "user_id" to SessionManager.getUserId().toString()
+                )
+
+                Log.d("CHAT_DELETE", "sending params → $params")
+                return params
+            }
+        }
+
+        Log.d("CHAT_DELETE", "adding request to queue…")
+        Volley.newRequestQueue(this).add(request)
+        adapter.notifyDataSetChanged()
+    }
+
+
 
 }

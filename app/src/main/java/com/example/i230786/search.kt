@@ -63,7 +63,7 @@ class search : AppCompatActivity() {
     }
 
     private fun searchUser(query: String) {
-        val url = "http://192.168.10.9/smdass3/search_user.php?q=$query"
+        val url = "http://192.168.1.3/smdass3/search_user.php?q=$query"
 
         val queue = Volley.newRequestQueue(this)
 

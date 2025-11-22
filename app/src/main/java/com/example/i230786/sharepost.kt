@@ -47,7 +47,7 @@ class sharepost : AppCompatActivity() {
 
     private fun fetchPostDetailsAndShare(postId: String, receiverId: String) {
 
-        val url = "http://192.168.10.9/smdass3/get_single_post.php?post_id=$postId"
+        val url = "http://192.168.1.3/smdass3/get_single_post.php?post_id=$postId"
 
         val request = StringRequest(
             Request.Method.GET, url,
@@ -90,7 +90,7 @@ class sharepost : AppCompatActivity() {
         postPfp: String
     ) {
 
-        val url = "http://192.168.10.9/smdass3/send_message.php"
+        val url = "http://192.168.1.3/smdass3/send_message.php"
 
         val req = object : StringRequest(
             Method.POST, url,
@@ -126,7 +126,7 @@ class sharepost : AppCompatActivity() {
 
     private fun loadUsers() {
         val currentUserId = SessionManager.getUserId().toString()
-        val url = "http://192.168.10.9/smdass3/get_all_users.php"
+        val url = "http://192.168.1.3/smdass3/get_all_users.php"
 
         val request = StringRequest(Request.Method.GET, url,
             { response ->

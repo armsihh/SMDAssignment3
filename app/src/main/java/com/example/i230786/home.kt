@@ -141,8 +141,8 @@ class home : AppCompatActivity() {
     // LOAD STORIES (GET API)
     // -------------------------------------------------------
     private fun loadStories() {
-
-        val url = "http://192.168.10.9/smdass3/get_stories.php"
+        val userId = SessionManager.getUserId().toString()
+        val url = "http://192.168.1.3/smdass3/get_stories.php?user_id=$userId"
 
         val request = StringRequest(
             Request.Method.GET, url,
@@ -193,7 +193,7 @@ class home : AppCompatActivity() {
     // -------------------------------------------------------
     private fun uploadStory(base64Story: String) {
 
-        val url = "http://192.168.10.9/smdass3/upload_story.php"
+        val url = "http://192.168.1.3/smdass3/upload_story.php"
 
         val request = object : StringRequest(
             Request.Method.POST, url,
@@ -242,7 +242,7 @@ class home : AppCompatActivity() {
 
 
     private fun fetchPosts() {
-        val url = "http://192.168.10.9/smdass3/get_posts.php"
+        val url = "http://192.168.1.3/smdass3/get_posts.php"
         val userId = SessionManager.getUserId().toString()
         Log.d("HOME_DEBUG", "Fetching posts for user: $userId")
 
@@ -300,7 +300,7 @@ class home : AppCompatActivity() {
 
 
     private fun toggleLike(post: PostWithDetails) {
-        val url = "http://192.168.10.9/smdass3/toggle_like.php"
+        val url = "http://192.168.1.3/smdass3/toggle_like.php"
         val userId = SessionManager.getUserId().toString()
         Log.d("HOME_DEBUG", "Toggling like for post ${post.id} by user $userId")
 

@@ -24,7 +24,7 @@ class FirebaseMessageService : FirebaseMessagingService() {
 
         if (userId == 0) return
 
-        val url = "http://192.168.10.9/smdass3/save_fcm_token.php"
+        val url = "http://192.168.1.3/smdass3/save_fcm_token.php"
 
         val request = object : StringRequest(
             Request.Method.POST,

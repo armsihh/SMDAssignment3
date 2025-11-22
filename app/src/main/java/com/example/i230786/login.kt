@@ -12,7 +12,7 @@ import java.net.URL
 
 class login : AppCompatActivity() {
 
-    private val API_LOGIN = "http://192.168.10.9/smdass3/login.php"
+    private val API_LOGIN = "http://192.168.1.3/smdass3/login.php"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,7 +82,7 @@ class login : AppCompatActivity() {
                         // set online
                         Thread {
                             try {
-                                val onlineUrl = URL("http://192.168.10.9/smdass3/go_online.php")
+                                val onlineUrl = URL("http://192.168.1.3/smdass3/go_online.php")
                                 val onlineConn = onlineUrl.openConnection() as HttpURLConnection
                                 onlineConn.requestMethod = "POST"
                                 onlineConn.doOutput = true
@@ -107,7 +107,7 @@ class login : AppCompatActivity() {
     }
 
     private fun saveFcmTokenToServer(userId: Int, token: String) {
-        val url = "http://192.168.10.9/smdass3/save_fcm_token.php"
+        val url = "http://192.168.1.3/smdass3/save_fcm_token.php"
 
         Thread {
             try {

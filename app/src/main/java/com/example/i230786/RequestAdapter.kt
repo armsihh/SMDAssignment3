@@ -61,9 +61,9 @@ class RequestsAdapter(
         Toast.makeText(context, "Updating request $requestId ($action)", Toast.LENGTH_SHORT).show()
 
         val url = if (action == "accept")
-            "http://192.168.10.9/smdass3/accept_request.php"
+            "http://192.168.1.3/smdass3/accept_request.php"
         else
-            "http://192.168.10.9/smdass3/reject_request.php"
+            "http://192.168.1.3/smdass3/reject_request.php"
 
         val req = object : StringRequest(Method.POST, url,
             { response ->
@@ -81,9 +81,11 @@ class RequestsAdapter(
             override fun getParams(): MutableMap<String, String> {
                 val map = HashMap<String, String>()
                 map["request_id"] = requestId
-                Log.e("ADAPTER", "POST Params -> request_id=$requestId")
+                map["current_user_id"] = SessionManager.getUserId().toString()
+                Log.e("ADAPTER", "POST Params -> request_id=$requestId, current_user_id=${SessionManager.getUserId()}")
                 return map
             }
+
         }
 
         Volley.newRequestQueue(context).add(req)
